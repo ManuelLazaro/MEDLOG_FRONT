@@ -1,0 +1,123 @@
+<div
+        class="wraper-conta py-4 px-10  xl:w-full  lg:w-full  w-full h-full mt-14 " >
+    <div class="w-full h-full px-2 py-4" style="background-color: #F3F3F3 !important;">
+        <div
+                class="container-conta  xl:flex-col lg:flex-col sm:flex-col flex-col xl:w-full lg:w-full sm:w-full"
+                style="background: white;">
+
+            <div style="border:0px solid rgba(0, 0, 0, 0.2)"
+                    class="header">
+
+                <div
+                        class="analista-header">
+
+                    <div
+                            class="header-analista w-full xl:w-full lg:w-full  sm:w-full ">
+
+                        <div
+                                class="title-analista xl:w-1/2 lg:w-1/2 sm:w-1/2 w-full xl:text-dazzle-strong lg:text-dazzle-strong sm:text-dazzle-strong text-dazzle-strong">
+
+                            <h3
+                                    class="box-title flex items-center flex-row gap-x-2 py-2"
+                                    style="color: #346187 !important;font-size: 18px;font-weight: 400;text-shadow: 0 0 0.125rem #ffffff;padding-left: 15px;margin-top: -5px;margin-bottom: 2px;">
+                                <i class="fas fa-cogs"></i>
+                                <a href="#"><span style="font-size: 26px;"></span>Jobs del Sistema</a>
+                            </h3>
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+            <div class="w-full items-center bg-white " style="border:1px solid rgba(0, 0, 0, 0.2)" >
+
+                <div
+                        class="wraper-entrenamiento  m-auto pt-5 pb-10 bg-white ">
+
+                    <div
+                            class="wraper-data-table  w-full h-full flex flex-row gap-x-2 ">
+
+                        <div
+                                class="wraperin px-9 w-1/2"
+                                style="background:white;overflow: hidden">
+
+                            <table class="table table-primary">
+                                <thead>
+                                <tr>
+                                    <th>Activado/Desactivado</th>
+                                    <th>Quartz Cron Expresion</th>
+                                    <th>Job </th>
+                                    <th>Estado</th>
+                                    <th></th>
+
+                                </tr>
+                                </thead>
+                                <tbody>
+                                    @for (item of data;track item){
+
+                                        <tr>
+                                            <td>
+
+                                                <input
+                                                       type="checkbox" [(ngModel)]="item.active">
+
+                                            </td>
+                                            <td>
+                                                <input nz-input type="text" [(ngModel)]="item.cronExpression"   [ngModelOptions]="{ standalone: true }">
+                                            </td>
+                                            <td>
+                                                {{item.jobName}}
+                                            </td>
+
+                                            <td>
+
+                                                @if (item.active){
+                                                    <div class="flex flex-row justify-center items-center">
+                                                        <svg width="20px" height="20px" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="#12e251"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path fill-rule="evenodd" clip-rule="evenodd" d="M15 1H1V15H15V1ZM12.7071 5.70711L11.2929 4.29289L6.5 9.08579L4.70711 7.29289L3.29289 8.70711L6.5 11.9142L12.7071 5.70711Z" fill="#12e251"></path> </g></svg>
+                                                    </div>
+                                                } @else {
+                                                    <div class="flex flex-row justify-center items-center">
+                                                        <svg width="20px" height="20px" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path fill-rule="evenodd" clip-rule="evenodd" d="M15 1H1V15H15V1ZM4.29289 5.70711L6.58579 8L4.29289 10.2929L5.70711 11.7071L8 9.41421L10.2929 11.7071L11.7071 10.2929L9.41421 8L11.7071 5.70711L10.2929 4.29289L8 6.58579L5.70711 4.29289L4.29289 5.70711Z" fill="#e71313"></path> </g></svg>
+                                                    </div>
+                                                }
+
+
+                                            </td>
+
+                                            <td>
+                                            <div class="flex flex-row gap-x-2">
+                                                <button (click)="changeStatus(item)" class="btn btn-primary">Guardar</button>
+                                                <button (click)="ejecutarManual(item)" class="btn btn-primary">Ejecutar Manual</button>
+                                            </div>
+                                            </td>
+
+
+
+                                        </tr>
+
+                                    }
+                                </tbody>
+                            </table>
+
+                        </div>
+
+
+
+
+                    </div>
+
+
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+
+</div>

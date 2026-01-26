@@ -1,0 +1,48 @@
+<div class="container-documentos">
+
+    <form (ngSubmit)="verDatos()"
+          [formGroup]="grupo"
+          class="wrapercargar px-5 flex flex-col gap-y-8 pt-7">
+
+
+        <div class="item">
+
+            <span>Seleccionar un Documento</span>
+            <select [ngClass]="grupo.controls['etiqueta'].status=='VALID' ? 'good' : 'bad'"
+                    formControlName="etiqueta">
+
+                <option></option>
+
+                @for (item of data; track item) {
+                    <option [value]="item">{{ item }}</option>
+                }
+
+
+            </select>
+
+        </div>
+
+
+        <div class="item">
+            <span>Ingrese URL</span>
+            <input [ngClass]="grupo.controls['url'].status=='VALID' ? 'texgood' : 'textbad'"
+                   class="text"
+                   formControlName="url"
+                   type="text">
+        </div>
+
+        <div class="boton flex flex-row gap-x-2 px-2 py-2 btn btn-info justify-center">
+
+
+            <button class="text-center"
+                    style="justify-content: center"
+                    type="submit">
+                Guardar
+            </button>
+        </div>
+
+
+    </form>
+
+
+</div>

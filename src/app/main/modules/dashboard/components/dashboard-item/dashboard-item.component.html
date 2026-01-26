@@ -1,0 +1,38 @@
+<div (click)="go()"
+     class="wraper bg-white  h-full "
+     style="border-radius: 0.25rem;border:solid 1px lightgrey;cursor:pointer">
+
+
+    <div class="cc h-full grid grid-cols-1 grid-rows-2">
+
+        <div class="top flex flex-col items-start px-3 py-4 h-full">
+
+
+
+            @if (properties.e=='true') {
+                <div style="font-size: 16px">
+                    <span [ngClass]="properties.e ? 'exclamtion': 'normal'">e</span>
+                    <span>{{ properties.topTitle }}</span>
+                </div>
+            }
+            @if (properties.e=='false') {
+                <span style="font-size: 16px">{{ properties.topTitle }}</span>
+            }
+
+            <!--<span style="font-size: 16px"><span [ngClass]="properties.e==true ? 'exclamtion': 'normal'">e</span>{{properties.topTitle}}</span>-->
+            <span style="font-size: 14px;color:#666666">{{ properties.topSubTitle }}</span>
+
+
+        </div>
+        <div class="bottom flex flex-col items-end px-5 gap-y-2  h-full ">
+
+            <span><i
+                    [ngClass]="properties.icon"
+                    [style]="{'color':properties.colorIcon,'fontSize':'36px'}"></i></span>
+            <span class="pr-2"
+                  style="font-size: 14px;color:#666666">{{ properties.bottomText }}</span>
+        </div>
+
+    </div>
+
+</div>

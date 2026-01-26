@@ -1,0 +1,33 @@
+.titledashboard {
+  color: #346187;
+  span {
+    font-family: "72", "72full", Arial, Helvetica, sans-serif;
+    font-size: 12.8px;
+    line-height: 19.2px;
+    font-weight: 400;
+  }
+}
+.ocultar {
+
+  width: 0;
+  position: absolute;
+  left: -300px;
+  transition: all ease-in-out 0.2s;
+}
+
+
+.sidebar {
+  transition: all ease-in-out 0.2s;
+  width: 15rem !important;
+  position: absolute;
+  left: 0px;
+}
+.mostrarsidebar {
+  width: 15rem;
+
+  transition: all ease-in-out 0.2s;
+}
+.ocultarsidebar {
+  width: 0;
+  transition: all ease-in-out 0.2s;
+}

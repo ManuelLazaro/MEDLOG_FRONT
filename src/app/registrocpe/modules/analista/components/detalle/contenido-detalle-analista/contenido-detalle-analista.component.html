@@ -1,0 +1,901 @@
+<div class="wrap-body-detalle flex flex-row h-full   ">
+
+
+    <div class="recepcion-documentos  py-1 flex flex-col h-auto "
+         style="width:27%">
+
+        <div class="titlecolumn text-center w-full flex flex-row gap-x-2 justify-center ">
+
+            <span style="color: #4472C4;font-weight: bold;font-size:16px">Recepción de Documentos</span>
+
+            <div class="iconssap flex flex-row gap-x-2">
+                <i (click)="validarDocumento()"
+                   class="fa fa-cog pull-right"
+                   style="cursor: pointer; color: #81a5dc;">
+                </i>
+
+
+            </div>
+        </div>
+        <div class="bodycolumn h-full w-full flex flex-col gap-y-5 pt-2 pl-8 pr-2">
+
+
+            <div class="pl-4"
+                 style="font-weight: normal;font-size:12px">
+        <span style="font-size:14px">RUC: {{ data.valdoc?.ruc }}
+                                     / {{ data.valdoc?.comprobante }}</span>
+            </div>
+
+
+            <div class="comprobantes-existente flex flex-col gap-y-1 pl-5">
+
+
+                @for (item of data.valdoc.validaciones; track item) {
+                    <div class="item-comprobante-existente flex flex-row gap-x-32 pr-6">
+
+
+                        <div class="w-36"
+                             style="border:solid 2px transparent">
+                            <span style="font-size: 12px;font-weight:400 ">{{ item.name }}</span>
+                        </div>
+
+                        <div class="flex flex-row gap-x-2 items-center">
+                            <svg [ngStyle]="{'fill': item.color}"
+                                 height="15"
+
+                                 viewBox="0 0 24 24"
+                                 width="15"
+                                 xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="12"
+                                        cy="12"
+                                        r="12"/>
+                            </svg>
+                            @if(item.mensaje.trim().length>0){
+                                <span style="font-size: 12px;font-weight:400 ">{{ item.mensaje.replaceAll("_"," ") }}</span>
+
+                                <span (click)="eliminarRechazoManual()" class="cursor-pointer" nz-icon nzType="edit" nzTheme="outline"></span>
+                            }
+
+
+                        </div>
+
+
+
+                    </div>
+                }
+
+
+            </div>
+
+
+            <div class="flex flex-col pl-4 gap-y-1">
+                <span style="font-weight: bold;font-size:14.5px">Documentos:</span>
+
+                <div class="archivos-documentos pl-3">
+
+                    @for (documentos of data.valdoc.archivos; track documentos) {
+                        <ng-container>
+                            <div class="flex flex-row gap-x-1 overflow-hidden" >
+                                <div class="flex flex-row gap-x-1" style="min-width:135px">
+                                    <a [href]="Config.API_URL + '/bandeja/archivo/' + documentos?.id" style="font-size:11px;font-weight: normal" target="_blank"><i class="far fa-file-pdf fa-lg" style="font-size:13px;font-weight: normal"> </i></a>
+                                    <span [innerHTML]="getNombre(documentos.etiqueta) | safeHtmlPipe" style="font-size:11px;font-weight: normal"> </span>
+                                </div>
+                                <span style="font-size:11px;font-weight: normal">{{ documentos.datos }}</span><br/>
+                            </div>
+                        </ng-container>
+
+                    }
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+    </div>
+    <div class="validacion-sunat  pt-1 flex flex-col h-auto  "
+         style="width:36%">
+
+        <div class="titlecolumn text-center w-full flex flex-row gap-x-2 justify-center items-center ">
+
+            <span style="color: #4472C4;font-weight: bold;font-size:16px">Validación SUNAT</span>
+
+            <div class="iconssap flex flex-row gap-x-2">
+                <i (click)="validarSunat()"
+                   class="fa fa-cog pull-right"
+                   style="cursor: pointer; color: #81a5dc;">
+                </i>
+
+
+            </div>
+        </div>
+        <span class="mt-2 font-bold pl-10"
+              style="font-size:14.5px">Consulta Integrada Comprobante de Pago</span>
+        <div class="bodycolumn h-full w-full flex flex-col  pt-2">
+
+            <div
+                    class="topsunat w-full  pl-12 flex flex-col gap-y-2 pb-3 pt-3">
+
+
+                @for (sunat of data.valsun.estadosCpe; track sunat) {
+                    <div class=" flex flex-row ">
+                        <div class="w-56">
+                            <span style="font-size:12px">{{ sunat.tipo }}</span>
+                        </div>
+                        <div class="">
+                            <svg height="15"
+                                 [ngStyle]="{fill:sunat.color}"
+                                 viewBox="0 0 24 24"
+                                 width="15"
+                                 xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="12"
+                                        cy="12"
+                                        r="12"/>
+                            </svg>
+                        </div>
+                        <div class="pl-9">
+
+                            <span style="font-size:12px">{{ sunat.descripcion }}</span>
+                        </div>
+                    </div>
+
+                }
+
+
+            </div>
+
+
+            <!--<ng-template #elsesunat>
+
+
+              <div class="topsunat w-full pl-12 flex flex-col gap-y-2 pb-3 pt-3">
+
+                <div class=" flex flex-row ">
+                  <div class="w-56">
+                    <span style="font-size:12px">- Estado del contribuyente:</span>
+                  </div>
+                  <div class="">
+                    <svg height="15" style="fill:
+      #7ace4c" viewBox="0 0 24 24" width="15" xmlns="http://www.w3.org/2000/svg">
+                      <circle cx="12" cy="12" r="12"/>
+                    </svg>
+                  </div>
+                  <div class="pl-9">
+
+                    <span style="font-size:12px">{{data?.datos_sunat?.est_conf |uppercase}}</span>
+                  </div>
+                </div>
+
+
+
+
+              </div>
+
+
+            </ng-template>
+      -->
+
+            <div class="midsunat w-full  flex flex-col gap-y-2 pb-3 pt-3"
+                 style="border-top-width: 1px;border-top-style: solid;border-top-color: lightgrey;border-bottom-width: 1px;border-bottom-style: solid;border-bottom-color: lightgrey;">
+
+                <span class=" font-bold pl-10 "
+                      style="font-size:14.5px">Padrones</span>
+
+                @for (padron of data.valsun.agenteRetencion; track padron) {
+
+                    <div class=" flex flex-row pl-12 ">
+                        <div class="w-56 ">
+                            <span style="font-size:12px"> {{ padron.tipo }}</span>
+                        </div>
+                        <div class="">
+
+                            <svg height="15"
+                                 style="fill:transparent"
+                                 viewBox="0 0 24 24"
+                                 width="15"
+                                 xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="12"
+                                        cy="12"
+                                        r="12"/>
+                            </svg>
+
+                        </div>
+
+                        <div class="pl-9">
+            <span
+                    style="font-size:12px">{{ padron.descripcion }}</span>
+                        </div>
+                    </div>
+
+                }
+
+
+            </div>
+
+
+
+
+
+            @if (data.datosXml.paymentMethod == "Credito") {
+                <div class="botsunat w-full w-full  flex flex-col  pb-3 pt-3">
+                    <div class="flex flex-row  align-center items-center">
+
+
+                        <div
+                                class="pb-3 w-64  "
+                                style="border:solid 2px transparent;">
+                            <span class=" font-bold pl-10"
+                                  style="font-size:14.5px">Plataforma de Conformidad</span>
+                        </div>
+                        <div class="w-10"></div>
+
+
+                    </div>
+
+
+                    <div class="flex flex-col gap-y-1   pl-12">
+                        <div class="">
+                            <div class="header-conformidad flex flex-row align-center items-center ">
+                                <div class="pb-2 w-72 "
+                                     style="border:solid 0px blue;">
+                                    <span class="font-bold"
+                                          style="font-size:13px;">1: Diferencia Plazo Acordado</span>
+                                </div>
+                                <div class="flex flex-row text-right gap-x-1"
+                                     style="border: solid 0px blue;">
+                                    <div class="w-24">
+                        <span class="text-right "
+                              style="">
+
+                            @if (data.valsap.length > 0) {
+                                {{
+                                    (data.datosXml.emisionDate | sumarFechas :   data.valsap[0].dias) | calcularDias : data.datosXml.quotas[0].fecha
+                                }}
+                            } @else {
+
+                                {{
+                                    data.datosXml.emisionDate | calcularDias : data.datosXml.quotas[0].fecha
+                                }}
+                            }
+                            <!--{{calcularFecha(data.formaPago[0]?.fechavecnueva, parseJson(data.formaPago[0]?.cuotas))}}-->
+
+
+                          </span>
+                                    </div>
+
+                                </div>
+                            </div>
+                            <div class="body-conformidad pl-6 flex flex-col gap-y-2">
+
+                                <div class="titleexpand">
+
+                                    <div class="iconexpand flex flex-row gap-x-1">
+                                        <svg
+                                                (click)="data.datosXml.quotas.length> 0 ? mostrarTablacuotas=!mostrarTablacuotas: null"
+                                                [ngStyle]="{'fill': data.datosXml.quotas.length>0 ? 'lightgrey' : 'transparent'}"
+                                                height="12"
+                                                style="cursor:pointer"
+                                                viewBox="0 0 24 24"
+                                                width="12"
+                                                xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M5 3l3.057-3 11.943 12-11.943 12-3.057-3 9-9z"/>
+                                        </svg>
+                                        <div class="flex flex-row ">
+                          <span class=""
+                                style="width:220px;border:solid 2px transparent">Plazo Pago Acordado - PROVEEDOR</span>
+                                            <div class=" text-right w-32 "
+                                                 style="border:solid 2px transparent">
+                                                <span>{{ data.datosXml.quotas.length == 0 ? '' : data.datosXml.quotas[0]?.fecha | date: 'dd/MM/yyyy' }}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    @if (mostrarTablacuotas && data.datosXml.quotas.length > 0) {
+                                        <div
+                                                class="dataexpand pl-8 mt-2 mb-2">
+
+
+                                            <table class="px-3 w-64"
+                                                   style="font-size:12px;table-layout: auto">
+
+                                                <tr>
+                                                    <th
+                                                            style="padding: 5px !important;text-align: center !important;">
+                                                        N°
+                                                        Cuota
+                                                    </th>
+                                                    <th
+                                                            style="padding: 5px !important;text-align: center !important">
+                                                        Fec.Venc.
+                                                    </th>
+                                                    <th
+                                                            style="padding: 5px !important;text-align: center !important">
+                                                        Monto
+                                                    </th>
+
+                                                </tr>
+
+                                                @for (item of data.datosXml.quotas; track item) {
+                                                    <tr>
+                                                        <td
+                                                                style="padding-top: 5px !important;padding-right: 0 !important;padding-left: 0 !important;padding-bottom: 5px !important;text-align: left !important">
+                                                            {{ item.nombrecuota }}
+                                                        </td>
+                                                        <td
+                                                                style="padding-top: 5px !important;padding-right: 0 !important;padding-left: 0 !important;padding-bottom: 5px !important;text-align: center !important">
+                                                            {{ item.fecha |  date: 'dd/MM/yyyy' }}
+                                                        </td>
+                                                        <td
+                                                                style="padding-top: 5px !important;padding-right: 0 !important;padding-left: 0 !important;padding-bottom: 5px !important;text-align: right !important">
+                                                            {{ item.monto | number:'1.2-3':'en-US' }}
+                                                        </td>
+
+                                                    </tr>
+                                                }
+
+
+                                            </table>
+
+
+                                        </div>
+                                    }
+
+
+                                </div>
+                                <div class="titleexpand">
+
+                                    <div class="iconexpand flex flex-row gap-x-1">
+                                        <svg (click)="data.valsap.length>0 ?  mostrarTablaSap=!mostrarTablaSap : null"
+                                             [ngStyle]="{'fill': data.valsap.length>0 ? 'lightgrey' : 'transparent'}"
+                                             height="12"
+
+                                             style="cursor:pointer"
+                                             viewBox="0 0 24 24"
+                                             width="12"
+                                             xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M5 3l3.057-3 11.943 12-11.943 12-3.057-3 9-9z"/>
+                                        </svg>
+
+                                        <div class="flex flex-row  ">
+                                            <span class=""
+                                                  style="width:220px;border:solid 2px transparent">Forma de Pago - SAP</span>
+                                            <div class=" text-right w-32 "
+                                                 style="">
+
+                                                @if (data.valsap.length > 0) {
+                                                    <span>{{ (data.datosXml.emisionDate | sumarFechas :   data.valsap.length == 0 ? 0 : data.valsap[0].dias) }}</span>
+                                                }
+
+
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    @if (mostrarTablaSap && data.valsap.length > 0) {
+                                        <div class="dataexpand pl-8 mt-2 mb-2">
+
+
+                                            <table class="xl:w-72 sm:w-80"
+                                                   style="font-size:12px;">
+
+                                                <tr>
+                                                    <th
+                                                            style="padding: 5px !important;text-align: center !important;">
+                                                        F.Base
+                                                        Vcto
+                                                    </th>
+                                                    <th
+                                                            style="padding: 5px !important;text-align: center !important">
+                                                        Cond.Pago
+
+                                                    </th>
+                                                    <th
+                                                            style="padding: 5px !important;text-align: center !important">
+                                                        Días
+
+                                                    </th>
+                                                    <th class="w-20"
+                                                        style="padding: 5px !important;text-align: center !important">
+                                                        F.Vcto.
+
+
+                                                    </th>
+
+                                                </tr>
+
+                                                <tr>
+                                                    <td
+                                                            style="padding-top: 5px !important;padding-right: 0 !important;padding-left: 0 !important;padding-bottom: 5px !important;text-align: center !important">
+                                                        {{ data.valsap[0].fechabase }}
+                                                    </td>
+                                                    <td
+                                                            style="padding-top: 5px !important;padding-right: 0 !important;padding-left: 0 !important;padding-bottom: 5px !important;text-align: center !important">
+                                                        {{ data.valsap[0].condicionp }}
+                                                    </td>
+                                                    <td
+                                                            style="padding-top: 5px !important;padding-right: 0 !important;padding-left: 0 !important;padding-bottom: 5px !important;text-align: center !important">
+                                                        {{ data.valsap[0].dias | number:'1.2-3':'en-US' }}
+                                                    </td>
+                                                    <td
+                                                            style="padding-top: 5px !important;padding-right: 0 !important;padding-left: 0 !important;padding-bottom: 5px !important;text-align: center !important">
+                                                        {{ (data.datosXml.emisionDate | sumarFechas :   data.valsap[0].dias) }}
+                                                    </td>
+
+                                                </tr>
+
+
+                                            </table>
+
+
+                                        </div>
+                                    }
+
+
+                                </div>
+
+
+                            </div>
+                        </div>
+
+
+                        <div class="">
+                            <div class="header-conformidad flex flex-row align-center items-center ">
+                                <div class="pb-2 w-72"
+                                     style="">
+                                    <span class="font-bold"
+                                          style="font-size:13px">2: Monto neto pendiente de pago</span>
+                                </div>
+
+                                <div class="w-24"></div>
+
+                            </div>
+                            <div class="body-conformidad  flex flex-col gap-y-2">
+
+                                <div class="titleexpand pl-6">
+
+                                    <div class="iconexpand flex flex-row gap-x-1">
+                                        <svg height="12"
+                                             style="fill:lightgrey"
+                                             viewBox="0 0 24 24"
+                                             width="12"
+                                             xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M5 3l3.057-3 11.943 12-11.943 12-3.057-3 9-9z"/>
+                                        </svg>
+                                        <div class="flex flex-row  ">
+                                            <span class=""
+                                                  style="width:220px;border:solid 2px transparent">Informado - PROVEEDOR</span>
+                                            <div class=" text-right w-32  "
+                                                 style="border:solid 2px transparent;">
+                                                <span>{{ data.datosXml?.paymentMethodAmount | number:'1.2-3':'en-US' }}</span>
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+
+                                </div>
+
+                                <!--(data.datosXml.emisionDate | sumarFechas :   data.valsap[0].dias)-->
+
+                                <div class="titleexpand pl-6">
+
+                                    <div class="iconexpand flex flex-row gap-x-1">
+                                        <svg
+                                                (click)="data.valsapcom.length>0 ?  mostrarTablaCalculado=!mostrarTablaCalculado : null"
+                                                [ngStyle]="{'fill': data.valsapcom.length>0 ? 'lightgrey' : 'transparent'}"
+                                                height="12"
+                                                style="fill:lightgrey"
+                                                viewBox="0 0 24 24"
+                                                width="12"
+                                                xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M5 3l3.057-3 11.943 12-11.943 12-3.057-3 9-9z"/>
+                                        </svg>
+                                        <div class="flex flex-row">
+                                            <span class=""
+                                                  style="width:220px;border:solid 2px transparent">Calculado</span>
+                                            <div class=" text-right w-32  "
+                                                 style="border:solid 2px transparent;">
+                                                <span>{{ this.montoTotalCalculado | number:'1.2-3':'en-US' }}</span>
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+
+                                    @if (mostrarTablaCalculado && data.valsapcom.length > 0) {
+                                        <div
+                                                class="w-full mt-2 mb-2 flex flex-row gap-x-2 items-end pr-4 ">
+
+
+                                            <table class="w-full "
+                                                   style="font-size:12px;">
+
+
+                                                <tr>
+                                                    <th class="w-1/6"
+                                                        style="text-align: center !important;font-size:11px">
+                                                        Subtotal
+                                                    </th>
+                                                    <th class="w-1/6"
+                                                        style="text-align: center !important;font-size:11px">
+                                                        IGV
+
+
+                                                    </th>
+                                                    <th class="w-1/6"
+                                                        style="text-align: center !important;font-size:11px">
+                                                        Total
+
+
+                                                    </th>
+                                                    <th class="w-full"
+                                                        colspan="6"
+                                                        style="text-align: center !important;font-size:11px">
+                                                        Reten/Detrac
+
+
+                                                    </th>
+                                                    <th class="w-full"
+                                                        style="text-align: center !important;font-size:11px">
+                                                        Imp.Neto
+
+
+                                                    </th>
+
+                                                </tr>
+
+                                                <tr>
+                                                    <td
+                                                            style="padding-top: 5px !important;padding-right: 0 !important;padding-left: 0 !important;padding-bottom: 5px !important;text-align: right !important">
+
+
+                              <span
+                                      style="font-size:10px">{{ data.valsapcom[0].monto | number:'1.2-3':'en-US' }}</span>
+                                                    </td>
+                                                    <td
+                                                            style="padding-top: 5px !important;padding-right: 0 !important;padding-left: 0 !important;padding-bottom: 5px !important;text-align: right !important">
+                              <span style="font-size:10px">
+                              {{ data.valsapcom[0].igv | number:'1.2-3':'en-US' }}
+                              </span>
+                                                    </td>
+                                                    <td
+                                                            style="padding-top: 5px !important;padding-right: 0 !important;padding-left: 0 !important;padding-bottom: 5px !important;text-align: center !important">
+                              <span style="font-size:10px">
+                              {{ data.valsapcom[0].monto | number:'1.2-3':'en-US' }}
+                              </span>
+                                                    </td>
+                                                    <td class="w-full h-full"
+                                                        colspan="6"
+                                                        style="padding: 5px 0 0 !important;text-align: right !important;border:solid 2px lightgrey">
+                                                        <div class=" flex flex-row w-full items-center align-middle h-full justify-center ">
+                                                            <div class="w-full text-center h-full"
+                                                                 style="border-right:solid 1px lightgrey">
+                                                                <span style="font-size:10px">D/R</span>
+
+                                                            </div>
+                                                            <div class="w-full text-center h-full">
+                                                                <input
+                                                                    #det
+                                                                    (keyup)="onChangePorcentaje()"
+                                                                    [(ngModel)]="porcentaje"
+                                                                    [disabled]="this.data.datosXml.retention.length>0"
+                                                                    [ngModelOptions]="{standalone: true}"
+                                                                    class="w-full"
+                                                                    type="text">
+                                                            </div>
+
+                                                            <div class="w-full text-center h-full"
+                                                                 style="border-right:solid 1px lightgrey">
+                                                                <span style="font-size:10px">{{ this.montoPorcentaje | number:'1.2-3':'en-US' }}</span>
+
+                                                            </div>
+                                                        </div>
+                                                    </td>
+
+
+                                                    <td
+                                                            style="padding-top: 5px !important;padding-right: 0 !important;padding-left: 0 !important;padding-bottom: 5px !important;text-align: right !important">
+                              <span style="font-size:10px">
+                        <span style="font-size:10px">{{ this.montoTotalCalculado | number:'1.2-3':'en-US' }}</span>
+                              </span>
+                                                    </td>
+
+                                                </tr>
+
+
+                                            </table>
+
+
+                                            <!--<span>esto se debe descomentar para poner el boton de guardar retencion y detraccion</span>-->
+                                            <!--    <div *ngIf="!this.data.datos_factura[0].estatusRetencion" class="pb-1">
+                                                    <svg (click)="guardarRetencion()" height="12" style="fill: #0b5ed7"
+                                                         viewBox="0 0 24 24" width="12" xmlns="http://www.w3.org/2000/svg">
+                                                        <path
+                                                                d="M15.003 3h2.997v5h-2.997v-5zm8.997 1v20h-24v-24h20l4 4zm-19 5h14v-7h-14v7zm16 4h-18v9h18v-9z"/>
+                                                    </svg>
+                                                </div>-->
+
+
+                                        </div>
+                                    }
+
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="">
+                            <div class="header-conformidad flex flex-row align-center items-center ">
+                                <div class="pb-4 w-72"
+                                     style="">
+                                    <span class="font-bold"
+                                          style="font-size:13px">3: Reclamo respecto de bienes</span>
+                                </div>
+
+                                <div class="w-24"></div>
+
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            }
+
+
+        </div>
+
+    </div>
+    <div class="validacion-sap  py-1 flex flex-col h-auto "
+             style="width:37%">
+
+
+            <div class="titlecolumn text-center w-full flex flex-row gap-x-2 justify-center ">
+
+                <span style="color: #4472C4;font-weight: bold;font-size:16px">Validación SAP</span>
+
+
+                <div class="iconssap flex flex-row gap-x-2">
+                    <i (click)="validacionSap()"
+                       class="fa fa-cog pull-right"
+                       style="cursor: pointer; color: #81a5dc;">
+                    </i>
+
+
+                </div>
+
+                @if (data.valmensajes.length > 0 ) {
+
+
+                    <div class="flex flex-row"
+                         (click)="mensajes_table=!mensajes_table">
+                        <li class="nav-item referencialink tabreferencia activetabs"
+                            style="width:195px;height: 18px">
+
+                            <a class="nav-link font-bold   "
+                               style="background: transparent;font-weight: normal;font-size: 14px;font-weight: bold;">
+                                {{!mensajes_table ? 'Mensajes' : 'Atras'}}
+
+                            </a>
+                        </li>
+                    </div>
+                }
+
+
+            </div>
+
+        @if(data.datosXml.prefijo=="L6"){
+
+            @if(importeFinal!=0){
+                <div class="flex flex-row  gap-x-4 items-center pt-5 pl-5 ">
+                    <div class="w-auto"
+                         style="border:solid 2px transparent">
+                        <span style=    "font-size: 12px;font-weight:400 ">{{ "Diferencias entre  Factura VS  Liquidación : " + importeFinal }}</span>
+                    </div>
+
+                    <div class="flex flex-row gap-x-2 items-center">
+
+                        <svg width="25" height="25" viewBox="0 0 512 512" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" fill="#000000"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <title>warning-filled</title> <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"> <g id="add" fill="#FFBB44" transform="translate(32.000000, 42.666667)"> <path d="M246.312928,5.62892705 C252.927596,9.40873724 258.409564,14.8907053 262.189374,21.5053731 L444.667042,340.84129 C456.358134,361.300701 449.250007,387.363834 428.790595,399.054926 C422.34376,402.738832 415.04715,404.676552 407.622001,404.676552 L42.6666667,404.676552 C19.1025173,404.676552 7.10542736e-15,385.574034 7.10542736e-15,362.009885 C7.10542736e-15,354.584736 1.93772021,347.288125 5.62162594,340.84129 L188.099293,21.5053731 C199.790385,1.04596203 225.853517,-6.06216498 246.312928,5.62892705 Z M224,272 C208.761905,272 197.333333,283.264 197.333333,298.282667 C197.333333,313.984 208.415584,325.248 224,325.248 C239.238095,325.248 250.666667,313.984 250.666667,298.624 C250.666667,283.264 239.238095,272 224,272 Z M245.333333,106.666667 L202.666667,106.666667 L202.666667,234.666667 L245.333333,234.666667 L245.333333,106.666667 Z" id="Combined-Shape"> </path> </g> </g> </g></svg>
+
+                    </div>
+                </div>
+            }
+
+
+
+
+        }
+
+            @if(!mensajes_table){
+
+
+
+                <div class="bodycolumn   flex flex-col gap-y-5 pt-5 pl-5 " >
+                    @if (data.datosXml.abierto==2){
+                        <table style="width: 100%; background: transparent; border: 0;">
+                            <tbody>
+                            <tr style="background: none; border: 0;">
+                                <td style="border: 0;">
+
+                                </td>
+
+                                <td style="border: 0;text-align: end">
+
+                          <span class="pull-right">
+
+                              @if (data.valsap.length > 0) {
+                                  @if (data.valsap[0].mensaje_sap != '') {
+                                      <strong>
+
+                              {{ data.valsap[0].mensaje_sap }}
+
+                            </strong>
+                                  }
+                              }
+                              @if(data.valsap.length == 0 && data.valsapcom.length>0){
+                                  @if (data.valsapcom[0].mensajeSap != '') {
+                                      <strong>
+
+                              {{ data.valsapcom[0].mensajeSap }}
+
+                            </strong>
+                                  }
+                              }
+
+
+                          </span>
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    }
+
+
+                    <app-detalle-sap-documentos
+                            [data]="data.valsap"
+                            [datacom]="data.valsapcom"
+                            (importeChange)="importeFinal=$event"
+                    >
+                    </app-detalle-sap-documentos>
+
+                    @if (data.datosXml.guia != '') {
+                        <div class="flex flex-col gap-y-1">
+        <span class="font-bold">
+          Guia de Remision
+        </span>
+                            <span>{{ data.datosXml.guia }}</span>
+
+                        </div>
+                    }
+                    @if (data.datosXml.numeroLiquidacionPorte != '' || data.datosXml.ordenPorte!='') {
+
+                        <div class="flex flex-row gap-x-2">
+                            @if(data.datosXml.numeroLiquidacionPorte!=''){
+                                <div class="flex flex-col gap-y-1">
+                                <span class="font-bold">
+                                  N° Liquidación Porte
+                                </span>
+                                    <span>{{ data.datosXml.numeroLiquidacionPorte }}</span>
+
+                                </div>
+                            }
+                            @if(data.datosXml.ordenPorte!=''){
+                                <div class="flex flex-col gap-y-1">
+                                <span class="font-bold">
+                                  N° Orden Porte
+                                </span>
+                                    <span>{{ data.datosXml.ordenPorte }}</span>
+
+                                </div>
+                            }
+                        </div>
+
+                    }
+
+
+                </div>
+            } @else {
+                <span></span>
+            }
+            @if (data.valmensajes.length > 0 && mensajes_table) {
+            <div class="bodycolumn flex flex-col gap-y-5 pt-5 pl-5">
+                    <div class=" flex flex-row justify-start">
+                        <div class=" pt-4">
+
+
+                            <table class="px-3 w-full"
+                                   style="font-size:12px;table-layout: auto">
+
+                                <tr>
+                                    <th
+                                            style="padding: 5px !important;text-align: center !important;">
+                                        Codigo
+                                    </th>
+                                    <th
+                                            style="padding: 5px !important;text-align: center !important;">
+                                        Mensaje
+                                    </th>
+
+
+                                </tr>
+
+                                @for (item of data.valmensajes; track item) {
+                                    <tr>
+                                        <td
+                                                style="padding: 5px 0 !important;text-align: center !important;font-weight: normal">
+                                            {{ item.name }}
+                                        </td>
+                                        <td class=""
+                                            style="padding: 5px 2px !important;text-align: left !important;font-weight: normal">
+                                            {{ item.message }}
+                                        </td>
+
+
+                                    </tr>
+                                }
+
+
+                            </table>
+
+
+                        </div>
+                    </div>
+
+            </div>
+            }
+
+        </div>
+
+
+</div>
+
+<p-dialog [(visible)]="visibleModal" [modal]="true" [style]="{maxHeight:'100%',background:'white',
+width:'500px'
+}" [position]="'center'"
+          [draggable]="false" [resizable]="true" [dismissableMask]="true">
+
+    <ng-template pTemplate="header">
+        <div class="modal-header flex flex-row w-full px-4 ">
+
+            <div class="a w-1/2">
+                <h3 class="modal-title py-5" id="exampleModalLabel" style="font-size: 21px;font-family: Rubik, sans-serif;color: rgb(49, 49, 49)">Levantar Rechazo</h3>
+            </div>
+
+
+
+        </div>
+    </ng-template>
+
+
+
+
+
+    <div class="flex flex-col gap-y-2 px-4 py-2">
+
+        <h3>Ingrese Motivo</h3>
+
+        <textarea class="w-full h-32 outline-none" [(ngModel)]="motivo" ></textarea>
+
+
+
+    </div>
+
+
+
+    <ng-template pTemplate="footer"  >
+        <div class="flex flex-row gap-x-2 w-full justify-end items-center mt-4">
+            <div class="finalbutton " style="right: 0"  (click)="lenvatarRechazo()">
+                <button  style="background: #0fb8d7 !important;color:white" class="py-2 px-3 text-base">Guardar</button>
+            </div>
+            <div class="finalbutton " style="right: 0"  (click)="this.visibleModal=!this.visibleModal" >
+                <button style="background: #dadfe0 !important;color:white" class="py-2 px-3 text-base">Cancelar</button>
+            </div>
+
+        </div>
+    </ng-template>
+</p-dialog>
+
+
+
+

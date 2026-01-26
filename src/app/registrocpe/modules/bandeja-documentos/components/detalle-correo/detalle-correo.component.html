@@ -1,0 +1,340 @@
+@defer (when finishload) {
+    <div
+            class="mail-view d-none bg-white d-md-block"
+            id="correo-seleccionado"
+            style="margin-left: 20px;">
+        <div
+                class="wrap w-full xl:w-full lg:w-full sm:w-full flex flex-row pt-5 pl-2"
+                style="border: solid 0px blue;height: 70px">
+
+
+
+
+                <div (click)="mostrarCorreo(data.correo)"
+                        class="w-3/4 flex flex-row gap-x-3 items-center"
+                        style="border: solid 0px red;align-content: center;justify-items: center;">
+                    @if (data.correo != null) {
+                    <label
+                            class="badge"
+
+                            id="estado_factura" [ngClass]="data.correo.estado=='Error' ? 'badge-error':'badge-success'"
+                            style="margin: 1% 2%;">
+                        <span class="label ">
+                            {{data.correo.estado}}
+
+                        </span>
+                    </label>
+                    <span>{{data.correo.fechaEnvio}}</span>
+                    }
+
+                </div>
+
+
+
+
+            <div
+                    class="w-1/4 flex flex-row justify-end pr-5"
+                    style="border: solid 0px green">
+                <button (click)="responder()"
+
+                        class="btn btn-danger pull-right flex flex-row items-center"
+                        data-target="#rechazar"
+                        data-toggle="modal"
+                        style="margin: 1% 2%;">
+                    <i
+                            class="fas fa-paper-plane"
+                            style="color:rgb(52, 97, 135)"></i>
+                    Responder
+                </button>
+            </div>
+        </div>
+
+
+        <br
+                clear="all">
+        <div
+                class="message-body estilo-scroll"
+                style="text-align: justify;font-size: 12px;max-height: 410px;overflow-y:auto;">
+            <div
+                    class="sender-details">
+                <div
+                        class="details gap-y-1 ">
+                    <h2
+                            style="font-size: 24px">
+                        <strong
+                                id="asunto">{{ data?.asunto }} </strong>
+                    </h2>
+
+                    <span
+                            id="nom_prov"
+                            style="font-size: 18px;font-weight:bolder;">RAZÓN SOCIAL: {{ data?.razonSocial }}
+        </span>
+                    <br>
+                    <span
+                            id="ruc_sender"
+                            style="font-size: 16px;font-weight:bolder;">RUC: {{ data?.ruc }} </span>
+                    <span
+                            id="factura_sender"
+                            style="font-size: 16px;font-weight:bolder;">- FACTURA: {{ data?.comprobante }}
+        </span>
+                    <br>
+                    <!--<span id="ruc_receptor" style="font-size: 16px;font-weight:bolder;"> {{
+                        data?.pertence.length>0 ? '' : 'xml de la factura no pertenece a ninguna de las empresas de Marinasol'}}</span>-->
+
+                    <p
+                            class="sender-email"
+                            id="sender">{{ data?.envia }}</p>
+
+                    <div
+                            class="flex flex-row w-full"
+                            style="border:solid 0px blue">
+                        <div
+                                class="w-1/2 flex flex-row"
+                                style="border: solid 0px red">
+                            <p
+                                    class="msg-subject pull-left "
+                                    id="fecha_email">{{ data?.fecha }}</p>
+                        </div>
+                        <div
+                                class="w-1/2 flex flex-row"
+                                style="border: solid 0px green;justify-content:flex-end">
+                            <p
+                                    class="pull-right "
+                                    id="hora_email">{{ data?.hora }}</p>
+                        </div>
+                    </div>
+                    <br
+                            clear="all">
+
+
+                </div>
+            </div>
+            <div
+                    class="message-content"
+                    id="cuerpo_email"></div>
+
+            <hr>
+            <div
+                    class="attachments-sections">
+                <ul
+                        id="archivos_email">
+
+                    @for (item of data.archivos; track item.id) {
+                        <li
+                                class="estilo-archivo">
+
+                            <div
+                                    class="div">
+                                <a
+                                        [href]="Config.API_URL + '/bandeja/archivo/' + item?.id"
+                                        target="_blank"
+                                        [title]="item?.nombre"><img
+                                        src="assets/otros.png"
+                                        style="width: 70%;display: inherit;vertical-align: inherit"><span
+                                        class="file-name recortar">{{ item?.nombre }}</span>
+                                    <div
+                                            class="buttons flex flex-col">
+                  <span
+                          class="file-size">{{ item?.peso }}
+                      Kb</span><br><span
+                                            class="label label-info"
+                                            style="text-overflow: ellipsis;overflow: hidden">
+
+                {{ item.etiqueta }}
+
+                </span>
+                                    </div>
+                                </a>
+
+
+                            </div>
+                        </li>
+                    }
+
+
+                </ul>
+            </div>
+            <br
+                    clear="all">
+
+            <strong
+                    [innerHTML]="data.estado==1 ?   'Correo pendiente de verificación' : ''"
+                    id="mensaje_estado_validacion"></strong>
+            <br>
+
+            @if ((data.estado == 3 || data.estado == 5 || data.estado == 2) && data.estadoComprobante != '') {
+                <div
+                        id="detalle_verificacion_xml"
+                        style="display: block;"
+                >
+                    <hr>
+
+                    <strong>Comprobación
+                            XML:</strong>
+                    <table
+                            style="border-collapse: separate;border-spacing: 2px;"
+                            class="tabla-estado">
+                        <tbody>
+                        <tr>
+                            <td>
+                                Estado
+                                Comprobante
+                                :
+                            </td>
+                            <td>
+
+
+                                @switch (data?.estadoComprobante) {
+
+
+                                    @case ('COMPROBANTE ACEPTADO') {
+                                        <span
+                                                class="badge badge-success"
+                                        >{{ data?.estadoComprobante }}</span>
+                                    }
+                                    @case ('PENDIENTE DE VALIDACION') {
+                                        <span
+                                                class="badge badge-warning"
+                                        >{{ data?.estadoComprobante }}</span>
+                                    }
+                                    @default {
+                                        <span
+                                                class="badge badge-error"
+                                        >{{ data?.estadoComprobante }}</span>
+                                    }
+
+
+                                }
+
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                Estado
+                                Contribuyente
+                                :
+                            </td>
+                            <td>
+
+
+                                @if (Object.keys(data.respuestaSunat).length > 0) {
+                                    <span
+                                            class="badge badge-success"
+                                            id="es_con">
+                  @switch (data.respuestaSunat.data.estadoRuc) {
+
+                      @case ('00') {
+
+                          ACTIVO
+
+
+                      }
+                      @case ('01') {
+
+                          BAJA PROVISIONAL
+
+
+                      }
+                      @case ('02') {
+
+                          BAJA PROV. POR OFICIO
+
+
+                      }
+                      @case ('03') {
+
+                          SUSPENSION TEMPORAL
+
+
+                      }
+                      @case ('10') {
+
+                          BAJA DEFINITIVA
+
+
+                      }
+                      @case ('11') {
+
+                          BAJA DE OFICIO
+
+
+                      }
+                      @case ('22') {
+
+                          INHABILITADO-VENT.UNICA
+
+
+                      }
+                      @default {
+
+                      }
+                  }
+           </span>
+                                }
+
+
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                Condición
+                                Contribuyente
+                                :
+                            </td>
+                            <td>
+
+
+                                @if (Object.keys(data.respuestaSunat).length > 0) {
+                                    <span
+                                            class="badge badge-success"
+                                            id="cond_con">
+            @switch (data.respuestaSunat.data.condDomiRuc) {
+
+                @case ('00') {
+                    HABIDO
+                }
+                @case ('09') {
+                    PENDIENTE
+                }
+                @case ('11') {
+                    POR VERIFICAR
+                }
+                @case ('12') {
+                    NO HABIDO
+                }
+                @case ('20') {
+                    NO HALLADO
+                }
+                @default {
+
+                }
+
+            }
+                     </span>
+                                }
+
+
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+            }
+
+
+            <h1 *ngIf="data.observacion!=null">
+                <strong>
+                    <h2 [innerHTML]="this.formatdata(data.observacion) | safeHtmlPipe"></h2>
+                </strong>
+            </h1>
+
+
+            <hr>
+
+
+        </div>
+    </div>
+
+
+}

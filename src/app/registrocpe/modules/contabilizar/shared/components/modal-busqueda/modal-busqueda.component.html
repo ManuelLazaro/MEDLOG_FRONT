@@ -1,0 +1,60 @@
+<div aria-labelledby="titulo-modal" aria-modal="true" class="modal-overlay" role="dialog">
+  <div class="modal">
+    <div class="modal__header">
+      <div class="modal__title" id="titulo-modal">Seleccionar </div>
+      <button (click)="cerrar()" aria-label="Cerrar" class="modal__close">✕</button>
+    </div>
+
+    <div class="toolbar">
+      <div class="search">
+        <svg aria-hidden="true" class="icon-left" fill="none" viewBox="0 0 24 24">
+          <path d="M21 21l-4.2-4.2M10.8 18a7.2 7.2 0 1 1 0-14.4 7.2 7.2 0 0 1 0 14.4z"
+                stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+        </svg>
+        <input (keyup)="containsFunctionFor(buscar.value) " #buscar placeholder="Buscar..." type="text"/>
+      </div>
+    </div>
+
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+        <tr>
+          <th>#</th>
+
+          @for (item of tableConfig;track item.field){
+            <th>{{item.label}}</th>
+          }
+
+          <!--<th>Clave</th>
+          <th>Valor</th>-->
+        </tr>
+        </thead>
+        <tbody>
+          @for (item of temp; track item) {
+
+            <tr [ngClass]="item.selected ? 'selected':''">
+              <td><input class="checkbox" type="checkbox" [(ngModel)]="item.selected" (change)="cambio(item)"></td>
+              @for (item2 of tableConfig;track item2.field){
+                <td>{{item[item2.field]}}</td>
+              }
+
+            </tr>
+          }
+
+
+        </tbody>
+      </table>
+    </div>
+
+
+
+    <div class="modal__footer">
+      <span style="color:var(--muted); font-size:13px;">{{cantidadSeleccionados()}} seleccionables</span>
+      <button class="btn btn--primary" (click)="aceptar()">Aceptar</button>
+    </div>
+  </div>
+</div>
+
+
+

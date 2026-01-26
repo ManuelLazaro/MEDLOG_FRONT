@@ -1,0 +1,132 @@
+
+<div class="header py-2" style="border-bottom: solid 1px lightgrey">
+    <a href="#" class="back-button"></a>
+    <h1>Comprobantes Contabilizados Por Usuario</h1>
+    <a href="#" class=""></a>
+</div>
+
+<div class="date-container date-range">
+
+    <div class="flex flex-row gap-x-2">
+        <select (change)="cambiarRango(dato.value)" #dato class="">
+            @for (item of dateRange;track item){
+                <option [value]="item.range">
+                    <div class="date-selector">{{ item.text }}</div>
+                </option>
+            }
+        </select>
+
+    </div>
+    <span style="font-weight: bold">{{calculateDateRange(dato.value)}}</span>
+</div>
+<div class="stats flex flex-col  justify-center">
+    <div class="big-number">{{ data.length  }}</div>
+    <div class="subtitle">Comprobantes Contabilizados Por Usuario</div>
+</div>
+
+
+<div class="flex flex-col gap-y-8 gap-x-8 w-full justify-start ">
+
+
+
+
+    @if (!loading){
+        <ngx-charts-gauge
+
+                [view]="view"
+                [scheme]="colorScheme"
+                [results]="single"
+                [legend]="legend"
+
+                [legendPosition]="legendPosition"
+                [legendTitle]="'Usuarios'"
+                [showText]="true"
+                [max]="maxValue"
+                [smallSegments]="5"
+
+                [bigSegments]="5"
+                (window:resize)="onResize($event)"
+                #chart
+
+
+        >
+        </ngx-charts-gauge>
+
+
+    }
+
+
+</div>
+
+
+
+
+<div class="content-principal bg-white flex flex-col  ">
+
+    <strong ><h4 class="px-12">Por Usuario</h4></strong>
+
+    <div class="flex flex-row gap-x-2 py-4 px-12">
+        <button [ngClass]="opSelected==0 ? 'opselected' : ''" (click)="opSelected=0">Todos</button>
+        <button [ngClass]="opSelected==1 ? 'opselected' : ''" (click)="opSelected=1">DAZZLE</button>
+        <button [ngClass]="opSelected==2 ? 'opselected' : ''" (click)="opSelected=2">No DAZZLE</button>
+    </div>
+
+
+
+
+
+    @if (!loading){
+
+        <div class="flex flex-col ">
+            @for (item of contabilizados_escenarios;track item){
+
+
+              <div class="">
+                  <span class="pb-2 px-12" style="font-size:.75rem">{{item.name}}</span>
+                  <div class="flex flex-row w-full items-center gap-x-2 px-12  ">
+
+                      <div class="flex flex-col w-full ">
+
+
+
+                          <app-grafico-barras [total]="calcularMax()" [nodazzle]="item.valuenodazzle" [dazzle]="item.valuedazzle" [opcion]="opSelected" ></app-grafico-barras>
+
+
+                      </div>
+                      <div class="items-center flex flex-row justify-end text-end">
+
+                          @if (opSelected==0){
+
+
+                              <span style="min-width:50px;font-size:.75rem;font-weight:bold">{{item.value}}  </span>
+
+                          } @else if (opSelected==1){
+
+                              <span style="min-width:50px;font-size:.75rem;font-weight:bold">{{item.valuedazzle}}  </span>
+                          } @else if(opSelected==2) {
+
+                              <span style="min-width:50px;font-size:.75rem;font-weight:bold">{{item.valuenodazzle}}  </span>
+                          }
+
+
+
+                      </div>
+                  </div>
+              </div>
+
+
+            }
+        </div>
+        <br>
+        <br>
+        <br>
+
+
+
+
+    }
+
+
+
+
+</div>

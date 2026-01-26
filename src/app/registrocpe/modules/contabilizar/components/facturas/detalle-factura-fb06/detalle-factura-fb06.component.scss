@@ -1,0 +1,265 @@
+.detail-row-item {
+  max-height: 20px !important;
+  overflow: hidden !important;
+}
+
+th,
+td {
+  padding-top: 8px;
+  background: #c9d8e7;
+  padding-bottom: 8px;
+
+}
+
+td {
+  padding-right: 7px;
+  padding-left: 4px;
+}
+
+.detail-row {
+  display: flex;
+  flex-direction: column;
+
+  row-gap: 1rem;
+  padding-top: 1rem;
+  text-overflow: ellipsis;
+}
+
+.detail-row-item {
+  text-overflow: ellipsis !important;
+}
+
+.principal,
+.detail-row-item {
+  text-overflow: ellipsis;
+}
+
+.form-control {
+  background-color: #ffffff;
+  border: 1px solid #e4e7ea;
+  border-radius: 0;
+  box-shadow: none;
+  color: #565656;
+  height: 38px;
+  max-width: 100%;
+  padding: 7px 12px;
+  transition: all 300ms linear 0s;
+}
+
+select {
+  border-collapse: collapse;
+  box-sizing: border-box;
+  margin: 0;
+  font-family: inherit;
+  text-transform: none;
+  word-wrap: normal;
+  display: inline-block;
+
+  padding: 0.375rem 1.75rem 0.375rem 0.75rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #495057;
+  vertical-align: middle;
+  background: #fff url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='4' height='5' viewBox='0 0 4 5'%3e%3cpath fill='%23343a40' d='M2 0L0 2h4zm0 5L0 3h4z'/%3e%3c/svg%3e") no-repeat right 0.75rem center/8px 10px;
+  border: 1px solid #ced4da;
+  border-radius: 0.25rem;
+  appearance: none;
+  transition: none;
+  margin-top: 0.25rem !important;
+  margin-bottom: 0.25rem !important;
+  margin-right: 0.5rem !important;
+  width: 190px;
+  font-size: 12px;
+}
+
+.inputselect {
+  border-collapse: collapse;
+  box-sizing: border-box;
+  margin: 0;
+  font-family: inherit;
+  text-transform: none;
+  word-wrap: normal;
+  display: inline-block;
+
+  padding: 0.375rem 1.75rem 0.375rem 0.75rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #495057;
+  vertical-align: middle;
+  /*background: #fff url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='4' height='5' viewBox='0 0 4 5'%3e%3cpath fill='%23343a40' d='M2 0L0 2h4zm0 5L0 3h4z'/%3e%3c/svg%3e") no-repeat right 0.75rem center/8px 10px*/
+  border: 1px solid #ced4da;
+  border-radius: 0.25rem;
+  appearance: none;
+  transition: none;
+  margin-top: 0.25rem !important;
+  margin-bottom: 0.25rem !important;
+  margin-right: 0.5rem !important;
+  width: 190px;
+  font-size: 12px;
+}
+
+.btn-info {
+  background-color: #427cac;
+  border-color: #11cdef;
+  box-shadow: 0 4px 6px rgba(50, 50, 93, .11), 0 1px 3px rgba(0, 0, 0, .08);
+  border-radius: 3px;
+
+  align-items: center;
+  align-content: center;
+  font-family: "72", "72full", Arial, Helvetica, sans-serif;
+  font-weight: 400;
+  color: rgb(255, 255, 255);
+  text-align: center;
+
+  vertical-align: middle;
+  cursor: pointer;
+  user-select: none;
+}
+
+.contabilizado {
+  background: #AEEB95 !important;
+}
+
+.btn-disabled {
+  display: none;
+}
+
+#tabla_detalle {
+
+  tbody {
+    tr {
+      td {
+        font-size: 11px !important;
+        font-weight: normal !important;
+      }
+    }
+  }
+
+
+}
+
+.tabla-detalle {
+  margin: 0;
+  font-size: 11px;
+  width: 100%;
+  font-weight: normal;
+  background: #c9d8e7;
+  border: 4px solid transparent;
+}
+
+.tabla-normal {
+  margin: 0;
+  font-size: 13px;
+  width: 100%;
+  background: #c9d8e7;
+  border: 4px solid transparent;
+}
+
+.activetabs {
+  background: #8cb4dc;
+  clip-path: polygon(21% 0, 100% 0, 100% 100%, 0% 100%);
+  padding: 0 25px;
+  font-weight: bold !important;
+
+  a {
+    font-weight: bold !important;
+  }
+}
+
+.noactivetabs {
+  background: transparent;
+
+  clip-path: none;
+}
+
+.activecontent {
+  display: block;
+}
+
+.noactivecontent {
+  display: none !important;
+}
+
+.ponerver {
+  background: #AEEB95 !important;
+}
+
+.referencialink,
+.cuentamayorlink {
+  cursor: pointer;
+}
+
+
+:host ::ng-deep {
+  .as-split-gutter[role="separator"] {
+    height: 400px !important;
+  }
+}
+
+
+.cabecera-contabilizacion {
+  background: #c9d8e7;
+  border: 4px solid #a9c6de;
+  @apply flex flex-row gap-x-2 pl-7 pb-8 pt-2;
+  .datos-1 {
+
+    @apply flex flex-col gap-y-5  w-auto;
+
+
+    .datos-1-child {
+      @apply flex flex-row  gap-x-4;
+
+
+      div:first-child {
+        @apply flex flex-row gap-x-1  items-center;
+
+
+        input, select {
+          max-height: 1.3rem;
+        }
+
+
+        div:first-child {
+          min-width: 150px;
+
+        }
+      }
+
+      div:last-child {
+        @apply flex flex-row gap-x-1  items-center;
+        input {
+          max-height: 1.3rem;
+        }
+        .text-no-cabeza {
+          min-width:120px !important;
+          @apply justify-start;
+          span{
+            width:100%;
+          }
+        }
+
+        .text-cabeza {
+          min-width: 150px !important;
+          justify-content: flex-start !important;
+        }
+
+      }
+    }
+
+  }
+  .datos-3 {
+    @apply w-1/2;
+    .span-text{
+      div{
+        span{
+          min-width: 150px;
+          text-align: left;
+        }
+      }
+    }
+    .span-data{
+      width:100%;
+    }
+
+  }
+}

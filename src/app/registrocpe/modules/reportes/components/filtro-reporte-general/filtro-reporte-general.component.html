@@ -1,0 +1,116 @@
+<div class="wraper-controls pb-2 pt-4">
+
+
+  <form>
+    <div class="analista-controls-secondary" style="font-size: 12px">
+      <div class="wrap-controls-secondary w-full">
+
+
+        <form (submit)="filterGlobal(ruc, 'contains','none','ruc')" class="ruc xl:h-7">
+          <div class="input-group flex flex-row">
+            <div class="load xl:h-10">
+              <button (click)="load()"
+                      class="form-control btn xl:h-full"
+                      id="buscar"
+                      name="buscar"
+                      style="border-radius: 30%; width: 40px; background: #427cac;margin-top:-5px"
+                      title="Buscar"
+                      type="button">
+                <i class="fas fa-sync-alt" style="color: white;"></i>
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <!-- RUC -->
+        <form (submit)="filterGlobal(ruc, 'contains','none','ruc')" class="ruc xl:h-7">
+          <div class="input-group flex flex-row">
+            <input #ruc [disabled]="filterSignal()" class="form-control w-36"
+                   placeholder="RUC" style="font-size: 12px !important" type="text">
+            <div class="input-group-append xl:h-full">
+              <button (click)="filterGlobal(ruc, 'contains','none','ruc')"
+                      [disabled]="filterSignal()"
+                      class="btn btn-outline-secondary btn_buscar xl:h-7"
+                      style="background: #427cac;" type="button">
+                <i class="fa fa-search px-2" style="color: white;"></i>
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <!-- Razón Social -->
+        <form (submit)="filterGlobal(razon, 'contains','none','nombres_razon_social')" class="razon xl:h-7">
+          <div class="input-group flex flex-row">
+            <input #razon [disabled]="filterSignal()" class="form-control w-40"
+                   placeholder="Razón Social" style="font-size: 12px !important" type="text">
+            <div class="input-group-append xl:h-full">
+              <button (click)="filterGlobal(razon, 'contains','none','nombres_razon_social')"
+                      [disabled]="filterSignal()"
+                      class="btn btn-outline-secondary xl:h-7"
+                      style="background: #427cac;" type="button">
+                <i class="fa fa-search px-2" style="color: white;"></i>
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <!-- Tipo Comprobante -->
+        <div class="tipo xl:h-7 relative">
+          <select (change)="filterGlobal($event, 'equals','none','tipo_cp_doc')"
+                  [disabled]="filterSignal()"
+                  class="custom-select block appearance-none w-full xl:h-full px-4 pr-8 rounded leading-tight focus:outline-none focus:bg-white focus:border-gray-500"
+                  id="tipo" name="tipo">
+            <option value="">Tipo Comprobante</option>
+            <option value="01">Factura</option>
+            <option value="07">Nota Crédito</option>
+            <option value="08">Nota Débito</option>
+          </select>
+          <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-700">
+            <svg class="fill-current h-4 w-4" viewBox="0 0 20 20">
+              <path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- N° Comprobante -->
+        <form (submit)="filterGlobal(comprobante, 'contains','none','nro_cdp_inicial')" class="comprobante xl:h-7">
+          <div class="input-group flex flex-row">
+            <input #comprobante [disabled]="filterSignal()" class="form-control"
+                   placeholder="N° Comprobante" style="font-size: 12px !important" type="text">
+            <div class="input-group-append xl:h-full">
+              <button (click)="filterGlobal(comprobante, 'contains','none','nro_cdp_inicial')"
+                      [disabled]="filterSignal()"
+                      class="btn btn-outline-secondary xl:h-7"
+                      style="background: #427cac;" type="button">
+                <i class="fa fa-search px-2" style="color: white;"></i>
+              </button>
+            </div>
+          </div>
+        </form>
+
+
+
+        <!-- Moneda -->
+        <div class="moneda xl:h-7 relative">
+          <select (change)="filterGlobal($event, 'equals','none','moneda')"
+                  [disabled]="filterSignal()"
+                  class="custom-select block appearance-none w-full xl:h-full px-4 pr-8 rounded leading-tight focus:outline-none focus:bg-white focus:border-gray-500"
+                  id="moneda" name="moneda">
+            <option value="">Moneda</option>
+            <option value="PEN">Soles</option>
+            <option value="USD">Dólares</option>
+            <option value="EUR">Euros</option>
+          </select>
+          <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-700">
+            <svg class="fill-current h-4 w-4" viewBox="0 0 20 20">
+              <path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/>
+            </svg>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </form>
+</div>
+
+<p class="w-full px-1" style="background: #f5f5f5; color: black;">{{mensajetable}}</p>

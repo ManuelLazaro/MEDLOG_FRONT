@@ -1,0 +1,267 @@
+
+
+<div class="wraper-conta xl:px-5 xl:py-4 sm:px-10 lg:px-10  xl:w-full  lg:w-full  w-full " style="padding-bottom:70px">
+    <div class="container-conta xl:mt-14 xl:m-auto lg:m-auto xl:flex-col lg:flex-col sm:flex-col flex-col xl:w-full lg:w-full sm:w-full">
+
+
+        <div class="first-header">
+
+            <app-titulo-pagina [properties]="propiedades"></app-titulo-pagina>
+
+            <div class="wraper-controls  py-7 flex flex-col gap-y-3 px-16 " >
+
+                <div class="controls-primary m-auto  w-full xl:w-full lg:w-full  sm:w-full  " >
+
+                    <div class="wrap-controls-primary gap-x-8 w-full xl:w-full lg:w-full  sm:w-full      ">
+
+                        <div class="load   xl:h-8 " >
+
+                            <button class="form-control btn xl:h-full"
+                                    id="buscar"
+                                    name="buscar"
+                                    style="border-radius: 30%; width: 35px;background: #427cac;" title="Buscar"
+                                    (click)="loadData()"
+                                    type="button"
+                                    value="Buscar"
+                            ><i class="fas fa-sync-alt"
+                                style="color: white;font-size: 14px"
+                            ></i></button>
+
+                        </div>
+
+                        <div class="buscador xl:h-8">
+                            <div class="input-group flex flex-row h-full ">
+                                <input class="form-control w-96"
+                                       id="factura"
+                                       name="factura"
+                                       placeholder=""
+                                       type="text"
+                                       #input>
+                                <div class="input-group-append xl:h-full">
+                                    <button class="btn btn-outline-secondary btn_buscarsocial xl:h-8"  style="background: #427cac; " (click)="filterGlobal(input.value, 'contains')"
+                                            type="button"><i class="fa fa-search px-3" style="color: white;font-size: 14px" ></i></button>
+                                </div>
+
+
+                            </div>
+
+                        </div>
+                        <div class="buscador xl:h-8">
+                            <div class="input-group flex flex-row h-full ">
+                                <div class="input-group-append xl:h-full">
+                                    <button class="btn btn-outline-secondary btn_buscarsocial xl:h-8"  style="background: #427cac; " (click)="exportarExcel()"
+                                            type="button"><i class="fa fa-download px-3" style="color: white;font-size: 14px" ></i></button>
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="control-secunadary flex flex-col gap-y-1 w-72" >
+
+
+
+                            <select #select34 (change)="cambiar(select34.value)" #ss class="block appearance-none w-1/4   px-4 pr-8 xl:h-full  rounded leading-tight focus:outline-none focus:bg-white focus:border-gray-500">
+                                <option value="10">10</option>
+                                @for (item of [15,20,25,50,100,200,300,500];track item){
+                                    <option [value]="item">{{item}}</option>
+                                }
+                            </select>
+
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+                <div class="controls-secundary m-auto w-full xl:w-full lg:w-full sm:w-full" >
+
+                    <div class="wrap-controls-secundary flex flex-row gap-x-3 w-full">
+
+                        <div class="control-secunadary flex flex-col gap-y-1 w-72" >
+
+                            <span>Sociedad</span>
+
+                            <select #select2 (change)="filterGlobal(select2.value, 'contains')" #ss class="block appearance-none w-full xl:h-full  px-4 pr-8 xl:h-full  rounded leading-tight focus:outline-none focus:bg-white focus:border-gray-500"
+
+                            >
+                                <option value="">Sociedad</option>
+                                @for (item of sociedades;track item){
+                                    <option value="{{item}}">{{item}}</option>
+                                }
+
+
+
+
+                            </select>
+
+
+                        </div>
+
+                        <div class="control-secunadary flex flex-col gap-y-1 w-72" >
+
+                            <span>Tipo</span>
+                            <select class="custom-select " #select (change)="filterGlobal(select.value, 'contains')"
+                                    style="font-size: 12px;">
+
+                                <option value="">Todos</option>
+                                <option value="FACTURA">FACTURA</option>
+                                <option value="RHE">RHE</option>
+                                <option value="N_CREDITO">N_CREDITO</option>
+                                <option value="N_DEBITO">N_DEBITO</option>
+
+
+                            </select>
+
+
+                        </div>
+
+                        <div class="control-secunadary flex flex-row gap-y-1 w-72 items-end" >
+
+                            <input  class=" w-96"
+                                    placeholder="RUC" #rucs
+                                    type="text"
+                            >
+                            <button class=" "
+                                    style="background: #427cac; height: 35px"
+                                    (click)="filterGlobal(rucs.value, 'contains')"
+                                    type="button"
+                            >
+                                <i  class="fa fa-search px-3"
+                                    style="color: white;font-size: 14px"
+                                ></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="contabilizar-content-table w-full pb-10  ">
+            <table
+            >
+
+
+
+
+                <thead >
+                <tr>
+                    <th [style]="{'width':'100px'}" >Detalle</th>
+
+                    @for (item of cols;track item){
+
+                        <th>
+                            {{item}}
+                        </th>
+                    }
+                </tr>
+                </thead>
+
+                <tbody >
+                    @for (item of data  | paginate
+                        : {
+                            currentPage: currentPage,
+                            itemsPerPage: sizeLimit,
+                            totalItems: data.length,
+                            id:'parent',
+                        }; ; track item){
+                        <tr #rowElement >
+                            <td [style]="{'width':'50px'}" (click)="togleRow(item,rowElement)"  [ngClass]="!item.anulado ? '' : 'filacontabilizada'" >
+
+                                <i class="fas fa-chevron-down"></i>
+
+                            </td>
+                            <td [ngClass]="!item.anulado ? '' : 'filacontabilizada'" >{{item.tipo_documento}}
+
+
+                            </td>
+                            <td [ngClass]="!item.anulado ? '' : 'filacontabilizada'"  >{{item.abbreviation}}</td>
+                            <td [ngClass]="!item.anulado ? '' : 'filacontabilizada'"  >{{item.ruc}}</td>
+
+
+                            <td style="text-align:left !important;" class="" [ngClass]="!item.anulado ? '' : 'filacontabilizada'"  >
+
+                                <span class="text-left w-full">{{item.razon_social | slice:0:28}}</span>
+
+                            </td>
+                            <td  style="width:auto"
+                                 [ngClass]="!item.anulado ? '' : 'filacontabilizada'"  >{{item.tipo_xml}}</td>
+                            <td [ngClass]="!item.anulado ? '' : 'filacontabilizada'" >{{item.comprobante}}</td>
+                            <td [ngClass]="!item.anulado ? '' : 'filacontabilizada'"  >{{item.emision_date | fechaHoraFormat :'YYYY-MM-DDTHH:mm':'DD/MM/YYYY' }}</td>
+                            <td [style]="{'width':'80px'}" [ngClass]="!item.anulado ? '' : 'filacontabilizada'" >{{item.currency}}</td>
+                            <td [ngClass]="!item.anulado ? '' : 'filacontabilizada'" >{{item.amount_wth_igv | number:'1.2-3':'en-US'}}</td>
+                            <td [ngClass]="!item.anulado ? '' : 'filacontabilizada'" >{{item.igv | number:'1.2-3':'en-US'}}</td>
+                            <td [ngClass]="!item.anulado ? '' : 'filacontabilizada'"  >{{item.amount |  number:'1.2-3':'en-US'}}</td>
+                            <td [ngClass]="!item.anulado ? '' : 'filacontabilizada'" >{{item.doc_reference}}</td>
+                            <td [ngClass]="!item.anulado ? '' : 'filacontabilizada'" >{{item.fecha_contabilizacion | fechaHoraFormat :'YYYY-MM-DD':'DD/MM/YYYY'}}</td>
+
+
+
+
+                        </tr>
+
+
+                        @if (item.open){
+                            <tr class="no-padding" style="padding: 0;" >
+                                <td class="no-padding" colspan="14" style="padding: 0;">
+
+                                    <app-detalle-factura-reporte [item]="item" />
+
+                                </td>
+                            </tr>
+                        }
+
+
+                    }
+
+
+                <tr>
+
+
+
+
+
+
+
+                    @if (data.length ==0){
+                        <tr>
+                            <td [attr.colspan]="14">
+                                Sin registros
+                            </td>
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+            <div class="w-full flex flex-row justify-center items-center py-2  bg-white">
+                <pagination-template
+                        [id]="'parent'"
+                >
+                    <span style="color:#6C757D;font-weight: 400;">Mostrando registros del {{currentPage == 1 ? currentPage : (currentPage*10)-9  }} al {{ ((currentPage) * 10) <=  data.length  ? (currentPage) * 10 :   data.length}} de un total de {{data.length}} registros</span>
+
+                </pagination-template>
+                <pagination-controls
+                        (pageChange)="currentPage = $event"
+                        [autoHide]="true"
+                        [id]="'parent'"
+                        [responsive]="true"
+                        nextLabel=""
+                        previousLabel=""
+
+
+                ></pagination-controls>
+            </div>
+
+        </div>
+
+
+
+
+
+    </div>
+
+
+</div>

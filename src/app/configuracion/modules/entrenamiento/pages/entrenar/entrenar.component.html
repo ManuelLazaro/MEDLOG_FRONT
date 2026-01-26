@@ -1,0 +1,155 @@
+<div class="wraper-contass xl:px-5 xl:py-4 sm:px-10 lg:px-10  xl:w-full  lg:w-full  w-full ">
+  <div class="container-contass xl:mt-14 xl:m-auto lg:m-auto xl:flex-col lg:flex-col sm:flex-col flex-col xl:w-full lg:w-full sm:w-full" style="background: #f5f5f5">
+
+
+    <div class="headers">
+
+      <div class="analista-headers">
+
+        <div class="header-analistas w-full xl:w-full lg:w-full  sm:w-full ">
+
+          <div
+            class="title-analistas xl:w-1/2 lg:w-1/2 sm:w-1/2 w-full xl:text-dazzle-strong lg:text-dazzle-strong sm:text-dazzle-strong text-dazzle-strong">
+
+            <h3 class="box-title flex flex-row gap-x-2" style="color: #346187 !important;font-size: 18px;font-weight: 400;text-shadow: 0 0 0.125rem #ffffff;padding-left: 15px;margin-top: -5px;margin-bottom: 2px;">
+              <i class="fas fa-cogs"></i> <a href="#"><span style="font-size: 26px;"></span> Carga de Documentos</a>
+            </h3>
+
+          </div>
+
+
+        </div>
+
+      </div>
+
+
+
+    </div>
+
+    <div class="wraper-entrenamiento  m-auto pt-5 px-5 pb-10 ">
+      <div class="wraper-controlss flex flex-row gap-x-5 mb-5 relative" >
+        <div class="controlsfirsts flex flex-row gap-x-2 text-base">
+          <button class="py-2 px-3 text-base" style="background: #2dce89;color:white" (click)="visibleModal=true">Cargar Documento</button>
+        </div>
+
+
+        <div class="finalbutton absolute" style="right: 0" >
+          <button (click)="entrenar()" style="background: #0fb8d7 !important;color:white" class="py-2 px-3 text-base">Entrenar</button>
+        </div>
+
+      </div>
+      <div class="content w-full">
+
+        <div>
+          <div></div><table class=" table-bordered table-hover  no-footer" >
+          <thead>
+          <tr>
+            <th class="text-left pr-5">Etiqueta</th>
+            <th class="text-left pl-5">Texto</th>
+
+          </tr>
+          </thead>
+          <tbody>
+          <tr role="row" class="trbusquedas" *ngFor="let item of data.intents">
+
+            <td>{{item?.tag}}</td>
+            <td>
+              {{item?.content}}
+
+
+            </td>
+
+
+
+          </tr></tbody></table>
+        </div>
+
+
+      </div>
+
+
+
+
+
+    </div>
+
+
+
+  </div>
+
+</div>
+
+
+
+<p-dialog  [(visible)]="visibleModal" [modal]="true" [style]="{maxHeight:'100%',background:'white',
+width:'500px'
+}" [position]="'top'"
+          [draggable]="false" [resizable]="true" [dismissableMask]="true">
+
+  <ng-template pTemplate="header">
+    <div class="modal-header flex flex-row w-full ">
+
+      <div class="a w-1/2">
+        <h3 class="modal-title py-5" id="exampleModalLabel" style="font-size: 21px;font-family: Rubik, sans-serif;color: rgb(49, 49, 49)">Cargar Documento</h3>
+      </div>
+
+
+
+    </div>
+  </ng-template>
+
+
+
+  <app-cargar-documento [visible]="visibleModal" ></app-cargar-documento>
+
+
+  <ng-template pTemplate="footer"  >
+    <div class="xl:flex xl:flex-row   py-2 btn btn-secondary xl:w-full xl:h-10 xl:mb-3 xl:justify-end xl:items-end  "  (click)="this.visibleModal=!this.visibleModal"  >
+
+
+      <button type="button"  class="" > Cerrar</button>
+    </div>
+  </ng-template>
+</p-dialog>
+
+
+<p-confirmDialog [style]="{width: '16.4rem'}" #cd key="json">
+
+  <ng-template pTemplate="header"   >
+
+  </ng-template>
+  <ng-template pTemplate="footer" >
+    <div class="py-2   bg-white dark:bg-gray-800 container  " >
+      <div class="w-full h-full text-center">
+        <div class="flex h-full flex-col justify-between">
+
+          <p class="text-gray-800 dark:text-gray-200 text-xl font-bold mt-4">
+            ADVERTENCIA
+          </p>
+          <p class="text-gray-600 dark:text-gray-400 text-xs py-2 ">
+            ¿Esta seguro que desea generar el JSON?
+          </p>
+          <div class="flex items-center justify-between gap-4 w-full mt-8 ">
+            <button (click)="cd.accept()" type="button" class="py-2 px-4  bg-dazzle-strong  focus:ring-indigo-500 focus:ring-offset-indigo-200 text-white w-full transition ease-in duration-200 text-center text-base font-semibold shadow-md focus:outline-none focus:ring-2 focus:ring-offset-2  rounded-lg ">
+              Aceptar
+            </button>
+            <button  (click)="cd.reject()" type="button" class="py-2 px-4    focus:ring-indigo-500 focus:ring-offset-indigo-200  w-full transition ease-in duration-200 text-center text-base font-semibold shadow-md focus:outline-none focus:ring-2 focus:ring-offset-2  rounded-lg ">
+              Cancelar
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+  </ng-template>
+
+</p-confirmDialog>
+
+
+
+
+
+
+
+

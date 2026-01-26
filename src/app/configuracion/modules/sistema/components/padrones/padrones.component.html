@@ -1,0 +1,24 @@
+<div class="buttons">
+
+    <div class="flex flex-row gap-x-2 items-start py-2"          >
+
+        <nz-upload [(nzFileList)]="fileList" [nzBeforeUpload]="beforeUpload"  [nzLimit]="1">
+            <button nz-button>
+                <span nz-icon nzType="upload"></span>
+                Seleccionar Archivo
+            </button>
+        </nz-upload>
+        <button
+                nz-button
+                [nzType]="'primary'"
+                [nzLoading]="uploading"
+                (click)="handleUpload()"
+                [disabled]="fileList.length === 0"
+
+        >
+            {{ uploading ? 'Subiendo Archivo' : 'Subir Archivo' }}
+        </button>
+
+    </div>
+
+</div>

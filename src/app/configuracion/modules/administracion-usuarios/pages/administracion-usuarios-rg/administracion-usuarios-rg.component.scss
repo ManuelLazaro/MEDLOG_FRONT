@@ -1,0 +1,983 @@
+// ========== SAP GUI THEME VARIABLES ACTUALIZADAS ==========
+:root {
+  // Colores SAP GUI auténticos
+  --sap-background: #e2eaf3; // light
+  --sap-surface: #ffffff;
+  --sap-border: #a9c6de; // small
+  --sap-border-dark: #3b6e99; // strong
+  --sap-text: #000000;
+  --sap-text-secondary: #29347a; // othercolor
+  --sap-blue: #3b6e99; // strong
+  --sap-blue-hover: #29347a; // othercolor
+  --sap-medium: #c9d8e7; // medium
+  --sap-light: #e2eaf3; // light
+  --sap-small: #a9c6de; // small
+  --sap-yellow: #fff2cc;
+  --sap-green: #d4e4bc;
+  --sap-red: #f8cecc;
+  --sap-gray: #c9d8e7; // medium
+  --sap-shadow: inset -1px -1px 0 #a9c6de, inset 1px 1px 0 #ffffff;
+  --sap-shadow-pressed: inset 1px 1px 0 #a9c6de, inset -1px -1px 0 #ffffff;
+  --sap-highlight: #3b6e99; // strong
+  --sap-selection: #c9d8e7; // medium
+}
+
+// SAP GUI Color Palette
+:host {
+  --sap-medium: #c9d8e7;
+  --sap-strong: #3b6e99;
+  --sap-light: #e2eaf3;
+  --sap-small: #a9c6de;
+  --sap-other: #29347a;
+  --sap-white: #ffffff;
+  --sap-gray: #f5f5f5;
+  --sap-border: #cccccc;
+  --sap-text: #333333;
+  --sap-text-light: #666666;
+}
+
+// ========== SAP GUI BASE STYLES ==========
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'MS Sans Serif', 'Tahoma', sans-serif;
+  font-size: 11px;
+  background-color: var(--sap-background);
+  color: var(--sap-text);
+}
+
+// ========== SAP HEADER ==========
+.sap-header {
+  background: linear-gradient(to bottom, var(--sap-strong), var(--sap-other));
+  border: 1px solid var(--sap-border);
+  margin-bottom: 2px;
+
+  .sap-title-bar {
+    padding: 8px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(to bottom, var(--sap-strong) 0%, var(--sap-other) 100%);
+
+    .sap-title {
+      color: var(--sap-white);
+      font-size: 14px;
+      font-weight: bold;
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .sap-system-info {
+      display: flex;
+      gap: 16px;
+      color: var(--sap-white);
+      font-size: 11px;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+      span {
+        padding: 3px 6px;
+        background: rgba(255, 255, 255, 0.7);
+        border: 1px solid var(--sap-border);
+        border-radius: 2px;
+        font-weight: 500;
+      }
+    }
+  }
+}
+
+// ========== SAP TABS ==========
+.sap-tabstrip {
+  background: var(--sap-light);
+  border: 1px solid var(--sap-border);
+  border-top: none;
+
+  .sap-tab-headers {
+    display: flex;
+    background: var(--sap-light);
+    border-bottom: 1px solid var(--sap-border);
+
+    .sap-tab-header {
+      padding: 8px 16px;
+      background: var(--sap-medium);
+      border-right: 1px solid var(--sap-border);
+      border-bottom: 2px solid var(--sap-border);
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: normal;
+      color: var(--sap-text);
+      transition: all 0.2s ease;
+
+      &:hover {
+        background: var(--sap-small);
+      }
+
+      &.sap-tab-active {
+        background: var(--sap-white);
+        border-bottom: 2px solid var(--sap-white);
+        font-weight: bold;
+        color: var(--sap-other);
+      }
+    }
+  }
+}
+
+// ========== SAP MAIN CONTENT ==========
+.sap-main-content {
+  background: var(--sap-white);
+  border: 1px solid var(--sap-border);
+  border-top: none;
+  min-height: 600px;
+}
+
+// ========== SAP TOOLBAR ==========
+.sap-toolbar {
+  background: linear-gradient(to bottom, var(--sap-light), var(--sap-medium));
+  border-bottom: 1px solid var(--sap-border);
+  padding: 8px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  .sap-toolbar-left {
+    display: flex;
+    gap: 4px;
+  }
+
+  .sap-toolbar-right {
+    display: flex;
+    align-items: center;
+  }
+}
+
+// ========== SAP BUTTONS ==========
+.sap-button {
+  background: linear-gradient(to bottom, var(--sap-white), var(--sap-light));
+  border: 1px solid var(--sap-border);
+  padding: 6px 12px;
+  font-size: 11px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--sap-text);
+  transition: all 0.1s ease;
+
+  &:hover:not(:disabled) {
+    background: linear-gradient(to bottom, var(--sap-light), var(--sap-small));
+    border-color: var(--sap-strong);
+  }
+
+  &:active:not(:disabled) {
+    background: linear-gradient(to bottom, var(--sap-small), var(--sap-medium));
+    box-shadow: inset 1px 1px 2px rgba(0,0,0,0.1);
+  }
+
+  &:disabled {
+    background: var(--sap-gray);
+    color: var(--sap-text-light);
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+
+  &.sap-button-create {
+    color: var(--sap-other);
+    font-weight: bold;
+  }
+
+  &.sap-button-delete {
+    color: #cc0000;
+  }
+
+  .sap-icon {
+    font-size: 12px;
+  }
+}
+
+// ========== SAP SEARCH BOX ==========
+.sap-search-box {
+  display: flex;
+  align-items: center;
+  background: var(--sap-white);
+  border: 1px solid var(--sap-border);
+
+  .sap-search-input {
+    border: none;
+    padding: 4px 8px;
+    font-size: 11px;
+    outline: none;
+    background: transparent;
+    width: 200px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  .sap-search-button {
+    background: var(--sap-medium);
+    border: none;
+    padding: 4px 8px;
+    cursor: pointer;
+    font-size: 11px;
+
+    &:hover {
+      background: var(--sap-small);
+    }
+  }
+}
+
+// ========== SAP INPUT FIELDS ==========
+.sap-input, .sap-textarea {
+  font-family: inherit;
+  font-size: 11px;
+  padding: 4px 6px;
+  border: 1px solid var(--sap-border);
+  background: var(--sap-surface);
+  color: var(--sap-text);
+  min-height: 22px;
+  border-radius: 1px;
+
+  &:focus {
+    outline: 2px solid var(--sap-blue);
+    outline-offset: -1px;
+    border-color: var(--sap-border-dark);
+    background: #fafffe;
+  }
+
+  &:disabled {
+    background: var(--sap-gray);
+    color: var(--sap-text-light);
+  }
+}
+
+.sap-textarea {
+  resize: vertical;
+  min-height: 64px;
+}
+
+// ========== SAP STATUS BAR ==========
+.sap-status-bar {
+  background: var(--sap-light);
+  border-bottom: 1px solid var(--sap-border);
+  padding: 4px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  color: var(--sap-text);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+  .sap-status-text {
+    font-weight: bold;
+    color: var(--sap-other);
+  }
+
+  .sap-status-count {
+    color: var(--sap-text-light);
+  }
+
+  .sap-status-loading {
+    color: var(--sap-strong);
+  }
+}
+
+// ========== SAP TABLE ==========
+.sap-table-container {
+  padding: 12px;
+  background: var(--sap-white);
+}
+
+.sap-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid var(--sap-border);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 11px;
+
+  .sap-table-header {
+    background: linear-gradient(to bottom, var(--sap-medium), var(--sap-small));
+  }
+
+  .sap-th {
+    padding: 8px 6px;
+    border: 1px solid var(--sap-border);
+    text-align: left;
+    font-weight: bold;
+    color: var(--sap-text);
+    font-size: 11px;
+    background: linear-gradient(to bottom, var(--sap-medium), var(--sap-small));
+
+    &.sap-th-checkbox {
+      width: 30px;
+      text-align: center;
+    }
+  }
+
+  .sap-table-body {
+    background: var(--sap-white);
+  }
+
+  .sap-table-row {
+    transition: background-color 0.1s ease;
+
+    &:nth-child(even) {
+      background: var(--sap-light);
+    }
+
+    &:hover {
+      background: var(--sap-small) !important;
+    }
+
+    &.sap-row-selected {
+      background: var(--sap-strong) !important;
+      color: var(--sap-white);
+    }
+  }
+
+  .sap-td {
+    padding: 6px 6px;
+    border: 1px solid var(--sap-border);
+    font-size: 11px;
+    color: var(--sap-text);
+
+    &.sap-td-checkbox {
+      text-align: center;
+      width: 30px;
+    }
+  }
+}
+
+// ========== SAP TEXT STYLES ==========
+.sap-text-bold {
+  font-weight: bold;
+  color: var(--sap-border-dark);
+}
+
+.sap-code {
+  font-family: 'Courier New', monospace;
+  background: var(--sap-light);
+  padding: 2px 4px;
+  border: 1px solid var(--sap-border);
+  font-size: 10px;
+  color: var(--sap-text-secondary);
+  border-radius: 2px;
+}
+
+// ========== SAP BADGES ==========
+.sap-badges {
+  display: flex;
+  gap: 4px;
+  margin-top: 3px;
+}
+
+.sap-badge {
+  display: inline-block;
+  padding: 2px 6px;
+  font-size: 9px;
+  font-weight: bold;
+  border: 1px solid;
+  border-radius: 3px;
+
+  &.sap-badge-warning {
+    background: var(--sap-yellow);
+    border-color: #ffa000;
+    color: #e65100;
+  }
+
+  &.sap-badge-error {
+    background: var(--sap-red);
+    border-color: #f44336;
+    color: #b71c1c;
+  }
+
+  &.sap-badge-success {
+    background: var(--sap-green);
+    border-color: #4caf50;
+    color: #1b5e20;
+  }
+}
+
+// ========== SAP STATUS INDICATORS ==========
+.sap-status-indicator {
+  padding: 2px 8px;
+  font-size: 10px;
+  font-weight: bold;
+  border: 1px solid;
+  border-radius: 3px;
+
+  &.status-active {
+    background: var(--sap-green);
+    border-color: #4caf50;
+    color: #1b5e20;
+  }
+
+  &.status-inactive {
+    background: var(--sap-red);
+    border-color: #f44336;
+    color: #b71c1c;
+  }
+}
+
+// ========== SAP ICONS ==========
+.sap-icon {
+  font-size: 14px;
+
+  &.sap-icon-warning {
+    color: #ff9800;
+  }
+
+  &.sap-icon-success {
+    color: #4caf50;
+  }
+
+  &.sap-icon-error {
+    color: #f44336;
+  }
+}
+
+// ========== SAP CHECKBOX ==========
+.sap-checkbox {
+  margin: 0;
+  cursor: pointer;
+}
+
+// ========== SAP LOADING ==========
+.sap-loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+  color: var(--sap-strong);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 12px;
+}
+
+// SAP GUI Scrollbar
+::-webkit-scrollbar {
+  width: 16px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--sap-light);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--sap-medium);
+  border: 1px solid var(--sap-border);
+
+  &:hover {
+    background: var(--sap-small);
+  }
+}
+
+// ========== SAP EMPTY STATE ==========
+.sap-empty-state {
+  text-align: center;
+  padding: 48px 24px;
+  color: var(--sap-text-secondary);
+  background: var(--sap-light);
+
+  .sap-empty-icon {
+    font-size: 48px;
+    margin-bottom: 16px;
+    opacity: 0.6;
+    color: var(--sap-border);
+  }
+
+  .sap-empty-title {
+    margin: 0 0 8px 0;
+    font-size: 13px;
+    font-weight: bold;
+    color: var(--sap-border-dark);
+  }
+
+  .sap-empty-message {
+    margin: 0;
+    font-size: 11px;
+    color: var(--sap-text-secondary);
+  }
+}
+
+// ========== SAP PAGINATION ==========
+.sap-pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  background: linear-gradient(to bottom, var(--sap-light) 0%, var(--sap-medium) 50%, var(--sap-small) 100%);
+  border-top: 2px solid var(--sap-border-dark);
+  font-size: 10px;
+  min-height: 36px;
+
+  .sap-pagination-info {
+    color: var(--sap-text-secondary);
+    font-weight: bold;
+  }
+
+  .sap-pagination-controls {
+    display: flex;
+    gap: 4px;
+  }
+}
+
+// ========== SAP DIALOG OVERRIDES ==========
+::ng-deep .sap-dialog {
+  .p-dialog-header {
+    background: linear-gradient(to bottom, var(--sap-strong), var(--sap-other));
+    color: var(--sap-white);
+    border-bottom: 1px solid var(--sap-border);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 12px;
+    padding: 8px 16px;
+  }
+
+  .p-dialog-content {
+    background: var(--sap-white);
+    padding: 16px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+  }
+
+  .p-dialog-footer {
+    background: var(--sap-light);
+    border-top: 1px solid var(--sap-border);
+    padding: 8px 16px;
+
+  }
+}
+
+// ========== SAP FORM ==========
+.sap-form-container {
+  background: var(--sap-white);
+  padding: 16px;
+  border: 1px solid var(--sap-border);
+}
+
+.sap-form-row {
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  .sap-label {
+    min-width: 120px;
+    font-size: 11px;
+    font-weight: bold;
+    color: var(--sap-text);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  .sap-input, p-dropdown, p-multiSelect, p-calendar {
+    flex: 1;
+  }
+}
+
+.sap-checkbox-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--sap-text);
+}
+
+// ========== SAP DASHBOARD STYLES ==========
+.sap-dashboard-container {
+  padding: 16px;
+  background: var(--sap-white);
+}
+
+.sap-dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.sap-dashboard-card {
+  background: linear-gradient(to bottom, var(--sap-white), var(--sap-light));
+  border: 1px solid var(--sap-border);
+  border-radius: 3px;
+  overflow: hidden;
+  box-shadow: inset -1px -1px 0 var(--sap-small), inset 1px 1px 0 var(--sap-white);
+}
+
+.sap-card-header {
+  background: linear-gradient(to bottom, var(--sap-medium), var(--sap-small));
+  border-bottom: 1px solid var(--sap-border);
+  padding: 8px 12px;
+
+  h3 {
+    margin: 0;
+    font-size: 12px;
+    font-weight: bold;
+    color: var(--sap-other);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+}
+
+.sap-card-content {
+  padding: 12px;
+}
+
+.sap-stat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 0;
+  border-bottom: 1px dotted var(--sap-border);
+  font-size: 11px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.sap-stat-label {
+  color: var(--sap-text);
+  font-weight: normal;
+}
+
+.sap-stat-value {
+  font-weight: bold;
+  color: var(--sap-text);
+
+  &.sap-stat-success {
+    color: #2d7d32;
+  }
+
+  &.sap-stat-error {
+    color: #c62828;
+  }
+
+  &.sap-stat-warning {
+    color: #ef6c00;
+  }
+
+  &.sap-stat-info {
+    color: var(--sap-strong);
+  }
+}
+
+// ========== SAP BUTTON GROUPS ==========
+.sap-button-group {
+  display: flex;
+  gap: 2px;
+  margin-left: 8px;
+}
+
+.sap-button-small {
+  padding: 2px 6px;
+  font-size: 10px;
+  min-width: auto;
+}
+
+.sap-button-special {
+  background: linear-gradient(to bottom, #fff3e0, #ffcc02);
+  border-color: #ff9800;
+  color: #e65100;
+
+  &:hover:not(:disabled) {
+    background: linear-gradient(to bottom, #ffcc02, #ffa000);
+  }
+}
+
+.sap-button-success {
+  background: linear-gradient(to bottom, #e8f5e8, #c8e6c9);
+  border-color: #4caf50;
+  color: #2d7d32;
+
+  &:hover:not(:disabled) {
+    background: linear-gradient(to bottom, #c8e6c9, #a5d6a7);
+  }
+}
+
+.sap-button-warning {
+  background: linear-gradient(to bottom, #fff3e0, #ffe0b2);
+  border-color: #ff9800;
+  color: #ef6c00;
+
+  &:hover:not(:disabled) {
+    background: linear-gradient(to bottom, #ffe0b2, #ffcc02);
+  }
+}
+
+// ========== SAP ACTION BUTTONS ==========
+.sap-action-buttons {
+  display: flex;
+  gap: 2px;
+  justify-content: center;
+}
+
+// ========== SAP FORM ENHANCEMENTS ==========
+.sap-input-error {
+  border-color: #f44336 !important;
+  background: #fce4ec !important;
+}
+
+.sap-form-row {
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  .sap-label {
+    min-width: 120px;
+    font-size: 11px;
+    font-weight: bold;
+    color: var(--sap-text);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  .sap-input, p-dropdown, p-multiSelect, p-calendar {
+    flex: 1;
+  }
+}
+
+.sap-checkbox-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--sap-text);
+}
+
+// ========== SAP DIALOG FOOTER ==========
+.sap-dialog-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 12px 5px 0 0;
+  border-top: 1px solid var(--sap-border);
+  margin-top: 16px;
+}
+
+// ========== SAP PERMISOS LIST ==========
+.sap-permisos-list {
+  margin-top: 20px;
+  border-top: 1px solid var(--sap-border);
+  padding-top: 16px;
+
+  h4 {
+    margin: 0 0 12px 0;
+    font-size: 12px;
+    font-weight: bold;
+    color: var(--sap-other);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  .sap-table {
+    font-size: 10px;
+
+    .sap-th,
+    .sap-td {
+      padding: 4px 6px;
+    }
+  }
+}
+
+// ========== SAP BADGE VARIANTS ==========
+.sap-badge {
+  &.sap-badge-info {
+    background: var(--sap-small);
+    border-color: var(--sap-strong);
+    color: var(--sap-other);
+  }
+}
+
+// ========== RESPONSIVE DASHBOARD ==========
+@media (max-width: 768px) {
+  .sap-dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sap-stat-row {
+    font-size: 10px;
+  }
+
+  .sap-card-header h3 {
+    font-size: 11px;
+  }
+}
+
+// ========== SAP PRIMENG OVERRIDES ADICIONALES ==========
+::ng-deep {
+  // Dialog overrides
+  .sap-dialog {
+    .p-dialog-header {
+      background: linear-gradient(to bottom, var(--sap-strong), var(--sap-other));
+      color: var(--sap-white);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .p-dialog-content {
+      background: var(--sap-white);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      @apply px-4 py-4
+    }
+  }
+
+  // Paginator SAP style
+  .p-paginator {
+    background: linear-gradient(to bottom, var(--sap-light), var(--sap-medium));
+    border: 1px solid var(--sap-border);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 11px;
+
+    .p-paginator-page,
+    .p-paginator-prev,
+    .p-paginator-next,
+    .p-paginator-first,
+    .p-paginator-last {
+      background: linear-gradient(to bottom, var(--sap-white), var(--sap-light));
+      border: 1px solid var(--sap-border);
+      color: var(--sap-text);
+      font-size: 11px;
+      min-width: 24px;
+      height: 24px;
+
+      &:hover {
+        background: linear-gradient(to bottom, var(--sap-light), var(--sap-small));
+        border-color: var(--sap-strong);
+      }
+
+      &.p-highlight {
+        background: var(--sap-strong);
+        border-color: var(--sap-strong);
+        color: var(--sap-white);
+      }
+    }
+
+    .p-dropdown {
+      background: var(--sap-white);
+      border: 1px solid var(--sap-border);
+      font-size: 11px;
+    }
+  }
+
+  // FileUpload SAP style
+  .p-fileupload {
+    .p-button {
+      background: linear-gradient(to bottom, var(--sap-white), var(--sap-light));
+      border: 1px solid var(--sap-border);
+      color: var(--sap-text);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-size: 11px;
+
+      &:hover {
+        background: linear-gradient(to bottom, var(--sap-light), var(--sap-small));
+        border-color: var(--sap-strong);
+      }
+    }
+  }
+
+  // Toast SAP style
+  .p-toast {
+    .p-toast-message {
+      border: 1px solid var(--sap-border);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-size: 11px;
+
+      &.p-toast-message-success {
+        background: linear-gradient(to bottom, #e8f5e8, #c8e6c9);
+        border-color: #4caf50;
+        color: #2d7d32;
+      }
+
+      &.p-toast-message-error {
+        background: linear-gradient(to bottom, #fce4ec, #f8bbd9);
+        border-color: #f44336;
+        color: #c62828;
+      }
+
+      &.p-toast-message-warn {
+        background: linear-gradient(to bottom, #fff3e0, #ffe0b2);
+        border-color: #ff9800;
+        color: #ef6c00;
+      }
+
+      &.p-toast-message-info {
+        background: linear-gradient(to bottom, var(--sap-light), var(--sap-small));
+        border-color: var(--sap-strong);
+        color: var(--sap-other);
+      }
+    }
+  }
+
+  // Confirm Dialog SAP style
+  .p-confirm-dialog {
+    .p-dialog-header {
+      background: linear-gradient(to bottom, var(--sap-strong), var(--sap-other));
+      color: var(--sap-white);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-size: 12px;
+    }
+
+    .p-dialog-content {
+      background: var(--sap-white);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-size: 11px;
+    }
+
+    .p-confirm-dialog-message {
+      margin-left: 8px;
+    }
+  }
+
+  // Calendar SAP style
+  .p-calendar {
+    .p-inputtext {
+      border: 1px solid var(--sap-border);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-size: 11px;
+      background: var(--sap-white);
+
+      &:focus {
+        border-color: var(--sap-strong);
+        box-shadow: 0 0 3px rgba(59, 110, 153, 0.3);
+      }
+    }
+
+    .p-datepicker {
+      border: 1px solid var(--sap-border);
+      background: var(--sap-white);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-size: 11px;
+
+      .p-datepicker-header {
+        background: linear-gradient(to bottom, var(--sap-medium), var(--sap-small));
+        border-bottom: 1px solid var(--sap-border);
+      }
+
+      .p-datepicker-calendar {
+        th {
+          background: var(--sap-light);
+          color: var(--sap-text);
+          font-weight: bold;
+        }
+
+        td {
+          &.p-datepicker-today span {
+            background: var(--sap-small);
+            color: var(--sap-other);
+          }
+
+          &:not(.p-datepicker-other-month) span:hover {
+            background: var(--sap-small);
+          }
+
+          &.p-highlight span {
+            background: var(--sap-strong);
+            color: var(--sap-white);
+          }
+        }
+      }
+    }
+  }
+}

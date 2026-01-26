@@ -1,0 +1,235 @@
+<!-- addon-admin.component.html -->
+<div class="max-w-6xl mx-auto p-6 bg-white">
+  <h2 class="text-2xl font-bold mb-4">Panel de administración de Addons</h2>
+
+  <div *ngIf="mensaje" class="text-sm text-green-700 mb-4">{{ mensaje }}</div>
+
+  <!-- Lista de addons -->
+  <table class="w-full table-auto border mb-8">
+    <thead class="bg-gray-100">
+    <tr>
+      <th class="p-2 border">Nombre</th>
+      <th class="p-2 border">Categoría</th>
+      <th class="p-2 border">Versión activa</th>
+      <th class="p-2 border">Acciones</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr *ngFor="let addon of addons" class="hover:bg-gray-50">
+      <td class="p-2 border">{{ addon.nombre }}</td>
+      <td class="p-2 border">{{ addon.categoria }}</td>
+      <td class="p-2 border">{{ addon.ultimaVersionActiva || 'N/A' }}</td>
+      <td class="p-2 border">
+        <button class="button-dazzle-strong" (click)="seleccionarAddon(addon)">Editar</button>
+      </td>
+    </tr>
+    </tbody>
+  </table>
+
+  <!-- Formulario de edición -->
+  <div *ngIf="selectedAddon!=null" class="bg-white rounded-xl shadow p-6 mb-8">
+    <h3 class="text-lg font-semibold mb-4">Editar Addon: {{ selectedAddon.nombre }}</h3>
+
+    <div class="grid grid-cols-2 gap-4" [formGroup]="editForm">
+      <input type="text" placeholder="Autor" class="border p-2 rounded w-full" formControlName="autor" >
+      <input type="text" placeholder="Categoría" class="border p-2 rounded w-full" formControlName="categoria" >
+      <textarea placeholder="Descripción" rows="2" class="border p-2 rounded w-full" formControlName="descripcion" ></textarea>
+
+    </div>
+
+    <button class="mt-4 button-dazzle-strong" (click)="guardarCambios()">Guardar Cambios</button>
+  </div>
+
+
+
+  <!-- Lista de versiones -->
+  <div *ngIf="selectedAddon">
+
+
+
+    <h3 class="text-lg font-semibold mb-2">Versiones del Addon Frontend</h3>
+    <table class="w-full table-auto border">
+      <thead class="bg-gray-100">
+      <tr>
+
+        <th class="p-2 border">Frontend/Backend</th>
+        <th class="p-2 border">Root Component</th>
+        <th class="p-2 border">Versión</th>
+        <th class="p-2 border">Nota</th>
+        <th class="p-2 border">Comentario</th>
+        <th class="p-2 border">Subida</th>
+        <th class="p-2 border">Estado</th>
+        <th class="p-2 border">Acciones</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr *ngFor="let version of selectedAddon.versiones">
+        @if (version.frontend) {
+
+
+          <td class="p-2 border">
+
+            {{version.frontend ? 'Frontend' : 'Backend'}}
+
+
+          </td>
+
+          <td class="p-2 border">
+
+            <input [disabled]="version.backend" type="text" class="ant-input" [(ngModel)]="version.rootComponent" [ngModelOptions]="{ standalone: true }">
+
+          </td>
+
+          <td class="p-2 border">
+
+            {{version.version}}
+
+
+          </td>
+          <td class="p-2 border">
+
+            <input type="text" class="ant-input" [(ngModel)]="version.notas" [ngModelOptions]="{ standalone: true }">
+
+          </td>
+          <td class="p-2 border">
+
+            <input type="text" class="ant-input" [(ngModel)]="version.comentario" [ngModelOptions]="{ standalone: true }">
+
+          </td>
+          <td class="p-2 border">{{ version.fechaSubida | date:'short' }}</td>
+          <td class="p-2 border">{{ version.activo ? 'Activa' : 'Inactiva' }}</td>
+          <td class="p-2 border space-x-2 flex flex-row gap-x-2 h-2/5">
+            <button *ngIf="!version.activo" class="button-dazzle-strong" (click)="activarVersion(version.id)">Activar</button>
+            <button *ngIf="version.activo" class="button-dazzle-strong" (click)="desactivarVersion(version.id)">Desactivar</button>
+            <button  class="button-dazzle-strong" (click)="guardar(version)">Guardar</button>
+
+          </td>
+        }
+
+      </tr>
+      </tbody>
+    </table>
+
+
+
+  </div>
+  <div *ngIf="selectedAddon">
+
+
+
+    <h3 class="text-lg font-semibold mb-2">Versiones del Addon Backend</h3>
+    <table class="w-full table-auto border">
+      <thead class="bg-gray-100">
+      <tr>
+
+        <th class="p-2 border">Frontend/Backend</th>
+        <th class="p-2 border">Root Component</th>
+        <th class="p-2 border">Versión</th>
+        <th class="p-2 border">Nota</th>
+        <th class="p-2 border">Comentario</th>
+        <th class="p-2 border">Subida</th>
+        <th class="p-2 border">Estado</th>
+        <th class="p-2 border">Acciones</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr *ngFor="let version of selectedAddon.versiones">
+        @if (version.backend) {
+
+
+          <td class="p-2 border">
+
+            {{version.frontend ? 'Frontend' : 'Backend'}}
+
+
+          </td>
+
+          <td class="p-2 border">
+
+            <input [disabled]="version.backend" type="text" class="ant-input" [(ngModel)]="version.rootComponent" [ngModelOptions]="{ standalone: true }">
+
+          </td>
+
+          <td class="p-2 border">
+
+            {{version.version}}
+
+
+          </td>
+          <td class="p-2 border">
+
+            <input type="text" class="ant-input" [(ngModel)]="version.notas" [ngModelOptions]="{ standalone: true }">
+
+          </td>
+          <td class="p-2 border">
+
+            <input type="text" class="ant-input" [(ngModel)]="version.comentario" [ngModelOptions]="{ standalone: true }">
+
+          </td>
+          <td class="p-2 border">{{ version.fechaSubida | date:'short' }}</td>
+          <td class="p-2 border">{{ version.activo ? 'Activa' : 'Inactiva' }}</td>
+          <td class="p-2 border space-x-2 flex flex-row gap-x-2 h-2/5">
+            <button *ngIf="!version.activo" class="button-dazzle-strong" (click)="activarVersion(version.id)">Activar</button>
+            <button *ngIf="version.activo" class="button-dazzle-strong" (click)="desactivarVersion(version.id)">Desactivar</button>
+            <button  class="button-dazzle-strong" (click)="guardar(version)">Guardar</button>
+
+          </td>
+        }
+
+      </tr>
+      </tbody>
+    </table>
+
+
+
+  </div>
+  <div class="pt-2 flex flex-row gap-x-2">
+    <button (click)="subirNuevaVersion( 'FRONTEND',selectedAddon.id)" class="button-dazzle-strong">Subir Nueva Version Frontend</button>
+    <button (click)="subirNuevaVersion( 'BACKEND',selectedAddon.id)" class="button-dazzle-strong">Subir Nueva Version Backend</button>
+
+  </div>
+</div>
+
+
+<nz-modal [(nzVisible)]="isVisibleModal" nzTitle="Subir Nueva Version" (nzOnCancel)="cerrarModal()" (nzOnOk)="saveModal()" [nzWidth]="800">
+  <ng-container *nzModalContent>
+
+    @if (isVisibleModal) {
+      <div class="flex flex-col gap-y-2">
+        <div class="flex flex-col gap-y-2">
+          <span>Subir Build</span>
+          <input type="file" (change)="onFileChange($event, 'build')" class="block w-full mt-1 border rounded p-1">
+        </div>
+        <div class="flex flex-col gap-y-2">
+          <span>Subir Source</span>
+          <input type="file" (change)="onFileChange($event, 'source')" class="block w-full mt-1 border rounded p-1">
+        </div>
+
+        <div class="flex flex-col gap-y-2">
+          <span>Nota</span>
+          <input type="text" [(ngModel)]="nuevaVersion.notas" class="block w-full mt-1 border rounded p-1">
+        </div>
+        <div class="flex flex-col gap-y-2">
+          <span>Comentario</span>
+          <input type="text" [(ngModel)]="nuevaVersion.comentario" class="block w-full mt-1 border rounded p-1">
+        </div>
+
+
+        @if (nuevaVersion.tipo=='FRONTEND') {
+          <div class="flex flex-col gap-y-2" >
+            <span>Root Component</span>
+            <input type="text" [(ngModel)]="nuevaVersion.rootComponent" class="block w-full mt-1 border rounded p-1">
+          </div>
+        }
+
+
+      </div>
+    }
+
+
+
+
+
+
+  </ng-container>
+</nz-modal>

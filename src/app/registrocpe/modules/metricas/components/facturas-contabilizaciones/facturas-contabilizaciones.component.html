@@ -1,0 +1,150 @@
+
+    <div class="header py-2" style="border-bottom: solid 1px lightgrey">
+        <a href="#" class="back-button"></a>
+        <h1>Comprobantes Contabilizados Por Escenario</h1>
+        <a href="#" class=""></a>
+    </div>
+
+    <div class="date-container date-range">
+
+        <div class="flex flex-row gap-x-2">
+            <select (change)="cambiarRango(dato.value)" #dato class="">
+                @for (item of dateRange;track item){
+                    <option [value]="item.range">
+                        <div class="date-selector">{{ item.text }}</div>
+                    </option>
+                }
+            </select>
+
+        </div>
+        <span style="font-weight: bold">{{calculateDateRange(dato.value)}}</span>
+    </div>
+    <div class="stats flex flex-col  justify-center">
+        <div class="big-number">{{ data.length  }}</div>
+        <div class="subtitle">Comprobantes Contabilizados Por Escenario</div>
+    </div>
+    <div class="flex flex-row gap-x-8 items-center justify-center ">
+
+        <div class="flex flex-col gap-y-2 items-end">
+
+
+                        <span style="font-weight: bold">
+                            {{calcularPorcentaje(cantidadDazzle,data.length)}} %
+                        </span>
+            <span style="font-weight: normal">
+                            {{cantidadDazzle}}
+                        </span>
+            <div class="flex flex-row gap-x-2 items-center">
+                <span>DAZZLE</span>
+                <div class="punto" style="background:#5906d5"></div>
+            </div>
+
+        </div>
+
+
+        <canvas baseChart
+                [labels]="doughnutChartLabels"
+                [datasets]="doughnutChartDatasets"
+                [options]="doughnutChartOptions"
+                [width]="150"
+                [height]="150"
+                [legend]="false"
+                [type]="'doughnut'">
+        </canvas>
+
+        <div class=" flex flex-col gap-y-2 items-start">
+
+                        <span style="font-weight: bold">
+                            {{calcularPorcentaje(cantidadNoDazzle,data.length)}} %
+                        </span>
+            <span style="font-weight: normal">
+                            {{cantidadNoDazzle}}
+                        </span>
+            <div class="flex flex-row gap-x-2 items-center">
+                <div class="punto" style="background:#db05bd">
+
+                </div>
+                <span>
+                            No DAZZLE
+                            </span>
+
+            </div>
+        </div>
+    </div>
+
+
+
+
+    <div class="content-principal bg-white flex flex-col  ">
+        <br>
+        <strong ><h4 class="px-12">Por Tipo de Escenario</h4></strong>
+
+        <div class="flex flex-row gap-x-2 py-4 px-12">
+            <button [ngClass]="opSelected==0 ? 'opselected' : ''" (click)="opSelected=0">Todos</button>
+            <button [ngClass]="opSelected==1 ? 'opselected' : ''" (click)="opSelected=1">DAZZLE</button>
+            <button [ngClass]="opSelected==2 ? 'opselected' : ''" (click)="opSelected=2">No DAZZLE</button>
+        </div>
+
+
+
+
+
+        @if (!loading){
+
+            @for (item of contabilizados_escenarios;track item){
+
+
+                <span class="pb-2 pt-2 px-10" style="font-size:.75rem">{{item.name}}</span>
+                <div class="flex flex-row w-full items-center gap-x-2 px-10  ">
+
+                    <div class="flex flex-col w-full ">
+
+
+
+                        <app-grafico-barras [nodazzle]="calcularPorcentaje(item.valuenodazzle,data.length)" [dazzle]="calcularPorcentaje(item.valuedazzle,data.length)" [opcion]="opSelected" ></app-grafico-barras>
+
+
+                    </div>
+                    <div class="items-center flex flex-row justify-end text-end">
+
+                        @if (opSelected==0){
+
+
+                          <div class="flex flex-row gap-x-1">
+                              <span style="min-width:60px;font-size:.75rem;font-weight:normal">{{item.value}}  </span>
+                              <span style="min-width:60px;font-size:.75rem;font-weight:bold">{{calcularPorcentaje(item.value,data.length)}} % </span>
+                          </div>
+
+                        } @else if (opSelected==1){
+
+                            <div class="flex flex-row gap-x-1">
+                            <span style="min-width:60px;font-size:.75rem;font-weight:normal">{{item.valuedazzle}}  </span>
+                            <span style="min-width:60px;font-size:.75rem;font-weight:bold">{{calcularPorcentaje(item.valuedazzle,data.length)}} % </span>
+                            </div>
+                        } @else if(opSelected==2) {
+                            <div class="flex flex-row gap-x-1">
+                            <span style="min-width:60px;font-size:.75rem;font-weight:normal">{{item.valuenodazzle}}  </span>
+                            <span style="min-width:60px;font-size:.75rem;font-weight:bold">{{calcularPorcentaje(item.valuenodazzle,data.length)}} % </span>
+                            </div>
+                        }
+
+
+
+                    </div>
+                </div>
+
+
+            }
+            <br>
+            <br>
+            <br>
+
+
+
+
+        }
+
+
+
+
+    </div>

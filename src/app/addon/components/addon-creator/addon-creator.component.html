@@ -1,0 +1,75 @@
+<!-- addon-upload.component.html -->
+<div class="max-w-3xl mx-auto mt-10 p-6 bg-white rounded-2xl shadow-xl" [formGroup]="form">
+  <h2 class="text-2xl font-semibold mb-6 text-gray-800">Crear Addon</h2>
+
+  <!-- Paso 1: Datos generales -->
+  <div *ngIf="step === 1" class="space-y-4">
+    <input type="text" placeholder="Nombre" class="w-full p-2 border rounded" formControlName="nombre">
+    <input type="text" placeholder="Versión" class="w-full p-2 border rounded" formControlName="version">
+    <input type="text" placeholder="Categoría" class="w-full p-2 border rounded" formControlName="categoria">
+    <input type="text" placeholder="Autor" class="w-full p-2 border rounded" formControlName="autor">
+    <input type="text" placeholder="Root Component" class="w-full p-2 border rounded" formControlName="rootComponent">
+
+    <textarea placeholder="Descripción" rows="3" class="w-full p-2 border rounded" formControlName="descripcion"></textarea>
+    <button (click)="nextStep()" class="bg-dazzle-strong text-white px-4 py-2 rounded">Siguiente</button>
+  </div>
+
+  <!-- Paso 2: Comentarios y archivos -->
+  <div *ngIf="step === 2" class="space-y-4">
+
+    <textarea placeholder="Comentario Frontend" rows="2" class="w-full p-2 border rounded" formControlName="comentario_frontend"></textarea>
+    <textarea placeholder="Notas técnicas Frontend" rows="2" class="w-full p-2 border rounded" formControlName="notas_frontend"></textarea>
+
+    <textarea placeholder="Comentario" rows="2" class="w-full p-2 border rounded" formControlName="comentario_backend"></textarea>
+    <textarea placeholder="Notas técnicas" rows="2" class="w-full p-2 border rounded" formControlName="notas_backend"></textarea>
+
+
+
+    <div class="grid grid-cols-2 gap-4">
+      <label class="block">
+        <span class="text-sm">Frontend Build</span>
+        <input type="file" (change)="onFileChange($event, 'frontendBuild')" class="block w-full mt-1 border rounded p-1">
+      </label>
+
+      <label class="block">
+        <span class="text-sm">Frontend Source</span>
+        <input type="file" (change)="onFileChange($event, 'frontendSource')" class="block w-full mt-1 border rounded p-1">
+      </label>
+
+      <label class="block">
+        <span class="text-sm">Backend Source</span>
+        <input type="file" (change)="onFileChange($event, 'backendSource')" class="block w-full mt-1 border rounded p-1">
+      </label>
+
+      <label class="block">
+        <span class="text-sm">Backend WAR</span>
+        <input type="file" (change)="onFileChange($event, 'backendWar')" class="block w-full mt-1 border rounded p-1">
+      </label>
+    </div>
+
+    <label class="inline-flex items-center mt-3">
+      <input type="checkbox" formControlName="autoDesplegar" class="mr-2"> Auto desplegar
+    </label>
+
+    <div class="flex justify-between mt-4">
+      <button (click)="prevStep()" class="text-gray-600 px-4 py-2 rounded border">Atrás</button>
+      <button (click)="nextStep()" class="bg-dazzle-strong text-white px-4 py-2 rounded">Siguiente</button>
+    </div>
+  </div>
+
+  <!-- Paso 3: Confirmación -->
+  <div *ngIf="step === 3" class="space-y-4 text-center">
+    <p class="text-gray-700">Revisa los datos antes de crear el addon.</p>
+    <div *ngIf="loading" class="mt-4">
+      <div class="w-full bg-gray-200 rounded-full h-4">
+        <div class="bg-dazzle-strong h-4 rounded-full" [style.width]="progress + '%'"> </div>
+      </div>
+      <p class="text-sm mt-2">Subiendo... {{ progress }}%</p>
+    </div>
+    <div *ngIf="message" class="text-green-700 font-medium">{{ message }}</div>
+    <div class="flex justify-between mt-4">
+      <button (click)="prevStep()" class="text-gray-600 px-4 py-2 rounded border">Atrás</button>
+      <button (click)="submit()" class="bg-dazzle-strong text-white px-6 py-2 rounded">Crear Addon</button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,31 @@
+<div class="wraper bg-white flex flex-col gap-y-2  pb-2 pt-1 h-full  "
+     style="border-radius: 0.25rem;border:solid 1px lightgrey;cursor:pointer">
+
+
+  <div class="title-group pt-2 pb-4 px-3.5 flex flex-col gap-y-2" style="border-bottom:solid 1px lightgrey" >
+    <span class="" style="font-size: 0.88rem">GRE - Guias de Remision Electronica</span>
+  </div>
+
+  <div (click)="go(item)" *ngFor="let item of gre" class="items flex flex-col gap-y-2 py-1  ">
+
+    <div class="item flex flex-row gap-x-4 items-center px-7">
+      <div class="icon">
+      <span>
+  <i [style]="{'color':item.colorIcon,'fontSize':'13.2px'}" class="{{item.icon}}"></i>
+      </span>
+      </div>
+      <div class="text">
+        <span class="" style="
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis">{{item.topTitle}}</span>
+      </div>
+
+
+    </div>
+
+
+  </div>
+
+
+</div>

@@ -1,0 +1,67 @@
+/* Botón para abrir el modal */
+.open-modal-btn {
+  background-color: #427CAC;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  cursor: pointer;
+  margin-top: 20px;
+  border-radius: 5px;
+}
+
+.open-modal-btn:hover {
+  background-color: #356089;
+}
+
+/* Fondo del modal */
+
+/* Contenido del modal */
+.modal-content {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+
+  width: 100%;
+  text-align: center;
+}
+
+/* Estilo del select */
+select {
+  width: 100%;
+  padding: 8px;
+  margin: 10px 0;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+/* Botón de guardar */
+.save-btn {
+  background-color: #427CAC;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  cursor: pointer;
+  border-radius: 5px;
+  width: 100%;
+  margin-top: 10px;
+}
+
+.save-btn:hover {
+  background-color: #356089;
+}
+
+/* Botón de cerrar */
+.close-btn {
+  background-color: #ccc;
+  color: black;
+  border: none;
+  padding: 10px 15px;
+  cursor: pointer;
+  border-radius: 5px;
+  width: 100%;
+  margin-top: 5px;
+}
+
+.close-btn:hover {
+  background-color: #aaa;
+}

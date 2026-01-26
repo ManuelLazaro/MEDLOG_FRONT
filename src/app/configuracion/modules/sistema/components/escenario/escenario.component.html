@@ -1,0 +1,293 @@
+<app-default-configuration [body]="cuerpo" [props]="propiedades"></app-default-configuration>
+<ng-template  #cuerpo>
+
+    <div class="container">
+
+        <div *ngIf="data.length > 1" >
+
+            <nz-table     [nzData]="data" [nzBordered]="true" nzSize="middle" >
+
+
+                <thead>
+                <tr >
+                    @for (items of configuracion; track items) {
+                        <th nzWidth="100px">{{items.titulo}}</th>
+                    }
+                    <th >Acciones</th>
+                </tr>
+                </thead>
+
+
+                <tbody>
+
+                    @for (item of data;track item){
+                        <tr >
+                            @for (key of configuracion; track key) {
+                                <td>
+                                    <input
+                                            *ngIf="key.tipo === 'texto'"
+                                            type="text"
+                                            nz-input
+                                            [(ngModel)]="item[key.field]"
+                                            [ngModelOptions]="{standalone: true}"
+                                            [disabled]="key.field.includes('id')"
+                                            class="w-full p-2 border border-gray-300 rounded"
+                                    />
+                                    <nz-date-picker
+                                            *ngIf="key.tipo === 'fecha'"
+                                            class="w-full p-2 border border-gray-300 rounded"
+                                            [(ngModel)]="item[key.field]"
+                                            [ngModelOptions]="{ standalone: true }"
+                                            nzShowTime
+                                            nzFormat="yyyy-MM-ddTHH:mm:ss.SSSZ"
+                                            (ngModelChange)="formatDate(key.field)"
+                                    ></nz-date-picker>
+                                    <input
+                                            *ngIf="key.tipo === 'checkbox'"
+                                            type="checkbox"
+                                            [(ngModel)]="item[key.field]"
+                                            [ngModelOptions]="{standalone: true}"
+                                            [disabled]="key.field.includes('id')"
+                                            class="form-checkbox"
+                                    />
+                                </td>
+                            }
+                            <td>
+                             <div class="flex flex-row gap-x-2">
+                                 <button nz-button nzType="primary" nzSize="small"  class="mr-2"  nz-popconfirm
+                                         nzPopconfirmTitle="Estas seguro de guardar los cambios?"
+                                         nzPopconfirmPlacement="bottom"
+                                         (nzOnConfirm)="editar(item)"
+                                 >
+                                     Guardar
+                                 </button>
+                                 <button nz-button nzType="default" nzDanger nzSize="small" nz-popconfirm
+                                         nzPopconfirmTitle="Estas seguro de borrar el registro?"
+                                         nzPopconfirmPlacement="bottom"
+                                         (nzOnConfirm)="borrar(item)"  >
+                                     Borrar
+                                 </button>
+                             </div>
+                            </td>
+
+                        </tr>
+                    }
+
+
+                </tbody>
+            </nz-table>
+
+            <div class="flex justify-end mt-4">
+                <button nz-button nzType="primary" (click)="crear()">Crear Nuevo</button>
+            </div>
+        </div>
+
+
+
+
+    </div>
+
+
+</ng-template>
+
+
+<nz-modal
+        [(nzVisible)]="isVisible"
+        [nzTitle]="modalTitle"
+        [nzContent]="modalContent"
+        (nzOnCancel)="handleCancel()"
+        [nzWidth]="700"
+>
+    <ng-template #modalTitle>Creacion de Escenario</ng-template>
+
+    <ng-template #modalContent>
+        <nz-steps [nzCurrent]="current">
+            <nz-step nzTitle="Creacion">
+            </nz-step>
+            <nz-step nzTitle="Documentos">
+            </nz-step>
+            <nz-step nzTitle="Validaciones">
+            </nz-step>
+        </nz-steps>
+
+        <div class="steps-content">
+
+            @switch (current){
+
+                @case (0){
+
+                    <div class="form-1">
+                        <form nz-form [formGroup]="escenarioForm" (ngSubmit)="onSubmit()">
+                            <nz-form-item>
+                                <nz-form-label [nzSpan]="8" nzFor="nombre">Nombre</nz-form-label>
+                                <nz-form-control [nzSpan]="14">
+                                    <input nz-input formControlName="nombre" id="nombre" placeholder="Nombre del escenario" />
+                                </nz-form-control>
+                            </nz-form-item>
+
+                            <nz-form-item>
+                                <nz-form-label [nzSpan]="8" nzFor="numero_orden">Orden</nz-form-label>
+                                <nz-form-control [nzSpan]="14">
+                                    <input nz-input formControlName="numero_orden" id="numero_orden" placeholder="Número de orden" type="number" />
+                                </nz-form-control>
+                            </nz-form-item>
+
+                            <nz-form-item>
+                                <nz-form-label [nzSpan]="8" nzFor="prefijo">Prefijo</nz-form-label>
+                                <nz-form-control [nzSpan]="14">
+                                    <input nz-input formControlName="prefijo" id="prefijo" placeholder="Prefijo" />
+                                </nz-form-control>
+                            </nz-form-item>
+
+                            <nz-form-item>
+                                <nz-form-label [nzSpan]="8" nzFor="descripcion">Descripción</nz-form-label>
+                                <nz-form-control [nzSpan]="14">
+                                    <textarea nz-input formControlName="descripcion" id="descripcion" placeholder="Descripción del escenario"></textarea>
+                                </nz-form-control>
+                            </nz-form-item>
+
+                            <nz-form-item>
+                                <nz-form-label [nzSpan]="8" nzFor="activate">Activo</nz-form-label>
+                                <nz-form-control [nzSpan]="14">
+                                    <label nz-checkbox formControlName="activate">Activar Escenario</label>
+                                </nz-form-control>
+                            </nz-form-item>
+
+                           <!-- <nz-form-item nz-row>
+                                <nz-form-control [nzSpan]="14" [nzOffset]="6">
+                                    <button nz-button nzType="primary" [disabled]="!escenarioForm.valid">Crear Escenario</button>
+                                </nz-form-control>
+                            </nz-form-item>-->
+                        </form>
+                    </div>
+                }
+                @case(1){
+                    <div class="table-1">
+
+
+                    <nz-table
+                        [ngStyle]="{tableLayout: 'inherit'}"
+                        #documentTable
+
+
+                        [nzData]="documentos"
+                        nzBordered
+                        nzShowSizeChanger
+                        [nzPageSize]="7"
+                        [nzScroll]="{ x: '700px' }"
+                        [nzFrontPagination]="true"
+                    >
+                        <thead>
+                        <tr>
+                            <th nzShowCheckbox></th>
+                            <th>Nombre</th>
+
+                            <th>XML</th>
+                            <th>Etiqueta</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                            @for (document of documentTable.data;track document){
+                                <tr>
+                                <td nzShowCheckbox [(nzChecked)]="document.checked" (nzCheckedChange)="onDocumentCheckedChange(document)"></td>
+
+                                <td>{{ document.name }}</td>
+
+                                <td>{{ document.xml ? 'Sí' : 'No' }}</td>
+                                <td>{{ document.label }}</td>
+                                </tr>
+                            }
+
+                        </tbody>
+                    </nz-table>
+                    </div>
+                }
+                @case (2){
+                    <div>
+                        <button nz-button nzType="primary" (click)="addValidation()">Agregar Validación</button>
+                    </div>
+
+                    <nz-table
+                        #validationTable
+                        [nzData]="validations"
+                        nzBordered
+                        nzShowSizeChanger
+                        [nzPageSize]="5"
+                        [nzScroll]="{ x: '1000px' }"
+                        *ngIf="validations.length > 0"
+                    >
+                        <thead>
+                        <tr>
+                            <th>Documento</th>
+                            <th>Validación</th>
+                            @if(validationHasOperation()){
+                                <th >Operación</th>
+                            }
+
+                            <th>Resultado Esperado</th>
+                            <th>Acciones</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+
+                            @for (validation of validationTable.data;track validation;let i=$index){
+
+                                <tr>
+
+                                    <td>
+                                        <nz-select [(ngModel)]="validation.document" [nzOptions]="documentosSelected" nzPlaceHolder="Seleccione un documento"   (ngModelChange)="onDocumentChange(validation)"    ></nz-select>
+                                    </td>
+                                    <td>
+                                        <nz-select  [(ngModel)]="validation.type"   (ngModelChange)="onValidationChange(validation)"    [nzOptions]="validationOptions" nzPlaceHolder="Seleccione una validación"></nz-select>
+                                    </td>
+                                    <td *ngIf="validation.type === 'OPERACION'" >
+                                        <input nz-input [(ngModel)]="validation.operation" placeholder="Ingrese la fórmula" />
+                                        <input nz-input [(ngModel)]="validation.expectedResult" placeholder="Resultado esperado" />
+                                    </td>
+                                    <td>
+
+                                    </td>
+                                    <td>
+                                        <button nz-button nzType="default" nzDanger (click)="removeValidation(validation.id)">Eliminar</button>
+                                    </td>
+
+                                </tr>
+                            }
+
+
+                        </tbody>
+                    </nz-table>
+
+                    <div *ngIf="validations.length > 0">
+                        <button nz-button nzType="primary" (click)="onSubmit()">Guardar Validaciones</button>
+                    </div>
+                }
+
+                @default {
+                    <div>vacio</div>
+                }
+                
+                
+                
+            }
+            
+            
+            
+        </div>
+
+        <div class="steps-action">
+            <button nz-button nzType="default" (click)="pre()" *ngIf="current > 0">
+                <span>Previous</span>
+            </button>
+            <button nz-button nzType="default" (click)="next()" *ngIf="current < 2">
+                <span>Next</span>
+            </button>
+            <button nz-button nzType="primary" (click)="done()" *ngIf="current === 2">
+                <span>Done</span>
+            </button>
+        </div>
+    </ng-template>
+
+
+</nz-modal>
+

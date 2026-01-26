@@ -1,0 +1,39 @@
+<div class="analista-container   xl:w-full  lg:w-full  w-full  " style="padding-bottom:70px;padding-left:5px;padding-right:5px"
+>
+
+    <div
+            class="analista-wraper xl:mt-5 xl:m-auto lg:m-auto xl:flex-col lg:flex-col sm:flex-col flex-col xl:w-full lg:w-full sm:w-full "
+            style="border:solid 2px transparent">
+
+
+        <div class="first-header" style="z-index: 5">
+
+            <app-titulo-pagina [properties]="tituloAnalista"></app-titulo-pagina>
+
+
+            <app-filtros-analista-ncnd [umbral]="umbral" [notas]="notas" [notasncnd]="notadb" [mensajetable]="mensajetable" [fecha]="fecha" [filterSignal]="filterSignal"  [empresas]="sociedadesEmpresa" [sociedades]="sociedades" [escenarios]="escenarios" [formas_pago]="formas_pago" [mensajes]="mensajes" [dataSignal]="dataSignal" [tempSignal]="tempSignal" />
+            <!--<p class="w-full px-1" style="background: #f5f5f5; color: black;">{{dataSignal().length}}</p>-->
+        </div>
+
+
+        <div class="analista-content-table ">
+
+
+
+            <app-reporte-analista-ncnd [data]="dataSignal()" [mensajes]="mensajes" />
+
+
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+
+
+
+

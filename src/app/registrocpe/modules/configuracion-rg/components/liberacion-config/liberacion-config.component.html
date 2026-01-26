@@ -1,0 +1,464 @@
+<!-- SAP Liberación Config Container -->
+<div class="sap-liberacion-container">
+
+  <!-- SAP Toolbar para acciones -->
+  <div class="sap-toolbar">
+    <div class="sap-toolbar-left">
+      <button type="button" class="sap-button sap-button-create"
+              (click)="agregarObjetoLiberacion()" [disabled]="loading">
+        <i class="sap-icon fas fa-plus"></i>
+        <span>Agregar Objeto</span>
+      </button>
+    </div>
+    <div class="sap-toolbar-right">
+      <button type="button" class="sap-button sap-button-success"
+              (click)="guardarConfiguracion()"
+              [disabled]="loading || objetosLiberacion.length === 0">
+        <i class="sap-icon fas fa-save"></i>
+        @if (loading) {
+          <span>Guardando...</span>
+        } @else {
+          <span>Guardar Configuración</span>
+        }
+      </button>
+    </div>
+  </div>
+
+  <!-- SAP Table Container -->
+  <div class="sap-table-container">
+    @if (objetosLiberacion.length === 0) {
+      <div class="sap-empty-state">
+        <i class="fas fa-clipboard-list"></i>
+        <h5>No hay objetos de liberación configurados</h5>
+        <p>Comience agregando un objeto de liberación para configurar las reglas de aprobación.</p>
+        <button type="button" class="sap-button sap-button-create" (click)="agregarObjetoLiberacion()">
+          <i class="sap-icon fas fa-plus"></i>
+          <span>Crear Primer Objeto</span>
+        </button>
+      </div>
+    } @else {
+      <!-- SAP Table para Objetos de Liberación -->
+      <table class="sap-table sap-table-liberacion">
+        <thead>
+          <tr>
+            <th class="sap-th-tree">Objeto</th>
+            <th class="sap-th">Código</th>
+            <th class="sap-th">Moneda</th>
+            <th class="sap-th">Sociedad</th>
+            <th class="sap-th">Reglas</th>
+            <th class="sap-th">Estado</th>
+            <th class="sap-th">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (objeto of objetosLiberacion; track trackByUuid($index, objeto)) {
+            <!-- Fila Principal del Objeto -->
+            <tr class="sap-tree-node sap-tree-objeto"
+                [class.sap-tree-expanded]="objeto.expanded"
+                [class.sap-row-invalid]="showValidationErrors && !isObjetoValid(objeto)">
+              <td class="sap-td-tree">
+                <button type="button" class="sap-tree-toggle"
+                        (click)="toggleObjetoExpansion(objeto)"
+                        [class.expanded]="objeto.expanded">
+                  <i class="fas" [class.fa-chevron-right]="!objeto.expanded" [class.fa-chevron-down]="objeto.expanded"></i>
+                </button>
+                <i class="fas fa-cube sap-tree-icon"></i>
+                <span class="sap-tree-level">{{ objeto.nombre || 'Nuevo Objeto' }}</span>
+              </td>
+              <td class="sap-td">
+                <input type="text" class="sap-input sap-input-tree"
+                       [(ngModel)]="objeto.codigo"
+                       [ngModelOptions]="{ standalone: true }"
+                       placeholder="Código del objeto"
+                       [class.sap-input-error]="showValidationErrors && !objeto.codigo?.trim()"
+                       maxlength="50">
+              </td>
+              <td class="sap-td">
+                <select class="sap-input sap-input-tree"
+                        [(ngModel)]="objeto.moneda"
+                        [ngModelOptions]="{ standalone: true }">
+                  <option value="">Seleccione</option>
+                  @for (moneda of monedas; track moneda.codigo) {
+                    <option [value]="moneda.codigo">{{ moneda.codigo }} - {{ moneda.nombre }}</option>
+                  }
+                </select>
+              </td>
+              <td class="sap-td">
+                <select class="sap-input sap-input-tree"
+                        [(ngModel)]="objeto.sociedad"
+                        [ngModelOptions]="{ standalone: true }">
+                  <option value="">Todas las sociedades</option>
+                  @for (sociedad of sociedades; track sociedad.codigo) {
+                    <option [value]="sociedad.codigo">{{ sociedad.codigo }} - {{ sociedad.nombre }}</option>
+                  }
+                </select>
+              </td>
+              <td class="sap-td">
+                <span class="sap-badge sap-badge-info">
+                  {{ objeto.reglas.length }} regla{{ objeto.reglas.length !== 1 ? 's' : '' }}
+                </span>
+              </td>
+              <td class="sap-td">
+                @if (isObjetoValid(objeto)) {
+                  <span class="sap-badge sap-badge-success">Válido</span>
+                } @else {
+                  <span class="sap-badge sap-badge-error">Incompleto</span>
+                }
+              </td>
+              <td class="sap-td">
+                <button type="button" class="sap-button sap-button-create"
+                        (click)="agregarRegla(objeto)" title="Agregar Regla">
+                  <i class="sap-icon fas fa-plus"></i>
+                </button>
+                <button type="button" class="sap-button sap-button-delete"
+                        (click)="eliminarObjetoLiberacion(objeto)" title="Eliminar Objeto">
+                  <i class="sap-icon fas fa-trash"></i>
+                </button>
+              </td>
+            </tr>
+
+            <!-- Formulario de Configuración del Objeto (expandible) -->
+            @if (objeto.expanded) {
+              <tr class="sap-tree-detail">
+                <td colspan="7" class="sap-td-detail">
+                  <div class="sap-form-container sap-objeto-detail">
+                    <!-- Configuración Adicional -->
+                    <div class="sap-form-row">
+                      <div class="sap-form-group">
+                        <label class="sap-label">Nombre *</label>
+                        <input type="text" class="sap-input"
+                               [(ngModel)]="objeto.nombre"
+                               [ngModelOptions]="{ standalone: true }"
+                               placeholder="Nombre del objeto"
+                               [class.sap-input-error]="showValidationErrors && !objeto.nombre?.trim()"
+                               maxlength="120">
+                      </div>
+                      <div class="sap-form-group">
+                        <label class="sap-label">Tipo de Cotización *</label>
+                        <select class="sap-input" [(ngModel)]="objeto.tipoCotizacion"
+                                [ngModelOptions]="{ standalone: true }">
+                          @for (tipo of tiposCotizacion; track tipo.value) {
+                            <option [value]="tipo.value">{{ tipo.label }}</option>
+                          }
+                        </select>
+                      </div>
+                      <div class="sap-form-group sap-checkbox-group">
+                        <label class="sap-label">
+                          <input type="checkbox" class="sap-checkbox"
+                                 [(ngModel)]="objeto.excluirAprobadoresPrevios"
+                                 [ngModelOptions]="{ standalone: true }">
+                          Excluir Aprobadores Previos
+                        </label>
+                      </div>
+                    </div>
+
+                    <!-- Reglas de Liberación -->
+                    <div class="sap-reglas-section">
+                      <div class="sap-section-header">
+                        <h5><i class="fas fa-rules"></i> Reglas de Liberación</h5>
+                        @if (objeto.reglas.length === 0) {
+                          <small class="sap-text-muted">No hay reglas configuradas</small>
+                        }
+                      </div>
+
+                      @if (objeto.reglas.length > 0) {
+                        <table class="sap-table sap-table-reglas">
+                          <thead>
+                            <tr>
+                              <th class="sap-th-tree">Regla</th>
+                              <th class="sap-th">Operador</th>
+                              <th class="sap-th">Rango/Monto</th>
+                              <th class="sap-th">Pasos</th>
+                              <th class="sap-th">Estado</th>
+                              <th class="sap-th">Acciones</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            @for (regla of objeto.reglas; track trackByUuid($index, regla)) {
+                              <!-- Fila de la Regla -->
+                              <tr class="sap-tree-node sap-tree-regla"
+                                  [class.sap-tree-expanded]="regla.expanded"
+                                  [class.sap-row-invalid]="showValidationErrors && !isReglaValid(regla)">
+                                <td class="sap-td-tree">
+                                  <div class="sap-tree-indent-1">
+                                    <button type="button" class="sap-tree-toggle"
+                                            (click)="toggleReglaExpansion(regla)"
+                                            [class.expanded]="regla.expanded">
+                                      <i class="fas" [class.fa-chevron-right]="!regla.expanded" [class.fa-chevron-down]="regla.expanded"></i>
+                                    </button>
+                                    <i class="fas fa-balance-scale sap-tree-icon"></i>
+                                    <span class="sap-tree-level">Regla {{ regla.prioridad }}</span>
+                                  </div>
+                                </td>
+                                <td class="sap-td">
+                                  <select class="sap-input sap-input-tree"
+                                          [(ngModel)]="regla.operador"
+                                          [ngModelOptions]="{ standalone: true }"
+                                          (ngModelChange)="onOperadorChange(regla)">
+                                    @for (operador of operadoresRegla; track operador.value) {
+                                      <option [value]="operador.value">{{ operador.label }}</option>
+                                    }
+                                  </select>
+                                </td>
+                                <td class="sap-td">
+                                  @if (regla.montoMin !== undefined ) {
+                                    <span class="sap-monto-range">
+                                      @if (regla.operador === OperadorRegla.ENTRE) {
+                                        {{ regla.montoMin }} - {{ regla.montoMax }}
+                                      }
+                                      @if (regla.operador === OperadorRegla.MAYOR_QUE) {
+                                        > {{ regla.montoMin }}
+                                      }
+                                      @if (regla.operador === OperadorRegla.MAYOR) {
+                                        ≥ {{ regla.montoMin }}
+                                      }
+                                      @if (regla.operador === OperadorRegla.MENOR_QUE) {
+                                        < {{ regla.montoMax }}
+                                      }
+                                      @if (regla.operador === OperadorRegla.MENOR_IGUAL) {
+                                        ≤ {{ regla.montoMax }}
+                                      }
+                                      @if (regla.operador === OperadorRegla.IGUAL || regla.operador === OperadorRegla.DIFERENTE) {
+                                        {{ regla.montoMin }}
+                                      }
+
+
+                                      <small class="sap-code">{{ objeto.moneda }}</small>
+                                    </span>
+                                  } @else {
+                                    <span class="sap-text-muted">Configurar monto</span>
+                                  }
+                                </td>
+                                <td class="sap-td">
+                                  <span class="sap-badge sap-badge-info">
+                                    {{ regla.pasos.length }} paso{{ regla.pasos.length !== 1 ? 's' : '' }}
+                                  </span>
+                                </td>
+                                <td class="sap-td">
+                                  @if (regla.activa) {
+                                    <span class="sap-badge sap-badge-success">Activa</span>
+                                  } @else {
+                                    <span class="sap-badge sap-badge-warning">Inactiva</span>
+                                  }
+                                </td>
+                                <td class="sap-td">
+                                  <button type="button" class="sap-button sap-button-create"
+                                          (click)="agregarPaso(regla)" title="Agregar Paso">
+                                    <i class="sap-icon fas fa-plus"></i>
+                                  </button>
+                                  <button type="button" class="sap-button sap-button-delete"
+                                          (click)="eliminarRegla(objeto, regla)" title="Eliminar Regla">
+                                    <i class="sap-icon fas fa-trash"></i>
+                                  </button>
+                                </td>
+                              </tr>
+
+                              <!-- Detalle de la Regla (expandible) -->
+                              @if (regla.expanded) {
+                                <tr class="sap-tree-detail">
+                                  <td colspan="6" class="sap-td-detail">
+                                    <div class="sap-regla-detail">
+                                      <!-- Configuración de Montos -->
+                                      @if (regla.operador !== undefined && regla.operador !== null) {
+                                        <div class="sap-form-row">
+                                          @if (regla.operador === OperadorRegla.MAYOR_QUE || regla.operador === OperadorRegla.MAYOR) {
+                                            <div class="sap-form-group">
+                                              <label class="sap-label">Monto Mínimo *</label>
+                                              <input type="number" class="sap-input" step="0.01" min="0"
+                                                     [(ngModel)]="regla.montoMin"
+                                                     [ngModelOptions]="{ standalone: true }"
+                                                     placeholder="0.00">
+                                            </div>
+                                          }
+                                          @if (regla.operador === OperadorRegla.MENOR_QUE || regla.operador === OperadorRegla.MENOR_IGUAL) {
+                                            <div class="sap-form-group">
+                                              <label class="sap-label">Monto Máximo *</label>
+                                              <input type="number" class="sap-input" step="0.01" min="0"
+                                                     [(ngModel)]="regla.montoMax"
+                                                     [ngModelOptions]="{ standalone: true }"
+                                                     placeholder="0.00">
+                                            </div>
+                                          }
+                                          @if (regla.operador === OperadorRegla.IGUAL || regla.operador === OperadorRegla.DIFERENTE) {
+                                            <div class="sap-form-group">
+                                              <label class="sap-label">Monto *</label>
+                                              <input type="number" class="sap-input" step="0.01" min="0"
+                                                     [(ngModel)]="regla.montoMin"
+                                                     [ngModelOptions]="{ standalone: true }"
+                                                     placeholder="0.00">
+                                            </div>
+                                          }
+                                          @if (regla.operador === OperadorRegla.ENTRE) {
+                                            <div class="sap-form-group">
+                                              <label class="sap-label">Monto Mínimo *</label>
+                                              <input type="number" class="sap-input" step="0.01" min="0"
+                                                     [(ngModel)]="regla.montoMin"
+                                                     [ngModelOptions]="{ standalone: true }"
+                                                     placeholder="0.00">
+                                            </div>
+                                            <div class="sap-form-group">
+                                              <label class="sap-label">Monto Máximo *</label>
+                                              <input type="number" class="sap-input" step="0.01" [min]="regla.montoMin || 0"
+                                                     [(ngModel)]="regla.montoMax"
+                                                     [ngModelOptions]="{ standalone: true }"
+                                                     placeholder="0.00">
+                                            </div>
+                                          }
+                                          <div class="sap-form-group sap-checkbox-group">
+                                            <label class="sap-label">
+                                              <input type="checkbox" class="sap-checkbox"
+                                                     [(ngModel)]="regla.activa"
+                                                     [ngModelOptions]="{ standalone: true }">
+                                              Regla Activa
+                                            </label>
+                                          </div>
+                                        </div>
+                                      }
+
+                                      <!-- Pasos de Aprobación -->
+                                      <div class="sap-pasos-section">
+                                        <div class="sap-section-header">
+                                          <h6><i class="fas fa-list-ol"></i> Pasos de Aprobación</h6>
+                                        </div>
+
+                                        @if (regla.pasos.length > 0) {
+                                          <table class="sap-table sap-table-pasos">
+                                            <thead>
+                                              <tr>
+                                                <th class="sap-th">Paso</th>
+                                                <th class="sap-th">Aprobadores</th>
+                                                <th class="sap-th">Acciones</th>
+                                              </tr>
+                                            </thead>
+                                            <tbody>
+                                              @for (paso of regla.pasos; track trackByUuid($index, paso)) {
+                                                <tr class="sap-tree-node sap-tree-paso"
+                                                    [class.sap-tree-expanded]="paso.expanded"
+                                                    [class.sap-row-invalid]="showValidationErrors && !isPasoValid(paso)">
+                                                  <td class="sap-td">
+                                                    <div class="sap-tree-indent-2">
+                                                      <button type="button" class="sap-tree-toggle"
+                                                              (click)="togglePasoExpansion(paso)"
+                                                              [class.expanded]="paso.expanded">
+                                                        <i class="fas" [class.fa-chevron-right]="!paso.expanded" [class.fa-chevron-down]="paso.expanded"></i>
+                                                      </button>
+                                                      <i class="fas fa-step-forward sap-tree-icon"></i>
+                                                      <span class="sap-tree-level">Paso {{ paso.numeroPaso }}</span>
+                                                    </div>
+                                                  </td>
+                                                  <td class="sap-td">
+                                                    <span class="sap-badge sap-badge-info">
+                                                      {{ paso.aprobadores.length }} aprobador{{ paso.aprobadores.length !== 1 ? 'es' : '' }}
+                                                    </span>
+                                                  </td>
+                                                  <td class="sap-td">
+                                                    <button type="button" class="sap-button sap-button-create"
+                                                            (click)="agregarAprobador(paso)" title="Agregar Aprobador">
+                                                      <i class="sap-icon fas fa-user-plus"></i>
+                                                    </button>
+                                                    <button type="button" class="sap-button sap-button-delete"
+                                                            (click)="eliminarPaso(regla, paso)" title="Eliminar Paso">
+                                                      <i class="sap-icon fas fa-trash"></i>
+                                                    </button>
+                                                  </td>
+                                                </tr>
+
+                                                <!-- Lista de Aprobadores (expandible) -->
+                                                @if (paso.expanded) {
+                                                  <tr class="sap-tree-detail">
+                                                    <td colspan="3" class="sap-td-detail">
+                                                      <div class="sap-aprobadores-detail">
+                                                        @if (paso.aprobadores.length > 0) {
+                                                          <div class="sap-aprobadores-list">
+                                                            @for (aprobador of paso.aprobadores; track trackByUuid($index, aprobador)) {
+                                                              <div class="sap-aprobador-item">
+                                                                <select class="sap-input sap-input-aprobador"
+                                                                        [(ngModel)]="aprobador.idUsuario"
+                                                                        [ngModelOptions]="{ standalone: true }"
+                                                                        (ngModelChange)="onAprobadorChange(aprobador)"
+                                                                        [class.sap-input-error]="showValidationErrors && !aprobador.idUsuario">
+                                                                  <option value="">Seleccione usuario</option>
+                                                                  @for (usuario of usuarios; track usuario.id) {
+                                                                    <option [value]="usuario.id">{{ usuario.nombre }} ({{ usuario.username }})</option>
+                                                                  }
+                                                                </select>
+                                                                <button type="button" class="sap-button sap-button-delete"
+                                                                        (click)="eliminarAprobador(paso, aprobador)" title="Eliminar Aprobador">
+                                                                  <i class="sap-icon fas fa-times"></i>
+                                                                </button>
+                                                              </div>
+                                                            }
+                                                          </div>
+                                                        } @else {
+                                                          <div class="sap-empty-state sap-empty-aprobadores">
+                                                            <p>No hay aprobadores configurados para este paso</p>
+                                                            <button type="button" class="sap-button sap-button-create" (click)="agregarAprobador(paso)">
+                                                              <i class="sap-icon fas fa-user-plus"></i>
+                                                              <span>Agregar Primer Aprobador</span>
+                                                            </button>
+                                                          </div>
+                                                        }
+                                                      </div>
+                                                    </td>
+                                                  </tr>
+                                                }
+                                              }
+                                            </tbody>
+                                          </table>
+                                        } @else {
+                                          <div class="sap-empty-state sap-empty-pasos">
+                                            <p>No hay pasos de aprobación configurados</p>
+                                            <button type="button" class="sap-button sap-button-create" (click)="agregarPaso(regla)">
+                                              <i class="sap-icon fas fa-plus"></i>
+                                              <span>Agregar Primer Paso</span>
+                                            </button>
+                                          </div>
+                                        }
+                                      </div>
+                                    </div>
+                                  </td>
+                                </tr>
+                              }
+                            }
+                          </tbody>
+                        </table>
+                      } @else {
+                        <div class="sap-empty-state sap-empty-reglas">
+                          <p>No hay reglas de liberación configuradas</p>
+                          <button type="button" class="sap-button sap-button-create" (click)="agregarRegla(objeto)">
+                            <i class="sap-icon fas fa-plus"></i>
+                            <span>Agregar Primera Regla</span>
+                          </button>
+                        </div>
+                      }
+                    </div>
+                  </div>
+                </td>
+              </tr>
+            }
+          }
+        </tbody>
+      </table>
+    }
+  </div>
+
+  <!-- SAP Status Info -->
+  @if (objetosLiberacion.length > 0) {
+    <div class="sap-status-info">
+      <div class="sap-info-summary">
+        <span class="sap-badge sap-badge-info">
+          <i class="fas fa-cube"></i>
+          {{ objetosLiberacion.length }} objeto{{ objetosLiberacion.length !== 1 ? 's' : '' }}
+        </span>
+        <span class="sap-badge sap-badge-info">
+          <i class="fas fa-rules"></i>
+          {{ getTotalReglas() }} regla{{ getTotalReglas() !== 1 ? 's' : '' }}
+        </span>
+        <span class="sap-badge sap-badge-info">
+          <i class="fas fa-list-ol"></i>
+          {{ getTotalPasos() }} paso{{ getTotalPasos() !== 1 ? 's' : '' }}
+        </span>
+      </div>
+    </div>
+  }
+</div>

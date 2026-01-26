@@ -1,0 +1,179 @@
+<div class="wrap-body-detalle flex flex-row h-full justify-center pb-2  " >
+
+
+
+  <div class="recepcion-documentos  pb-4 flex flex-col  " style="width:30%">
+
+    <div class="titlecolumn text-center w-full gap-x-2 justify-center pb-5 pt-3 flex flex-col gap-y-2 " style="border-bottom-color: transparent !important;background: #C9D8E7">
+
+
+      <span  style="color: #568dc2;font-weight: bold;font-size:0.9rem;">Validación de Proveedor Existente</span>
+
+
+    </div>
+    <div class="bodycolumn h-full w-full flex flex-col gap-y-5 pt-2 pl-8 pr-2">
+
+
+
+
+
+
+
+
+
+      <div class="grid grid-cols-1 gap-4 h-auto overflow-auto pb-10 pt-2 flex-nowrap  pl-12 pr-6 " >
+
+
+        <cdk-virtual-scroll-viewport itemSize="5" class="example-viewport">
+          <table class="h-20   " style="padding-left: 20px !important;width: 90%;"  >
+
+
+            <thead>
+            <tr style="background: white;">
+              <th class="text-right" [style.top]="inverseOfTranslation()"></th>
+              <th [style.top]="inverseOfTranslation()" style="width:12px">RUC</th>
+              <th [style.top]="inverseOfTranslation()" style="width:70px">Estado</th>
+
+
+
+            </tr>
+
+
+            </thead>
+
+            <tbody *ngFor="let hesmigo of validacionProveedor();let i =index">
+
+            <tr style="background: white;"  >
+              <td class="text-left pl-4" style="width:5px !important;font-weight:normal;color: #666666 !important;" >SUNAT</td>
+              <td class="text-center"><span style="font-weight: normal;color: black !important" > {{hesmigo.ruc}} </span> <br /></td>
+              <td style="text-align: center;text-overflow: clip">
+
+
+              </td>
+
+
+
+            </tr>
+            <tr style="background: white;"  >
+              <td class="text-left pl-4" style="font-weight: normal;color: #666666 !important;" >SAP</td>
+              <td class="text-center"><span style="font-weight: normal;color: black !important" > {{hesmigo?.ruc}} </span> <br /></td>
+              <td style="text-align: center;text-overflow: clip">
+                <div class="flex flex-row justify-center items-center">
+                  <svg [ngStyle]="{'fill': hesmigo.validacion_proveedor=='OK' ? 'green' : 'red'}"
+                       height="15"
+                       viewBox="0 0 24 24" width="15" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="12" cy="12" r="12"/>
+                  </svg>
+
+                </div>
+
+              </td>
+
+
+
+            </tr>
+
+
+            </tbody>
+          </table>
+
+         <!-- <div class="pt-5 pl-8" *ngIf="validacionExistenciaProveedor()">
+            <span style="font-size: 0.8rem;font-weight: normal">{{mensajeExiste()}}</span>
+          </div>
+            <div class="pt-5 pl-8" *ngIf="validacionBloqueadoProveedor() && !validacionExistenciaProveedor()">
+                <span style="font-size: 0.8rem;font-weight: normal">{{mensajeBloqueado()}}</span>
+            </div>-->
+        </cdk-virtual-scroll-viewport>
+
+          <div class="bodycolumn flex flex-col gap-y-5 pt-5 " *ngIf="contienError()">
+              <div class=" flex flex-row justify-start">
+                  <div class=" pt-4">
+
+
+                      <table class="px-3 w-full"
+                             style="font-size:12px;table-layout: auto">
+
+                          <tr class="bodytr">
+                              <th
+                                      style="padding: 5px !important;text-align: center !important;">
+                                  Código
+                              </th>
+                              <th
+                                      style="padding: 5px !important;text-align: center !important;">
+                                  Mensaje
+                              </th>
+
+
+                          </tr>
+
+                          @for (item of deleteDuplicateMessages(); track item) {
+
+                              @if(item.tipo_estado=='ERROR'){
+                                  <tr class="bodytr">
+                                      <td
+                                              style="padding: 5px 0 !important;text-align: center !important;font-weight: normal">
+                                          {{ item.code_message }}
+                                      </td>
+                                      <td class=""
+                                          style="padding: 5px 2px !important;text-align: left !important;font-weight: normal">
+                                          {{ item.message }}
+                                      </td>
+
+
+                                  </tr>
+
+                              }
+
+                          }
+
+
+                      </table>
+
+
+                  </div>
+              </div>
+
+          </div>
+
+
+
+
+      </div>
+
+
+
+    </div>
+
+  </div>
+
+  <div class="validacion-sap  pb-1 flex flex-col  " style="width:60%">
+
+
+    <div #sap class="titlecolumn text-center w-full gap-x-2 justify-center pb-5 pt-3 flex flex-col gap-y-2 " style="border-bottom-color: transparent !important;background: #C9D8E7">
+      <span  style="color: #568dc2;font-weight: bold;font-size:0.9rem;">Validación Orden de Compra</span>
+    </div>
+    <div class="bodycolumn   flex flex-col gap-y-5  ">
+
+
+
+
+      <app-detalle-sap-documentos-sunat [data]="todoData" [index]="0"
+      >
+      </app-detalle-sap-documentos-sunat>
+
+
+
+
+
+
+
+
+
+
+    </div>
+
+
+  </div>
+
+</div>
+

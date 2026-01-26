@@ -1,0 +1,109 @@
+@if (op==1){
+    <div class="header py-2" style="border-bottom: solid 1px lightgrey">
+        <a href="#" class="back-button"></a>
+        <h1>Tiempo de Contabilización</h1>
+        <a href="#" class=""></a>
+    </div>
+    <div class="date-container date-range">
+        <div class="flex flex-row gap-x-2">
+            <select (change)="cambiarRango(dato.value)" #dato class="">
+                @for (item of dateRange;track item){
+                    <option [value]="item.range">
+                        <div class="date-selector">{{ item.text }}</div>
+                    </option>
+                }
+            </select>
+        </div>
+        <span style="font-weight: bold">{{calculateDateRange(dato.value)}}</span>
+    </div>
+    <div class="stats flex flex-col  justify-center">
+        <div class="big-number">{{ tituloPromedio  }}</div>
+        <div class="subtitle">Promedio del Periodo</div>
+        <div class="subtitle">Contabilizados  en DAZZLE {{data.length}}</div>
+    </div>
+    <div class="flex flex-col gap-y-8 gap-x-8 w-full justify-start ">
+        @if (!loading){
+            <ngx-charts-bar-horizontal-2d
+                    [view]="view"
+                    [scheme]="colorScheme"
+                    [schemeType]="schemeType"
+                    [results]="single"
+                    [gradient]="false"
+                    [xAxis]="false"
+                    [yAxis]="true"
+                    #chart
+                    [xScaleMax]="100"
+                    [showDataLabel]="true"
+                    [dataLabelFormatting]="formatDataLabel"
+                    [legendTitle]="'Leyenda'"
+                    [legend]="true"
+                    [legendPosition]="legendPosition"
+            >
+                <ng-template #tooltipTemplate let-model="model">
+                    <div class="flex flex-col gap-y-1">
+                   <span>
+                       {{  model.label}}
+                   </span>
+                        <span>
+                    {{formatearTiempo(model.value) }}
+               </span>
+                    </div>
+                </ng-template>
+                <ng-template #legendTemplate>
+                    <span>hola</span>
+                </ng-template>
+            </ngx-charts-bar-horizontal-2d>
+        }
+    </div>
+}
+
+@if (op==2){
+
+    <div class="header py-2" style="border-bottom: solid 1px lightgrey">
+        <a href="#" class="back-button"></a>
+        <h1>Pendientes de Contabilización</h1>
+        <a href="#" class=""></a>
+    </div>
+
+
+    <div class="stats flex flex-col  justify-center relative">
+        <div class="big-number">{{ data2.length  }}</div>
+        <div class="subtitle absolute items-center" style="top:16px">al {{fechaActual}}</div>
+        <div class="subtitle">Más Antiguo  {{mayorfecha}}</div>
+    </div>
+
+    <div class="flex flex-col gap-y-8 gap-x-8 w-full justify-start ">
+        @if (!loading){
+
+            <ngx-charts-bar-horizontal
+                    [view]="view2"
+                    [scheme]="colorScheme2"
+
+                    [results]="single2"
+                    [gradient]="false"
+                    [xAxis]="false"
+                    [yAxis]="true"
+                    #chart2
+                    [xScaleMax]="100"
+                    [showDataLabel]="true"
+
+                    [legendTitle]="'Leyenda'"
+                    [legend]="true"
+                    [legendPosition]="legendPosition"
+            >
+                <ng-template #tooltipTemplate let-model="model">
+                    <div class="flex flex-col gap-y-1">
+                   <span>
+                       {{  model.label}}
+                   </span>
+                        <span>
+                    {{model.value}}
+               </span>
+                    </div>
+                </ng-template>
+
+            </ngx-charts-bar-horizontal>
+        }
+    </div>
+
+}

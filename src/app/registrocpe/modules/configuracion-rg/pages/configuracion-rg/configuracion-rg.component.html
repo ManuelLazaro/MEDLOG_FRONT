@@ -1,0 +1,180 @@
+<div class="sap-form-container">
+  <div class="sap-form-header">
+    <h4><i class="fas fa-building"></i> Configuración de Áreas y Objetos</h4>
+    <p class="sap-form-description">Gestiona la estructura jerárquica de áreas, tipos y objetos para la rendición de gastos.</p>
+  </div>
+
+  <!-- Tree Structure usando tabla SAP -->
+  <div class="sap-tree-container">
+    @if (areasTree.length === 0) {
+      <div class="sap-empty-state">
+        <i class="fas fa-tree"></i>
+        <p>No hay configuraciones. Haga clic en "Agregar Área" para comenzar.</p>
+      </div>
+    } @else {
+      <table class="sap-table">
+        <thead>
+        <tr>
+          <th class="sap-th-tree">Estructura</th>
+          <th class="sap-th">Nombre</th>
+          <th class="sap-th">Descripción</th>
+          <th class="sap-th">Estado</th>
+          <th class="sap-th">Acciones</th>
+        </tr>
+        </thead>
+        <tbody>
+          @for (area of areasTree; track trackAreaByUuid($index, area)) {
+            <!-- Área (Nivel 1) -->
+            <tr class="sap-tree-node sap-tree-area">
+              <td class="sap-td-tree">
+                <button type="button" class="sap-tree-toggle"
+                        (click)="toggleAreaExpansion(area)"
+                        [class.expanded]="area.expanded">
+                  <i class="fas" [class.fa-chevron-right]="!area.expanded" [class.fa-chevron-down]="area.expanded"></i>
+                </button>
+                <i class="fas fa-building sap-tree-icon"></i>
+                <span class="sap-tree-level">Área</span>
+              </td>
+              <td class="sap-td">
+                <input type="text" class="sap-input sap-input-tree"
+                       [(ngModel)]="area.nombre"
+                       [ngModelOptions]="{ standalone: true }"
+                       placeholder="Nombre del área">
+              </td>
+              <td class="sap-td">
+                <input type="text" class="sap-input sap-input-tree"
+                       [(ngModel)]="area.descripcion"
+                       [ngModelOptions]="{ standalone: true }"
+                       placeholder="Descripción del área">
+              </td>
+              <td class="sap-td">
+                <span class="sap-badge sap-badge-success">Activo</span>
+              </td>
+              <td class="sap-td">
+                <button type="button" class="sap-button sap-button-create"
+                        (click)="agregarNuevoTipo(area)" title="Agregar Tipo">
+                  <i class="sap-icon fas fa-plus"></i>
+                </button>
+                <button type="button" class="sap-button sap-button-delete"
+                        (click)="eliminarArea(area)" title="Eliminar Área">
+                  <i class="sap-icon fas fa-trash"></i>
+                </button>
+              </td>
+            </tr>
+
+            <!-- Tipos (Nivel 2) -->
+            @if (area.expanded) {
+              @for (tipo of area.tipos; track tipo.uuid) {
+                <tr class="sap-tree-node sap-tree-tipo">
+                  <td class="sap-td-tree">
+                    <div class="sap-tree-indent-1">
+                      <button type="button" class="sap-tree-toggle"
+                              (click)="toggleTipoExpansion(tipo)"
+                              [class.expanded]="tipo.expanded">
+                        <i class="fas" [class.fa-chevron-right]="!tipo.expanded" [class.fa-chevron-down]="tipo.expanded"></i>
+                      </button>
+                      <i class="fas fa-tags sap-tree-icon"></i>
+                      <span class="sap-tree-level">Tipo</span>
+                    </div>
+                  </td>
+                  <td class="sap-td">
+                    <app-searchable-select
+                      [(ngModel)]="tipo.nombre"
+                      [options]="TIPOS"
+                      [placeholder]="'Seleccione Tipo'"
+                      [ngModelOptions]="{ standalone: true }">
+                    </app-searchable-select>
+                  </td>
+                  <td class="sap-td">
+                    <input type="text" class="sap-input sap-input-tree"
+                           [(ngModel)]="tipo.nombre"
+                           [ngModelOptions]="{ standalone: true }"
+                           placeholder="Descripción del tipo">
+                  </td>
+                  <td class="sap-td">
+                    <span class="sap-badge sap-badge-success">Activo</span>
+                  </td>
+                  <td class="sap-td">
+                    <button type="button" class="sap-button sap-button-create"
+                            (click)="agregarNuevoObjeto(area, tipo)" title="Agregar Objeto">
+                      <i class="sap-icon fas fa-plus"></i>
+                    </button>
+                    <button type="button" class="sap-button sap-button-delete"
+                            (click)="eliminarTipo(area, tipo)" title="Eliminar Tipo">
+                      <i class="sap-icon fas fa-trash"></i>
+                    </button>
+                  </td>
+                </tr>
+
+                <!-- Objetos (Nivel 3) -->
+                @if (tipo.expanded) {
+                  @for (objeto of tipo.objetos; track objeto.uuid) {
+                    <tr class="sap-tree-node sap-tree-objeto">
+                      <td class="sap-td-tree">
+                        <div class="sap-tree-indent-2">
+                          <i class="fas fa-cube sap-tree-icon"></i>
+                          <span class="sap-tree-level">Objeto</span>
+                        </div>
+                      </td>
+                      <td class="sap-td">
+                        <app-searchable-select
+                          [(ngModel)]="objeto.valor"
+                          [options]="getObjetosOptions(tipo.nombre)"
+                          [placeholder]="tipo.nombre ? 'Seleccione ' + tipo.nombre : 'Seleccione Tipo primero'"
+                          [disabled]="!tipo.nombre"
+                          [ngModelOptions]="{ standalone: true }"
+                          (valueChange)="objeto.nombre = getObjetoNombrePublic(objeto.valor, tipo.nombre)">
+                        </app-searchable-select>
+                      </td>
+                      <td class="sap-td">
+                        <input type="text" class="sap-input sap-input-tree"
+                               [(ngModel)]="objeto.nombre"
+                               [ngModelOptions]="{ standalone: true }"
+                               placeholder="Descripción del objeto">
+                      </td>
+                      <td class="sap-td">
+
+                      </td>
+                      <td class="sap-td">
+                        <button type="button" class="sap-button sap-button-delete"
+                                (click)="eliminarObjeto(tipo, objeto)" title="Eliminar Objeto">
+                          <i class="sap-icon fas fa-trash"></i>
+                        </button>
+                      </td>
+                    </tr>
+                  }
+                }
+              }
+            }
+          }
+        </tbody>
+      </table>
+    }
+  </div>
+
+  <!-- Actions Footer -->
+  <div class="sap-form-footer">
+    <button type="button" class="sap-button sap-button-create" (click)="agregarNuevaArea()">
+      <i class="sap-icon fas fa-plus"></i>
+      <span>Agregar Área</span>
+    </button>
+    <button type="button" class="sap-button sap-button-success"
+            (click)="guardarArbol()" [disabled]="loading || areasTree.length === 0">
+      <i class="sap-icon fas fa-save"></i>
+      @if (loading) {
+        <span>Guardando...</span>
+      } @else {
+        <span>Guardar Configuración</span>
+      }
+    </button>
+  </div>
+
+  @if (areasTree.length > 0) {
+    <div class="sap-status-info">
+            <span class="sap-badge sap-badge-info">
+              <i class="fas fa-info-circle"></i>
+              {{ areasTree.length }} área{{ areasTree.length !== 1 ? 's' : '' }} configurada{{ areasTree.length !== 1 ? 's' : '' }}
+            </span>
+    </div>
+  }
+</div>

@@ -1,0 +1,242 @@
+<div class="cargos-config-container">
+  <div class="config-tabs">
+    <button
+      class="tab-button"
+      [class.active]="activeTab === 'cargos'"
+      (click)="setActiveTab('cargos')">
+      <i class="fas fa-user-tie"></i>
+      Mantenimiento de Cargos
+    </button>
+    <button
+      class="tab-button"
+      [class.active]="activeTab === 'areas-cargos'"
+      (click)="setActiveTab('areas-cargos')">
+      <i class="fas fa-sitemap"></i>
+      Áreas y Jefes
+    </button>
+  </div>
+
+  <div class="config-content" [ngSwitch]="activeTab">
+
+    <!-- Mantenimiento de Cargos -->
+    <div *ngSwitchCase="'cargos'" class="cargos-section">
+      <div class="section-header">
+        <h4><i class="fas fa-user-tie"></i> Catálogo de Cargos</h4>
+        <div class="header-actions">
+          <button
+            class="btn-primary"
+            (click)="onAgregarCargo()"
+            [disabled]="loading">
+            <i class="fas fa-plus"></i>
+            Agregar Cargo
+          </button>
+          <button
+            class="btn-success"
+            (click)="onGuardarCargos()"
+            [disabled]="loading || cargos.length === 0">
+            <i class="fas fa-save"></i>
+            Guardar Cambios
+          </button>
+        </div>
+      </div>
+
+      <div class="table-container">
+        <table class="config-table" *ngIf="cargos.length > 0; else noCargosTemplate">
+          <thead>
+            <tr>
+              <th>Nombre del Cargo</th>
+
+
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr
+              *ngFor="let cargo of cargos; trackBy: trackCargoByUuid"
+              [class.invalid]="!validateCargo(cargo)">
+              <td>
+                <input
+                  type="text"
+                  [(ngModel)]="cargo.nombre"
+                  class="form-input"
+                  [class.error]="showValidationErrors && !cargo.nombre?.trim()"
+                  placeholder="Nombre del cargo"
+                  [disabled]="loading">
+              </td>
+
+
+              <td>
+                <div class="toggle-container">
+                  <label class="toggle-switch">
+                    <input
+                      type="checkbox"
+                      [checked]="cargo.activo"
+                      (change)="onToggleActivoCargo(cargo)"
+                      [disabled]="loading">
+                    <span class="toggle-slider"></span>
+                  </label>
+                  <span [class]="cargo.activo ? 'status-active' : 'status-inactive'">
+                    {{cargo.activo ? 'Activo' : 'Inactivo'}}
+                  </span>
+                </div>
+              </td>
+              <td>
+                <div class="action-buttons">
+                  <button
+                    class="btn-danger btn-small"
+                    (click)="onBorrarCargo(cargo)"
+                    [disabled]="loading"
+                    title="Eliminar cargo">
+                    <i class="fas fa-trash"></i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <ng-template #noCargosTemplate>
+          <div class="empty-state">
+            <i class="fas fa-user-tie empty-icon"></i>
+            <h3>No hay cargos configurados</h3>
+            <p>Agregue cargos para comenzar a configurar la estructura organizacional.</p>
+            <button
+              class="btn-primary"
+              (click)="onAgregarCargo()">
+              <i class="fas fa-plus"></i>
+              Agregar Primer Cargo
+            </button>
+          </div>
+        </ng-template>
+      </div>
+    </div>
+
+    <!-- Configuración Áreas-Cargos -->
+    <div *ngSwitchCase="'areas-cargos'" class="areas-cargos-section">
+      <div class="section-header">
+        <h4><i class="fas fa-sitemap"></i> Asignación de Jefes por Área</h4>
+        <div class="header-actions">
+          <button
+            class="btn-primary"
+            (click)="onAgregarAreaCargo()"
+            [disabled]="loading">
+            <i class="fas fa-plus"></i>
+            Agregar Asignación
+          </button>
+          <button
+            class="btn-success"
+            (click)="onGuardarAreasCargos()"
+            [disabled]="loading || areasCargos.length === 0">
+            <i class="fas fa-save"></i>
+            Guardar Cambios
+          </button>
+        </div>
+      </div>
+
+      <div class="info-banner">
+        <i class="fas fa-info-circle"></i>
+        <span>Configure qué cargo ejerce como jefe de cada área. </span>
+      </div>
+
+      <div class="table-container">
+        <table class="config-table" *ngIf="areasCargos.length > 0; else noAreasCargosTemplate">
+          <thead>
+            <tr>
+              <th>Área</th>
+              <th>Cargo del Jefe</th>
+
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr
+              *ngFor="let areaCargo of areasCargos; trackBy: trackAreaCargoByUuid"
+              [class.invalid]="!validateAreaCargo(areaCargo)">
+              <td>
+                <select
+                  [(ngModel)]="areaCargo.area"
+                  class="form-select"
+                  [class.error]="showValidationErrors && !areaCargo.area?.trim()"
+                  [disabled]="loading">
+                  <option value="">Seleccionar Área</option>
+                  <option
+                    *ngFor="let area of areas"
+                    [value]="area">
+                    {{area}}
+                  </option>
+                </select>
+              </td>
+              <td>
+                <select
+                  [(ngModel)]="areaCargo.cargo"
+                  class="form-select"
+                  [class.error]="showValidationErrors && !areaCargo.cargo?.trim()"
+                  [disabled]="loading">
+                  <option value="">Seleccionar Cargo</option>
+                  <option
+                    *ngFor="let cargo of getCargosActivos()"
+                    [value]="cargo.nombre">
+                    {{cargo.nombre}} - {{cargo.descripcion}}
+                  </option>
+                </select>
+              </td>
+
+              <td>
+                <div class="toggle-container">
+                  <label class="toggle-switch">
+                    <input
+                      type="checkbox"
+                      [checked]="areaCargo.activo"
+                      (change)="onToggleActivoAreaCargo(areaCargo)"
+                      [disabled]="loading">
+                    <span class="toggle-slider"></span>
+                  </label>
+                  <span [class]="areaCargo.activo ? 'status-active' : 'status-inactive'">
+                    {{areaCargo.activo ? 'Activo' : 'Inactivo'}}
+                  </span>
+                </div>
+              </td>
+              <td>
+                <div class="action-buttons">
+                  <button
+                    class="btn-danger btn-small"
+                    (click)="onBorrarAreaCargo(areaCargo)"
+                    [disabled]="loading"
+                    title="Eliminar asignación">
+                    <i class="fas fa-trash"></i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <ng-template #noAreasCargosTemplate>
+          <div class="empty-state">
+            <i class="fas fa-sitemap empty-icon"></i>
+            <h3>No hay asignaciones configuradas</h3>
+            <p>Configure qué cargo actúa como jefe en cada área organizacional.</p>
+            <button
+              class="btn-primary"
+              (click)="onAgregarAreaCargo()">
+              <i class="fas fa-plus"></i>
+              Agregar Primera Asignación
+            </button>
+          </div>
+        </ng-template>
+      </div>
+
+
+    </div>
+
+  </div>
+
+  <!-- Loading overlay -->
+  <div class="loading-overlay" *ngIf="loading">
+    <nz-spin nzSize="large" nzTip="Procesando...">
+      <div class="loading-content"></div>
+    </nz-spin>
+  </div>
+</div>

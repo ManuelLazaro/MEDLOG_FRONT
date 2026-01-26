@@ -1,0 +1,127 @@
+<div class="wrapermodel w-full">
+
+    <form (submit)="agregarUsuario()" [formGroup]="grupo" class="containermodel w-full flex flex-col px-5 gap-y-3">
+
+
+        <div class="rowitem flex flex-row gap-x-3">
+
+            <div class="item flex flex-col gap-y-2 w-1/2">
+                <span>Nombre</span>
+                <input formControlName="nombre" type="text">
+            </div>
+            <div class="item flex flex-col gap-y-2 w-1/2">
+                <span>Apellidos</span>
+                <input formControlName="apellido" type="text">
+            </div>
+
+        </div>
+
+
+        <div class="rowitem flex flex-row gap-x-3">
+
+            <div class="item flex flex-col gap-y-2 w-1/2">
+                <span>N° Documento:</span>
+                <input formControlName="dni" type="text">
+            </div>
+            <div class="item flex flex-col gap-y-2 w-1/2">
+                <span>Usuario:</span>
+                <input formControlName="usuario" type="text">
+            </div>
+
+        </div>
+
+        <div class="rowitem flex flex-row gap-x-3">
+
+            <div class="item flex flex-col gap-y-2 w-1/2">
+                <span>Correo:</span>
+                <input formControlName="email" type="text">
+            </div>
+            <div class="item flex flex-col gap-y-2 w-1/2">
+                <span>Empresa:</span>
+                <select #empresa formControlName="empresa">
+                    <option value=""></option>
+                    <option *ngFor="let item of empresas" [value]="item?.idEmpres">{{ item?.nombre }}
+                    </option>
+
+                </select>
+            </div>
+
+        </div>
+
+        <div class="rowitem flex flex-row gap-x-3">
+
+            <div class="item flex flex-col gap-y-2 w-1/2">
+                <span>Tipo Usuario:</span>
+                <select formControlName="rol">
+                    @for (item of tipo_usuarios;track item){
+                    <option [value]="item">{{ item }}
+                    </option>
+                    }
+                </select>
+            </div>
+
+            <div class="item flex flex-col gap-y-2 w-1/2 ">
+                <span>Areas:</span>
+                <p-multiSelect [options]="areas" display="chip" formControlName="areas" appendTo="body"
+                    [style]="{'width': '100%'}" [panelStyle]="{'max-width': '400px'}">
+                </p-multiSelect>
+            </div>
+
+        </div>
+
+        <div *ngIf="this.grupo.getRawValue().rol=='NO_SAP'" class="rowitem flex flex-row gap-x-3">
+
+            <div class="item flex flex-col gap-y-2 w-1/2">
+                <span>Tipo Rol:</span>
+                <select formControlName="tipoCuenta">
+                    @for (item of role;track item){
+                    <option [value]="item">{{ item }}</option>
+                    }
+                </select>
+            </div>
+
+            <div class="item flex flex-col gap-y-2 w-1/2">
+                <span>Clave:</span>
+                <input formControlName="password" type="password">
+            </div>
+
+        </div>
+
+        <div class="w-full flex flex-row gap-x-3">
+
+            <div class="item flex flex-col gap-y-2 w-1/2">
+                <span>Módulo por Defecto:</span>
+                <select #defecto formControlName="defecto">
+                    <option value=""></option>
+                    <option *ngFor="let item of modulos" [value]="item.value.id">{{ item.label }}
+                    </option>
+                </select>
+            </div>
+
+            <div class="item flex flex-col gap-y-2 w-1/2 ">
+                <span>Accesos:</span>
+                <p-multiSelect [options]="modulos" display="chip" formControlName="accesos" appendTo="body"
+                    [style]="{'width': '100%'}" [panelStyle]="{'max-width': '400px'}">
+                </p-multiSelect>
+            </div>
+
+        </div>
+
+
+        <div class="boton flex flex-row gap-x-2 px-2 py-2 btn btn-info-normal  justify-center btn-info">
+            <button class="text-center" style="justify-content: center" type="submit">
+                Guardar
+            </button>
+        </div>
+
+    </form>
+
+    <div class="flex flex-row justify-end px-5 ">
+        <button (click)="ref.close()"
+            class="xl:flex xl:flex-row mt-5    btn btn-secondary xl:w-full xl:h-10 xl:mb-3 xl:justify-end xl:items-end "
+            type="button">
+            Cerrar
+        </button>
+    </div>
+
+</div>

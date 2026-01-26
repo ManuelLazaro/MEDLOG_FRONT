@@ -1,0 +1,109 @@
+<div class="wraper-conta py-8 px-10 xl:w-full lg:w-full w-full h-full mt-14 bg-gray-50">
+    <div class="w-full h-full p-6 bg-gray-100 rounded-lg shadow-lg">
+        <div class="container-conta flex flex-col w-full bg-white rounded-md shadow-md">
+            <!-- Header -->
+            <div class="header border-b border-gray-200 p-4 bg-gray-50 rounded-t-md">
+                <div class="analista-header flex items-center justify-between">
+                    <div class="header-analista w-full">
+                        <div class="title-analista text-dazzle-strong text-xl font-semibold flex items-center gap-x-2">
+                            <i class="fas fa-cogs text-blue-600"></i>
+                            <a href="#" class="text-gray-800 hover:text-blue-700">Proceso de Adopción</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Tabs -->
+            <div class="tabs border-b border-gray-200">
+                <nav class="flex space-x-4 p-4 bg-gray-50">
+                    <button
+                            (click)="activeTab = 'generarCorreo'"
+                            [class.text-blue-600]="activeTab === 'generarCorreo'"
+                            [class.text-gray-500]="activeTab !== 'generarCorreo'"
+                            class="px-4 py-2 font-medium text-sm hover:text-blue-700 focus:outline-none"
+                    >
+                        Generación de Correo
+                    </button>
+                    <button
+                            (click)="activeTab = 'reprocesarXml'"
+                            [class.text-blue-600]="activeTab === 'reprocesarXml'"
+                            [class.text-gray-500]="activeTab !== 'reprocesarXml'"
+                            class="px-4 py-2 font-medium text-sm hover:text-blue-700 focus:outline-none"
+                    >
+                        Reprocesar XML
+                    </button>
+                </nav>
+            </div>
+            <!-- Content -->
+            <div class="p-6">
+                <!-- Generación de Correo -->
+                <div *ngIf="activeTab === 'generarCorreo'">
+                    <div class="wraper-data-table w-full flex flex-col gap-y-4" [formGroup]="grupo">
+                        <!-- Mensajes -->
+                        <div class="wraperin px-4 w-full bg-white">
+                            <label for="mensajes" class="block text-sm font-medium text-gray-700 mb-2">Seleccionar Mensajes</label>
+                            <select
+                                    id="mensajes"
+                                    formControlName="mensajes"
+                                    multiple
+                                    class="block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                            >
+                                @for (item of mensajes; track item) {
+                                    <option [value]="item.id">{{ item.codigo }} - {{ item.mensaje }}</option>
+                                }
+                            </select>
+                        </div>
+                        <!-- Proveedores -->
+                        <div class="wraperin px-4 w-full bg-white">
+                            <label for="proveedores" class="block text-sm font-medium text-gray-700 mb-2">Seleccionar Proveedores</label>
+                            <select
+                                    id="proveedores"
+                                    formControlName="proveedores"
+                                    multiple
+                                    class="block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                            >
+                                @for (item of proveedores; track item) {
+                                    <option [value]="item.ruc">{{ item.ruc }} - {{ item.razon_social }}</option>
+                                }
+                            </select>
+                        </div>
+                        <!-- Botón -->
+                        <div class="flex justify-end px-4">
+                            <button
+                                    (click)="generarCorreo()"
+                                    class="px-6 py-2 bg-blue-600 text-white rounded-md shadow-sm hover:bg-blue-700 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+                            >
+                                Generar Correo
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Reprocesar XML -->
+                <div *ngIf="activeTab === 'reprocesarXml'">
+                    <div class="wraperin px-4 w-full bg-white" [formGroup]="grupo">
+                        <h3 class="text-lg font-medium text-gray-700 mb-4">Reprocesar XML</h3>
+                        <!-- Select Sociedad -->
+                        <label for="sociedades" class="block text-sm font-medium text-gray-700 mb-2">Seleccionar Sociedad</label>
+                        <select
+                                id="sociedades"
+                                formControlName="sociedad"
+                                class="block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                        >
+                            @for (sociedad of sociedades; track sociedad) {
+                                <option [value]="sociedad.ruc">{{ sociedad.nombre }}</option>
+                            }
+                        </select>
+                        <!-- Botón -->
+                        <div class="flex justify-end mt-4">
+                            <button
+                                    (click)="procesarSociedad()"
+                                    class="px-6 py-2 bg-blue-600 text-white rounded-md shadow-sm hover:bg-blue-700 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+                            >
+                                Procesar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

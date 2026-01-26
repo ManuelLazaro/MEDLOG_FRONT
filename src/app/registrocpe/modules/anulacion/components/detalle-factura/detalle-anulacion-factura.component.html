@@ -1,0 +1,1829 @@
+
+@if (loading) {
+    <div
+            style="display: flex;width: 100% !important;min-height:700px">
+        <div
+                style="width: 30%;">
+
+
+            @if (loading) {
+                <embed
+                        [src]="(Config.API_URL + '/bandeja/archivo/'+data.detalleComprobante[0].id_pdf+'#view=FitH,top' | safePdf)"
+                        height="100%"
+                        id="ruta_archivo_pdf"
+                        trusted="yes" application="yes"
+                        type="application/pdf"
+                        width="100%">
+
+
+            }
+
+
+        </div>
+        <div
+                [ngClass]="pardata ? 'flex flex-col  pt-10' : 'flex flex-col '"
+                class=""
+                style="width: 70%;background: #C9D8E7">
+
+            @if (pardata) {
+                <div
+                        class="navs "
+                        id="navs-detalle"
+                        style="border-bottom:5px solid #8cb4dc">
+
+                    <ul
+                            class="nav nav-tabs flex flex-row gap-x-1 "
+                            style="
+
+    background: #c9d8e7;
+    border-bottom-width: 0px;
+
+
+">
+                        <li
+                                (click)="cambiarVistaTab(1)"
+                                [ngClass]="indexvista==1 ? 'activetabs': 'noactivetabs'"
+                                class="nav-item referencialink">
+                            <a
+                                    class="nav-link  "
+                                    style="
+    background: transparent;font-weight: normal;padding-left: 40px;font-size: 14px;
+">Factura</a>
+                        </li>
+
+                        <li
+                                (click)="cambiarVistaTab(2)"
+                                [ngClass]="indexvista==2 ? 'activetabs': 'noactivetabs'"
+                                class="nav-item referencialink">
+                            <a
+                                    class="nav-link  "
+                                    style="
+    background: transparent;font-weight: normal;padding-left: 10px;font-size: 14px;
+">Nota
+  de
+  Credito</a>
+                        </li>
+
+
+                    </ul>
+
+                </div>
+            }
+
+
+
+
+            <div
+                    style="padding: 0px;background: #c9d8e7;">
+
+
+                <input
+                        id="clave_condicion_pago"
+                        name="clave_condicion_pago"
+                        type="hidden">
+                <input
+                        id="texto_cabecerad"
+                        name="texto_cabecerad"
+                        type="hidden">
+
+                <table
+                        class="tabla-normal"
+                        style="width: 100%; background: #c9d8e7;border:4px solid #a9c6de;">
+
+                    <tbody>
+                    <tr
+                            id="tabla_input1"
+                            style="background: #c9d8e7;">
+                        <td>
+                            RUC
+                            <span
+                                    style="color: transparent">hContab.</span>
+                        </td>
+                        <td
+                                colspan="1"
+                                style="width:2%;padding: 0px;vertical-align:middle;">
+                            <p
+                                    id="ruc"
+                                    style="width:125px;text-align: left">{{ item.ruc }}</p>
+
+                        </td>
+
+                        <td
+                                colspan="2"
+                                style="width: 2%;padding: 0px;vertical-align:middle;"><span
+                                style="color:transparent">{{ item.ruc }}</span>
+
+                        </td>
+
+                        @if (dataanticipos.length > 0) {
+                            <div>
+
+                                <td
+                                        colspan="2"
+                                        style="width: 1%;padding: 0;vertical-align:middle;">
+
+
+                                    <div
+                                            class="boton flex flex-row gap-x-3 px-3 py-1 btn btn-info cursor-pointer w-28"
+                                            (click)="cargarAnticipos()">
+
+                                        <svg
+                                                style="fill: white"
+                                                xmlns="http://www.w3.org/2000/svg"
+                                                width="19"
+                                                height="19"
+                                                viewBox="0 0 24 24">
+                                            <path
+                                                    d="M16.143 2l5.857 5.858v8.284l-5.857 5.858h-8.286l-5.857-5.858v-8.284l5.857-5.858h8.286zm.828-2h-9.942l-7.029 7.029v9.941l7.029 7.03h9.941l7.03-7.029v-9.942l-7.029-7.029zm.932 11.667c-.127.328-1.695 3.888-2.096 4.786-.42.941-1.239 1.881-2.751 1.881h-2.627c-1.592 0-2.43-.945-2.43-2.596v-7.208c0-.956 1.316-.908 1.316-.044v3.16c0 .26.478.259.478 0v-5.079c0-.982 1.472-.957 1.472 0v4.795c0 .264.443.252.443-.005v-5.628c0-.957 1.457-.984 1.457 0l.001 5.692c0 .254.459.261.459 0v-4.78c0-.905 1.596-.933 1.596 0v5.417c0 .331.327.384.45.131.118-.24.605-1.315.613-1.327.49-1.029 2.128-.404 1.619.805z"/>
+                                        </svg>
+                                        <span>Anticipos</span>
+                                    </div>
+
+                                </td>
+
+                            </div>
+                        }
+
+
+
+
+                        <td>
+                            Proveedor<span
+                                style="color:transparent">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+                        </td>
+
+                        <td
+                                colspan="3"
+                                style="width: 2%;padding: 0;vertical-align:middle;">
+                            <input
+                                    [value]="data.detalleComprobante[0].company_name"
+                                    disabled=""
+                                    id="proveedor_conta"
+                                    name="proveedor_conta"
+                                    style="width: 100%;"
+                                    type="text">
+                        </td>
+                    </tr>
+
+                    <tr
+                            id="tabla_input2"
+                            style="background: #c9d8e7;">
+                        <td
+                                style="vertical-align:middle;">
+                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                            Fecha
+                            Contabilización.
+                        </td>
+                        <td
+                                style="width: 2%;padding: 0px;vertical-align:middle;">
+                            <input
+                                    [(ngModel)]="data.detalleComprobante[0].fecha_contabilizacion"
+                                    [disabled]="false"
+                                    id="fecha_conta"
+                                    name="fecha_conta"
+                                    style="width: 125px;"
+                                    type="date">
+                        </td>
+
+                        <td
+                                style="vertical-align:middle;">
+                            Cond.Pago
+                        </td>
+                        <td
+                                style="width: 2%;padding: 0;vertical-align:middle;">
+                            <input
+                                    [value]="data.detalleSap[0].zterm"
+                                    disabled=""
+                                    id="cond_pago_conta"
+                                    name="cond_pago_conta"
+                                    style="width: 50px;"
+                                    type="text">
+                        </td>
+
+                        <div
+                                class="flex flex-col gap-y-1  "
+                                style="text-align: center">
+
+                            <div
+                                    style="min-height: 15px !important">
+                                Formas
+                                de
+                                Pago
+                            </div>
+                            @if (this.data.detalleComprobante[0]?.payment_method == 'Credito') {
+                                <div
+                                        style="min-height: 15px !important">
+                                    Monto
+                                    pendiente
+                                </div>
+                            }
+
+
+                        </div>
+                        <td
+                                class="flex flex-col gap-y-2"
+                                style="vertical-align:middle;">
+                            <div
+                                    class="">
+                                Padrones<span
+                                    style="color:transparent">111111</span>
+                            </div>
+
+                        </td>
+                        <td
+                                class=""
+                                colspan="6"
+                                style="text-align: left;padding-top:0px !important;">
+                            <div
+                                    class=" flex flex-col ">
+                                <div
+                                        class="flex flex-row gap-y-1 gap-x-3">
+
+
+                                    <div
+                                            class="contentdiv flex flex-col gap-x-2 gap-y-1"
+                                            style="min-height: 15px !important">
+
+                                        <div>
+                                            {{ this.data.detalleComprobante[0]?.payment_method }}
+                                        </div>
+                                        @if (this.data.detalleComprobante[0]?.payment_method == 'Credito') {
+                                            <div>
+                                                {{ this.data.detalleComprobante[0]?.payment_method_amount | number }}
+                                            </div>
+                                        }
+                                    </div>
+
+                                    <div
+                                            class="">
+                                        @if (data.detalleComprobante[0]?.payment_method == 'Credito' && data.detalleComprobante[0].quotas.length > 0) {
+                                            <table
+                                                    class="w-full tabla-normal"
+                                                    style="margin-left:30px">
+
+                                                <tr
+                                                        style="border:solid 2px #a8a6a6 !important">
+                                                    <th
+                                                            style="font-weight: normal !important;padding: 5px 0 !important;text-align: center !important;border:solid 2px #a8a6a6 !important">
+                                                        N°
+                                                        Cuota
+                                                    </th>
+                                                    <th
+                                                            style="font-weight: normal !important;padding: 5px 0 !important;text-align: center !important;border:solid 2px #a8a6a6 !important">
+                                                        Fec.Venc.
+                                                    </th>
+                                                    <th
+                                                            style="font-weight: normal !important;padding: 5px 0 !important;text-align: center !important;border:solid 2px #a8a6a6 !important">
+                                                        Monto
+                                                    </th>
+
+                                                </tr>
+
+                                                @for (item of data.detalleComprobante[0].quotas; track item) {
+                                                    <tr
+                                                            style="border:solid 2px #a8a6a6">
+                                                        <td
+                                                                style="font-weight: normal !important;padding: 5px 0 !important;text-align: center !important;border:solid 2px #a8a6a6 !important">{{ item.nombrecuota }}
+                                                        </td>
+                                                        <td
+                                                                style="font-weight: normal !important;padding: 5px 0 !important;text-align: center !important;border:solid 2px #a8a6a6 !important">{{ item.fecha |  date: 'dd/MM/yyyy' }}
+                                                        </td>
+                                                        <td
+                                                                style="font-weight: normal !important;padding: 5px 0 !important;text-align: center !important;border:solid 2px #a8a6a6 !important">{{ item.monto | number }}
+                                                        </td>
+
+                                                    </tr>
+
+                                                }
+
+
+                                            </table>
+                                        }
+
+
+                                    </div>
+
+                                </div>
+                                <div
+                                        class="">
+                                    @for (item of data.padrones; track item) {
+                                        <span>{{item.texto}}</span>
+                                        <span> desde </span>
+                                        <span
+                                                id="agente_ret">-{{ item.apartir_del }}</span>
+                                    }
+
+                                </div>
+
+                            </div>
+
+
+                        </td>
+                    </tr>
+
+                    <tr
+                            style="background: #c9d8e7;">
+                        <td>
+                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                            Fecha
+                            Base Vencimiento
+                        </td>
+                        <td
+                                style="width: 2%;padding: 0px;vertical-align:middle;">
+                            <input
+                                    [disabled]="true"
+
+                                    [(ngModel)]="data.detalleComprobante[0].fecha_base"
+                                    id="fecha_vencimiento"
+                                    name="fecha_vencimiento"
+                                    style="width: 125px;"
+                                    type="date">
+                        </td>
+                        <td
+                                style="vertical-align:middle;">
+                            Moneda
+                        </td>
+                        <td
+                                style="width: 2%;padding: 0;vertical-align:middle;">
+                            <input
+                                    [value]="data.detalleSap[0]?.waers"
+                                    disabled=""
+                                    id="moneda_conta"
+                                    name="moneda_conta"
+                                    style="width: 50px;"
+                                    type="text">
+
+                        </td>
+
+
+                        <td
+                                rowspan="2"
+                                style="vertical-align:middle;">
+                            Motivos Anulacion
+                        </td>
+                        <td
+                                rowspan="2"
+                                style="width: 2%;padding: 0px;vertical-align:middle;">
+                            <select
+                                #ret
+
+                                [disabled]="datosUsuario.status"
+                                [(ngModel)]="retencion1"
+                                class="custom-select my-1 mr-sm-2"
+                                id="indicador_tipo_ret"
+                                name="indicador_tipo_ret"
+                                style="width: 190px;font-size: 12px;">
+
+                                <option value=""></option>
+
+                                @for (item of data.motivosAnulacion; track item) {
+                                    <option
+
+                                            [value]="item?.stgrd">
+                                      {{item?.stgrd}}  - {{ item?.txt40 }}
+                                    </option>
+                                }
+
+
+                            </select>
+
+
+
+
+                        </td>
+                        <td
+                                rowspan="2"
+                                style="vertical-align:middle;width: 2%;">
+                            Doc.
+                            SAP
+                        </td>
+                        <td
+                                rowspan="2"
+                                style="width: 2%;padding: 0px;vertical-align:middle;">
+                            <input
+                                #numfactsap
+                                [ngModel]="data.detalleComprobante[0].documentofi"
+                                disabled=""
+                                id="doc_sap_conta"
+                                name="doc_sap_conta"
+                                style="width: 100px;"
+                                type="text">
+
+
+
+                            <button
+                                    (throttledClick)="contabilizar()"
+                                    [throttleTime]="1000"
+                                    [disabled]="datosUsuario.status"
+                                    appPreventDoubleClick
+                                    class="btn btn-danger"
+                                    id="btn_contabilizar"
+                                    style="background: #FF0000 !important;padding:7px;border: 1px solid #ff0000; font-size: 11px;color: white; border-radius: 5px; width: 80px;height: 30px;margin-top: 3px;">
+                                Anular
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+
+                    <tr
+                            style="background: #c9d8e7;">
+
+                        <td
+                                style="vertical-align:middle;">
+                            N°
+                            Comprobante
+                        </td>
+                        <td
+                                style="vertical-align:middle;">{{ data.detalleComprobante[0].comprobante }}
+                        </td>
+                    </tr>
+
+                    <tr
+                            style="background: #c9d8e7;">
+
+                        <td>
+                            Texto
+                            Cabecera
+                        </td>
+                        <td
+                                colspan="3"
+                                style="width: 2%;padding: 0px;vertical-align:middle;">
+                            <input
+                                    [disabled]="true"
+
+                                    [(ngModel)]="data.detalleComprobante[0].texto_cabecera"
+                                    id="texto_cabecera"
+                                    maxlength="25"
+                                    name="texto_cabecera"
+                                    style="width: 100%;"
+
+                                    type="text">
+                        </td>
+
+                        @for (item of data.detalleComprobante[0].retencion; track item) {
+
+                            <td>
+                                Inform.
+                                Retención
+                            </td>
+                            <td
+                                    class=""
+                                    colspan="3"
+                                    style="text-align: left;padding-top:0px !important;">
+                                <div
+                                        class="flex flex-col gap-y-1">
+
+                                    <div
+                                            class="flex flex-row gap-x-2"
+                                            style="width: auto;padding: 0px;vertical-align:middle;">
+                <span
+                        class="w-52">Base imponible de la Retención</span>
+                                        <div
+                                                class="">
+                      <span
+
+                              style="width: 100%;">
+                     {{ item.baseAmount | number:'1.2-3':'en-US' }}
+
+              </span>
+                                        </div>
+                                    </div>
+                                    <div
+                                            class="flex flex-row gap-x-2"
+                                            style="width: auto;padding: 0;vertical-align:middle;">
+                <span
+                        class="w-52">Porcentaje de la Retención</span>
+                                        <div
+                                                class="">
+                      <span
+
+                              style="width: 100%;">
+                     {{ (item.multiplierFactorNumeric) * 100 }}
+                          %
+
+              </span>
+                                        </div>
+                                    </div>
+                                    <div
+                                            class="flex flex-row gap-x-2"
+                                            style="width: auto;padding: 0px;vertical-align:middle;">
+                <span
+                        class="w-52">Monto de la Retención</span>
+                                        <div
+                                                class="">
+                      <span
+
+                              style="width: 100%;">
+                     {{ item.amount | number:'1.2-3':'en-US' }}
+              </span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </td>
+                        }
+
+
+                    </tr>
+                    <!--   <tr
+                         *ngIf="parseJson(data.detracciondata[0].detraccion).length>0"
+                         id="tabla_input3"
+                         style="background: #c9d8e7;">
+
+                         <td
+                           style="color:transparent"></td>
+                         <td
+                           colspan="3"
+                           style="width: 2%;padding: 0px;vertical-align:middle;"></td>
+
+                         <td
+                           *ngIf="parseJson(data.detracciondata[0].detraccion).length>0">
+                           Inform.
+                           Detracción
+                         </td>
+                         <td
+                           *ngIf="parseJson(data.detracciondata[0].detraccion).length>0"
+                           class=""
+                           colspan="3"
+                           style="text-align: left;padding-top:0px !important;">
+                           <div
+                             class="flex flex-col gap-y-1">
+
+                             <div
+                               class="flex flex-row gap-x-2"
+                               style="width: auto;padding: 0px;vertical-align:middle;">
+                               <span
+                                 class="w-52">Bien o Servicio</span>
+                               <div
+                                 class="">
+                                     <span
+                                       id="retencion"
+
+                                       style="width: 100%;">
+                                    {{ parseJson(data.detracciondata[0].detraccion)[0].PaymentMeansID }}
+
+                             </span>
+                               </div>
+                             </div>
+                             <div
+                               class="flex flex-row gap-x-2"
+                               style="width: auto;padding: 0px;vertical-align:middle;">
+                               <span
+                                 class="w-52">Porcentaje de la detracción</span>
+                               <div
+                                 class="">
+                                     <span
+                                       id="retencion"
+
+                                       style="width: 100%;">
+                                    {{ (parseJson(data.detracciondata[0].detraccion)[0].PaymentPercent) * 100 }}
+                                       %
+
+                             </span>
+                               </div>
+                             </div>
+                             <div
+                               class="flex flex-row gap-x-2"
+                               style="width: auto;padding: 0px;vertical-align:middle;">
+                               <span
+                                 class="w-52">Monto de la detracción</span>
+                               <div
+                                 class="">
+                                     <span
+                                       id="retencion"
+
+                                       style="width: 100%;">
+                                    {{ parseJson(data.detracciondata[0].detraccion)[0].Amount | number:'1.2-3':'en-US' }}
+
+                             </span>
+                               </div>
+                             </div>
+                           </div>
+
+                         </td>
+
+
+                       </tr>-->
+
+
+                    </tbody>
+                </table>
+
+
+                @if (respuestaAnulacion.length>0){
+                    <div class="tabla_log w-full" style="overflow-y: visible;">
+
+                        <table>
+
+                            <thead>
+
+                            <tr>
+
+                                <th>
+
+                                </th>
+                                <th>
+                                    Sociedad
+                                </th>
+                                <th>
+                                    Fact. Fin.
+                                </th>
+                                <th>
+                                    Ejercicio Fact. Fin.
+                                </th>
+                                <th>
+                                    Nro.Doc.Anul. FI
+                                </th>
+                                <th>
+                                    Ejerc.Doc.Anul. FI
+                                </th>
+                                <th>
+                                    Nro.Doc.Anul. MM
+                                </th>
+                                <th>
+                                    Ejerc. Doc.Anul. MM
+                                </th>
+
+                                <th>
+                                    Número
+                                </th>
+                                <th>
+                                    Desc.
+                                </th>
+
+
+                            </tr>
+
+                            </thead>
+
+
+                            <tbody>
+
+                                @for (anl of respuestaAnulacion;track anl){
+
+                                    <tr     style="background: #c9d8e7;"  >
+                                        <td>
+
+                                            @if (anl.type=='S'){
+                                                <svg style="fill:green" clip-rule="evenodd" fill-rule="evenodd" stroke-linejoin="round" stroke-miterlimit="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="11.998" cy="11.998" fill-rule="nonzero" r="9.998"/></svg>
+                                            }
+                                            @if (anl.type=='E'){
+                                                <svg style="fill:red" clip-rule="evenodd" fill-rule="evenodd" stroke-linejoin="round" stroke-miterlimit="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="11.998" cy="11.998" fill-rule="nonzero" r="9.998"/></svg>
+                                            }
+                                            @if (anl.type=='I'){
+                                                <svg style="fill:#ffbb44" clip-rule="evenodd" fill-rule="evenodd" stroke-linejoin="round" stroke-miterlimit="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="11.998" cy="11.998" fill-rule="nonzero" r="9.998"/></svg>
+                                            }
+
+                                        </td>
+                                        <td >{{ anl.bukrs }}</td>
+                                        <td>{{ anl.belnr }}</td>
+                                        <td>{{ anl.gjahr }}</td>
+                                        <td>{{ anl.belnr_FA }}</td>
+                                        <td>{{ anl.gjahr_FA }}</td>
+                                        <td>{{ anl.belnr_FA_MM }}</td>
+                                        <td>{{ anl.gjahr_FA_MM }}</td>
+
+                                        <td>{{ anl.number }}</td>
+                                        <td style="text-align:left !important;">{{ anl.message }}</td>
+
+
+                                    </tr>
+
+                                }
+                            </tbody>
+
+                        </table>
+
+                    </div>
+                }
+
+
+
+
+                <div
+                        class="contenttablaff flex flex-col gap-y-0">
+
+                    <div
+                            class="navs"
+                            id="navs"
+                            style="border-bottom:5px solid #8cb4dc">
+
+                        <ul
+                                class="nav nav-tabs flex flex-row gap-x-3 px-3 "
+                                style="
+
+    background: transparent;
+    border-bottom-width: 0px;
+
+    margin-left: 20px;
+">
+                            <li
+                                    (click)="cambiarVista(1)"
+                                    [ngClass]="indexvista==1 ? 'activetabs': 'noactivetabs'"
+                                    class="nav-item referencialink">
+                                <a
+                                        class="nav-link  "
+                                        style="
+    background: transparent;font-weight: normal;padding-left: 40px;font-size: 14px;
+">Referencia
+  a
+  Pedido</a>
+                            </li>
+                            @if (pardata) {
+                                <li
+                                        (click)="cambiarVista(2)"
+
+                                        [ngClass]="(indexvista==2 ) ? 'activetabs': 'noactivetabs'"
+                                        class="nav-item cuentamayorlink">
+                                    <a
+                                            class="nav-link "
+                                            style="
+    background: transparent;font-weight: normal;padding-left: 20px;font-size: 14px;
+">Cuenta
+  de
+  mayor</a>
+                                </li>
+                            }
+
+
+                        </ul>
+
+                    </div>
+
+                    <div
+                            [ngClass]="indexvista==1 ? 'activecontent': 'noactivecontent'"
+                            class="tablareferencia">
+
+
+                        <table
+                                class="tabla-detalle"
+                                id="tabla_detalle responsive-table"
+                        >
+
+                            <thead>
+                            <tr
+                                    style="font-weight: bold; background: #c9d8e7;border: 4px solid #a9c6de;border-top-width: 0;">
+                                <th
+                                        style="border: 0px;">
+                                </th>
+                                <th
+                                        class="w-5 "
+                                        style="font-weight: normal !important;">
+                                    HES/MIGO
+                                </th>
+                                <th
+                                        class="w-24 "
+                                        style="font-weight: normal !important;">
+                                    GUIA
+                                </th>
+                                <th
+                                        class="w-5"
+                                        style="font-weight: normal !important;">
+                                    Ord.
+                                    Compra
+                                </th>
+                                <th
+                                        class="w-80 px-2 "
+                                        style="font-weight: normal !important;">
+                                    Material
+                                    /Servicio/
+                                    Act.Fijo
+                                </th>
+
+                                <th
+                                        class="w-10"
+                                        style="font-weight: normal !important;">
+                                    Cuenta
+                                </th>
+                                <th
+                                        class="w-40"
+                                        style="font-weight: normal !important;">
+                                    Descripcion
+                                </th>
+                                <th
+                                        class="w-5"
+                                        style="font-weight: normal !important;">
+                                    Cant
+                                </th>
+                                <th
+                                        class=" w-32 px-2"
+                                        style="font-weight: normal !important;">
+                                    Importe
+                                </th>
+                                <th
+                                        class="w-5"
+                                        style="font-weight: normal !important;">
+                                    Impuesto
+                                </th>
+
+                            </tr>
+                            </thead>
+
+
+                            <tbody>
+
+                                @for (item of data.detalleSap; track item) {
+                                    <tr
+                                            style="background: #c9d8e7;">
+                                        <td    (click)="item.open=!item.open"
+                                               class="xl:w-6 cursor-pointer"
+                                               style="border: none;">
+                                            @if (item.posiciones.length > 1) {
+                                                <i
+
+                                                        [ngClass]="item.open ? 'fas fa-chevron-down' : 'fas fa-chevron-right'"></i>
+                                            }
+                                        </td>
+                                        <td
+                                                style="border: solid 2px transparent;">
+                                            <div
+                                                    class="cnthesmigo flex flex-row gap-x-4">
+                                                <span>{{ item.posiciones[0].belnr }}</span>
+                                                <a
+                                                        [href]="''"
+                                                        id="ruta_factura"
+                                                        target="_blank"><i
+                                                        class="fa fa-file"
+                                                        style="font-size: 12px; color: rgb(52, 97, 135);"></i></a>
+                                            </div>
+                                        </td>
+
+                                        <td
+                                                style="border: solid 2px transparent;">
+                                            <div
+                                                    class="cnthesmigo flex flex-row gap-x-4">
+                                                <span>{{ item.posiciones[0].guia_nro }}</span>
+                                            </div>
+                                        </td>
+                                        <td
+                                                class=""
+                                                style="border: solid 2px transparent;">
+                                            <div
+                                                    class="cnthesmigo flex flex-row gap-x-4">
+                                                {{ item.posiciones[0].ebeln }}
+                                                <a
+                                                        [href]="'http://192.168.160.40:8080/Dazzle/Contabilizar/descargarorden/'"
+                                                        target="_blank"><i
+                                                        class="fa fa-file"
+                                                        style="font-size: 12px; color: rgb(52, 97, 135);"></i></a>
+                                            </div>
+                                        </td>
+
+                                        @if (item.posiciones.length == 1) {
+
+                                            <td>
+                                                <div
+                                                        class="detail-row-item text-left">
+                           <span
+                                   placement="top"
+                                   arrow
+                                   arrowPadding="8"
+
+                                   [ngxTooltip]="item.posiciones[0].n_material + '' +
+                          item.posiciones[0].t_breve_material"
+                                   style="text-overflow: ellipsis">{{ item.posiciones[0].n_material }}
+                               {{ item.posiciones[0].t_breve_material }}
+                       </span>
+                                                </div>
+
+
+                                            </td>
+                                            <div
+                                                    class="detail-row-item">
+                                                <td>
+
+                                                    <span> {{ item.posiciones[0]?.n_cuenta_mayor }}</span>
+
+                                                </td>
+                                            </div>
+
+                                            <td>
+                                                <div
+                                                        class="detail-row-item">
+
+                                                    {{ item.posiciones[0]?.t_n_cuenta_mayor }}
+                                                </div>
+                                            </td>
+
+                                            <td>
+                                                <div
+                                                        class="detail-row-item">
+
+                                                    {{ item.posiciones[0]?.cantidad }}
+                                                </div>
+                                            </td>
+                                        } @else {
+                                            <td>
+
+                                            </td>
+                                            <td>
+
+                                            </td>
+                                            <td>
+
+                                            </td>
+                                            <td></td>
+
+                                        }
+                                        <td>
+
+
+                                            {{ sumarData(item.posiciones) }}&nbsp;
+                                        </td>
+                                        @if (item.posiciones.length == 1) {
+                                            <td>
+                                                <div
+                                                        class="detail-row-item">
+                                                    <input
+                                                            [disabled]="true"
+                                                            [(ngModel)]="item.posiciones[0].mwskz"
+                                                            [ngModelOptions]="{standalone: true}"
+                                                            type="text"
+
+                                                            class="w-10 text-center">
+                                                </div>
+
+
+                                            </td>
+                                        } @else {
+                                            <td></td>
+                                        }
+
+
+                                    </tr>
+                                    @if (item.open && item.posiciones.length > 1) {
+
+                                        @for (itempos of item.posiciones; track itempos) {
+
+                                            <tr
+                                                    style="background: #c9d8e7;">
+                                                <td
+                                                        class="xl:w-6 cursor-pointer"
+                                                        style="border: none;">
+
+                                                </td>
+                                                <td
+                                                        style="border: solid 2px transparent;">
+                                                    <div
+                                                            class="cnthesmigo flex flex-row gap-x-4">
+
+                                                    </div>
+                                                </td>
+
+                                                <td
+                                                        style="border: solid 2px transparent;">
+                                                    <div
+                                                            class="cnthesmigo flex flex-row gap-x-4">
+                                                        <span></span>
+                                                    </div>
+                                                </td>
+                                                <td
+                                                        class=""
+                                                        style="border: solid 2px transparent;">
+                                                    <div
+                                                            class="cnthesmigo flex flex-row gap-x-4">
+
+
+                                                    </div>
+                                                </td>
+
+
+                                                <td>
+                                                    <div
+                                                            class="detail-row-item text-left">
+                       <span
+
+                               style="text-overflow: ellipsis">{{ itempos.n_material }}
+                           {{ itempos.t_breve_material }}
+                       </span>
+                                                    </div>
+                                                </td>
+
+                                                <td>
+                                                    <div
+                                                            class="detail-row-item text-center">
+                                                        <span> {{ itempos.n_cuenta_mayor }}</span>
+                                                    </div>
+                                                </td>
+
+                                                <td>
+                                                    <div
+                                                            class="detail-row-item text-center">
+                                                        {{ itempos.t_n_cuenta_mayor }}
+                                                    </div>
+                                                </td>
+
+                                                <td>
+                                                    <div
+                                                            class="detail-row-item text-center">
+                                                        {{ itempos.cantidad }}
+                                                    </div>
+                                                </td>
+                                                <td>
+
+                                                    <div
+                                                            class="detail-row-item text-center">
+                                                        {{ itempos.valor_neto | number:'1.2-3':'en-US' }}
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div
+                                                            class="detail-row-item text-center">
+                                                        <input
+                                                                [(ngModel)]="itempos.mwskz"
+                                                                [disabled]="true"
+                                                                [ngModelOptions]="{standalone: true}"
+                                                                type="text"
+                                                                class="w-10 text-center">
+                                                    </div>
+
+                                                </td>
+
+
+                                            </tr>
+                                        }
+
+
+                                    }
+
+                                }
+
+
+                            </tbody>
+
+                            <tfoot>
+
+                            <tr
+                                    [style]="{background:'#e5f8dd'}">
+
+
+                                <td
+                                        [style]="{background:'#e5f8dd'}"></td>
+
+                                @for (dd of [1, 1, 1, 1, 1, 1, 1]; track dd) {
+                                    <td
+                                            [style]="{background:'#e5f8dd'}"></td>
+                                }
+
+
+                                <td
+                                        [style]="{background:'#e5f8dd'}">{{ calcularTotalPosiciones() | number:'1.2-3':'en-US' }}
+                                </td>
+                                <td
+                                        [style]="{background:'#e5f8dd'}"></td>
+
+                            </tr>
+
+                            </tfoot>
+
+
+                            <!--
+                                          <ng-template let-product pTemplate="rowexpansion">
+
+                                          </ng-template>
+                                          <ng-template pTemplate="footer">
+
+                                            <tr [style]="{background:'#e5f8dd'}">
+                                              <td *ngIf="dataAgrupada.length>0 ? (dataAgrupada[0].posiciones.length>0 ? (dataAgrupada[0].posiciones[0].etiqueta=='MIGO'): false):false"
+                                                  [style]="{background:'#e5f8dd'}"></td>
+                                              <td *ngFor="let dd of [1,1,1,1,1,1,1]" [style]="{background:'#e5f8dd'}"></td>
+
+                                              <td [style]="{background:'#e5f8dd'}">{{total |number}}</td>
+                                              <td *ngFor="let dd of [1]" [style]="{background:'#e5f8dd'}"></td>
+
+                                            </tr>
+
+                                          </ng-template>-->
+
+                        </table>
+
+
+                    </div>
+
+                    <!--<div
+                      [ngClass]="indexvista==1 ? 'activecontent': 'noactivecontent'"
+                      class="tablareferencia">
+                      <p-table
+                        [value]="dataAgrupada"
+                        dataKey="id"
+                        id="tabla_detalle responsive-table"
+                      >
+
+
+                        <ng-template
+                          pTemplate="header">
+
+
+                          <tr
+                            style="font-weight: bold; background: #c9d8e7;border: 4px solid #a9c6de;border-top-width: 0;">
+                            <th
+                              style="border: 0px;">
+                            </th>
+                            <th
+                              class="w-5 "
+                              style="font-weight: normal !important;">
+                              HES/MIGO
+                            </th>
+                            <th
+                              *ngIf="dataAgrupada.length>0 ? (dataAgrupada[0].posiciones.length>0 ? (dataAgrupada[0].posiciones[0].etiqueta=='MIGO'): false):false"
+                              class="w-24 "
+                              style="font-weight: normal !important;">
+                              GUIA
+                            </th>
+                            <th
+                              class="w-5"
+                              style="font-weight: normal !important;">
+                              Ord.
+                              Compra
+                            </th>
+                            <th
+                              class="w-80 px-2 "
+                              style="font-weight: normal !important;">
+                              Material
+                              /Servicio/
+                              Act.Fijo
+                            </th>
+
+                            <th
+                              class="w-10"
+                              style="font-weight: normal !important;">
+                              Cuenta
+                            </th>
+                            <th
+                              class="w-40"
+                              style="font-weight: normal !important;">
+                              Descripcion
+                            </th>
+                            <th
+                              class="w-5"
+                              style="font-weight: normal !important;">
+                              Cant
+                            </th>
+                            <th
+                              class=" w-32 px-2"
+                              style="font-weight: normal !important;">
+                              Importe
+                            </th>
+                            <th
+                              class="w-5"
+                              style="font-weight: normal !important;">
+                              Impuesto
+                            </th>
+
+                          </tr>
+                        </ng-template>
+
+
+                        <ng-template
+                          let-expanded="expanded"
+                          let-i=rowIndex
+                          let-item
+                          pTemplate="body">
+
+                          <tr
+                            style="background: #c9d8e7">
+
+                            <td
+                              [pRowToggler]="item"
+                              class="xl:w-6  cursor-pointer"
+                              style="border:none;">
+
+                              <i
+                                *ngIf="item?.posiciones.length > 1"
+                                [ngClass]="expanded==true ? 'fas fa-chevron-down' : 'fas fa-chevron-right'"></i>
+
+                            </td>
+                            <td
+                              style="border:solid 2px transparent;">
+
+                              <div
+                                class="cnthesmigo flex flex-row gap-x-4">
+
+                                <span>{{ item.id }}</span>
+                                <a
+                                  [href]="'http://192.168.160.40:8080/Dazzle/recibo/descargar/'+item.id+'/'+item.posiciones[0]?.idEmail"
+                                  id="ruta_factura"
+                                  target="_blank"><i
+                                  class="fa fa-file"
+                                  style="font-size: 12px;color:rgb(52, 97, 135)"></i></a>
+
+                              </div>
+
+                            </td>
+                            <td
+                              *ngIf="dataAgrupada.length>0 ? (dataAgrupada[0].posiciones.length>0 ? (dataAgrupada[0].posiciones[0].etiqueta=='MIGO'): false):false"
+                              style="border:solid 2px transparent;">
+
+                              <div
+                                class="cnthesmigo flex flex-row gap-x-4">
+
+                                <span>{{ item.posiciones[0]?.guianro }}</span>
+
+
+                              </div>
+
+                            </td>
+
+
+                            <td
+                              class=""
+                              style="border:solid 2px transparent;">
+
+
+                              <div
+                                class="cnthesmigo flex flex-row gap-x-4">
+                                {{ item.posiciones[0]?.numero_documento_compra }}
+
+                                <a
+                                  [href]="'http://192.168.160.40:8080/Dazzle/Contabilizar/descargarorden/'+item.posiciones[0]?.numero_documento_compra+'/'+item.posiciones[0]?.idEmail"
+                                  target="_blank"><i
+                                  class="fa fa-file"
+                                  style="font-size: 12px;color:rgb(52, 97, 135)"></i></a>
+
+                              </div>
+
+
+                            </td>
+                            <td
+                              class=""
+                              style="border:solid 2px transparent;text-align: left">
+
+                              <div
+                                class="principal">
+                        <span
+                          pTooltip="{{
+
+                          item?.posiciones.length ==1 ? item.posiciones[0]?.n_material : item.n_material
+
+                          }}  &nbsp; {{item?.posiciones.length ==1 ? item.posiciones[0]?.t_breve_material : item.t_breve_material}}"
+                          style="text-overflow: ellipsis">{{
+
+                            item?.posiciones.length == 1 ? item.posiciones[0]?.n_material : item.n_material
+
+                          }}
+                          &nbsp; {{ item?.posiciones.length == 1 ? item.posiciones[0]?.t_breve_material : item.t_breve_material }}</span>
+                              </div>
+
+                              <div
+                                *ngIf="expanded"
+                                class="detail-row">
+
+                                <div
+                                  *ngFor="let subitem of item.posiciones"
+                                  class="detail-row-item">
+
+
+                                  <span
+                                    pTooltip="{{subitem?.n_material}}   &nbsp; {{subitem?.t_breve_material }}"
+                                    style="text-overflow: ellipsis">{{ subitem?.n_material }}
+                                    &nbsp; {{ subitem?.t_breve_material }}</span>
+
+                                </div>
+
+                              </div>
+
+
+                            </td>
+
+                            <td
+                              class=""
+                              style="border:solid 2px transparent">
+
+                              <div
+                                class="wrap-row flex flex-col">
+                                <div
+                                  class="principal">
+                                  {{
+
+                                    item?.posiciones.length == 1 ? item.posiciones[0]?.n_cuenta_mayor : item.n_cuenta_mayor
+
+                                  }}
+                                  &nbsp;
+                                </div>
+
+                                <div
+                                  *ngIf="expanded"
+                                  class="detail-row">
+
+
+                                  <div
+                                    *ngFor="let subitem of item.posiciones"
+                                    class="detail-row-item">
+
+                                    {{ subitem?.n_cuenta_mayor }}
+
+                                  </div>
+
+
+                                </div>
+                              </div>
+
+
+                            </td>
+                            <td
+                              style="border:solid 2px transparent">
+
+                              <div
+                                class="wrap-row flex flex-col">
+                                <div
+                                  class="principal">
+                                  {{
+
+                                    item?.posiciones.length == 1 ? item.posiciones[0]?.t_n_cuenta_mayor : item.t_n_cuenta_mayor
+
+                                  }}
+                                  &nbsp;
+                                </div>
+                                <div
+                                  *ngIf="expanded"
+                                  class="detail-row">
+
+                                  <div
+                                    *ngFor="let subitem of item.posiciones"
+                                    class="detail-row-item">
+
+                                    {{ subitem?.t_n_cuenta_mayor }}
+
+                                  </div>
+
+                                </div>
+
+
+                              </div>
+
+
+                            </td>
+
+                            <td
+                              class=""
+                              style="border:solid 2px transparent">
+                              <div
+                                class="wrap-row flex flex-col">
+                                <div
+                                  class="principal">
+                                  {{
+                                    item?.posiciones.length == 1 ? item.posiciones[0]?.cantidad : item.cantidad
+
+                                  }}
+                                  &nbsp;
+                                </div>
+
+                                <div
+                                  *ngIf="expanded"
+                                  class="detail-row">
+
+                                  <div
+                                    *ngFor="let subitem of item.posiciones"
+                                    class="detail-row-item">
+
+                                    {{ subitem?.cantidad }}
+
+                                  </div>
+
+                                </div>
+
+
+                              </div>
+
+                            </td>
+                            <td
+                              class=""
+                              style="border:none">
+                              <div
+                                class="wrap-row flex flex-col">
+                                <div
+                                  *ngIf="item?.posiciones.length ==1;else elseneto"
+                                  class="principal">
+                                  {{ item.posiciones[0]?.valor_neto.toFixed(2) }}&nbsp;
+                                </div>
+
+                                <ng-template
+                                  #elseneto>
+                                  <div
+                                    style="border:solid 2px transparent">
+
+                                    {{ sumarData(item?.posiciones) }}&nbsp;
+
+                                  </div>
+                                </ng-template>
+
+                                <div
+                                  *ngIf="expanded"
+                                  class="detail-row">
+
+                                  <div
+                                    *ngFor="let subitem of item.posiciones"
+                                    class="detail-row-item">
+
+                                    {{ subitem?.valor_neto.toFixed(2) }}
+
+                                  </div>
+
+                                </div>
+
+
+                              </div>
+                            </td>
+
+                            <td
+                              class="">
+                              <div
+                                class="wrap-row flex flex-col">
+                                <div
+                                  class="principal">
+
+                                  <div
+                                    *ngIf="item?.posiciones.length ==1;"
+                                    class="detail-row-item">
+                                    <input
+                                      (change)="updateIva(item?.posiciones[0]?.numero_documento.toString(),$event.target,item?.posiciones[0]?.posicion_documento)"
+                                      [disabled]="disableInputs"
+                                      [value]="item.posiciones[0]?.indicador_iva "
+                                      class="w-10 text-center"
+                                      type="text">
+                                  </div>
+                                  &nbsp;
+
+                                </div>
+
+                                <div
+                                  *ngIf="expanded"
+                                  class="detail-row">
+
+                                  <div
+                                    *ngFor="let subitem of item.posiciones"
+                                    class="detail-row-item">
+
+                                    <input
+                                      (change)="updateIva(subitem?.numero_documento,$event.target,subitem?.posicion_documento)"
+                                      [disabled]="disableInputs"
+                                      [value]="subitem?.indicador_iva "
+                                      class="w-10 text-center">
+
+                                  </div>
+
+
+                                </div>
+
+
+                              </div>
+
+
+                            </td>
+
+
+                          </tr>
+
+
+                        </ng-template>
+
+                        <ng-template
+                          let-product
+                          pTemplate="rowexpansion">
+
+                        </ng-template>
+                        <ng-template
+                          pTemplate="footer">
+
+                          <tr
+                            [style]="{background:'#e5f8dd'}">
+                            <td
+                              *ngIf="dataAgrupada.length>0 ? (dataAgrupada[0].posiciones.length>0 ? (dataAgrupada[0].posiciones[0].etiqueta=='MIGO'): false):false"
+                              [style]="{background:'#e5f8dd'}"></td>
+                            <td
+                              *ngFor="let dd of [1,1,1,1,1,1,1]"
+                              [style]="{background:'#e5f8dd'}"></td>
+
+                            <td
+                              [style]="{background:'#e5f8dd'}">{{ total |number }}
+                            </td>
+                            <td
+                              *ngFor="let dd of [1]"
+                              [style]="{background:'#e5f8dd'}"></td>
+
+                          </tr>
+
+                        </ng-template>
+
+                      </p-table>
+
+
+                    </div>-->
+
+
+                </div>
+
+
+                <div
+                        [ngClass]="indexvista==2 ? 'activecontent': 'noactivecontent'">
+
+
+                    <div
+                            class="modelo-row px-10 py-1">
+
+                        <div
+                                class="rowdata flex flex-row gap-x-4 px-2 py-2 align-center items-center ">
+                            <span>Modelo de Imputación</span>
+                            <div
+                                    class="">
+                  <span
+                          class="p-input-icon-right">
+        <i
+            #iconmodelos
+            (click)="abrirModalModelos(iconmodelos)"
+            class="pi pi-search cursor-pointer"></i>
+    <input
+        #modeloname
+        class="outline-none py-1 "
+        type="text">
+  </span>
+                            </div>
+
+
+                            <div
+                                    (click)="utilizarModelo(modeloname.value)"
+                                    class="boton flex flex-row gap-x-3 px-3 py-1 btn btn-info cusor-pointer ">
+
+                                <svg
+                                        height="15"
+                                        style="fill:white"
+                                        viewBox="0 0 24 24"
+                                        width="15"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                    <path
+                                            d="M20 12.194v9.806h-20v-20h18.272l-1.951 2h-14.321v16h16v-5.768l2-2.038zm.904-10.027l-9.404 9.639-4.405-4.176-3.095 3.097 7.5 7.273 12.5-12.737-3.096-3.096z"/>
+                                </svg>
+                                <button>
+                                    Utilizar
+                                    modelo
+                                </button>
+                            </div>
+
+
+                            <div
+                                    (click)="guardarModelo(modeloname.value)"
+                                    class="boton flex flex-row gap-x-3 px-3 py-1 btn btn-info cusor-pointer ">
+
+                                <svg
+                                        height="12"
+                                        style="fill:white"
+                                        viewBox="0 0 24 24"
+                                        width="12"
+                                        xmlns="http://www.w3.org/2000/svg">
+                                    <path
+                                            d="M15.004 3h2.996v5h-2.996v-5zm8.996 1v20h-24v-24h20l4 4zm-19 5h14v-7h-14v7zm16 4h-18v9h18v-9zm-2 2h-14v1h14v-1zm0 2h-14v1h14v-1zm0 2h-14v1h14v-1z"/>
+                                </svg>
+                                <button>
+                                    Grabar
+                                    modelo
+                                </button>
+                            </div>
+
+
+                        </div>
+
+
+                    </div>
+
+
+                    <table
+                            align="center"
+                            border="0"
+                            cellpadding="0"
+                            cellspacing="0"
+                            class="tables"
+                            style="width: 100%;
+  border-spacing: 0px;"
+
+                    >
+
+
+                        <tr
+                                style="font-weight: normal; background: #c9d8e7;border:4px solid #a9c6de;min-width: 235px;">
+                            <th
+                                    class="ths"
+                                    style="width: 1.0%;border: 0px;font-weight: normal !important;">
+                                Cta.Mayor
+                            </th>
+                            <th
+                                    class="ths"
+                                    style="width: 1.0%;border: 0px;font-weight: normal !important;">
+                                Texto
+                                Breve
+                            </th>
+                            <th
+                                    class="ths"
+                                    style="width: 1.0%;border: 0px;font-weight: normal !important;">
+                                D/H
+                            </th>
+                            <th
+                                    class="ths"
+                                    style="width: 1.0%;border: 0px;font-weight: normal !important;">
+                                Importe
+                            </th>
+                            <th
+                                    class="ths"
+                                    style="width: 1.0%;border: 0px;font-weight: normal !important;">
+                                CeCo
+                            </th>
+                            <th
+                                    class="ths"
+                                    style="width: 1.0%;border: 0px;font-weight: normal !important;">
+                                Texto
+                                Breve
+                            </th>
+                            <th
+                                    class="ths"
+                                    style="width: 1.0%;border: 0px;font-weight: normal !important;">
+                                Ind.Impto
+                            </th>
+                        </tr>
+
+
+                        @for (item of [1]; track item) {
+                            <tr
+
+                                    class="cuentamayor"
+                                    style="border: 0; background: #c9d8e7;min-width: 235px">
+
+                                <td
+                                        class="tds"
+                                        style="width: 1.1%;border: 0;padding: 0">
+
+
+
+                <span
+                        class="p-input-icon-right py-1 ">
+        <i
+            #iconocuenta
+            (click)="abrirModalCuentaMayor(iconocuenta)"
+            class="pi pi-search cursor-pointer"></i>
+    <input
+        #cuentainput
+        (change)="modificarDataFactura()"
+        [disabled]="true"
+        class="px-1 py-1"
+        style="max-width:110px !important;width:110px !important;"
+        type="text">
+  </span>
+
+                                </td>
+
+
+                                <td
+                                        class=" py-1"
+                                        style="width: 1.1%;border: 0;padding: 0">
+                                    <input
+                                            (change)="modificarDataFactura()"
+                                            [disabled]="true"
+                                            class="px-1 py-1"
+                                            disabled
+                                            style="max-width:150px !important;width:150px !important;"
+                                            type="text">
+                                </td>
+
+                                <td
+                                        class="tds"
+                                        style="width: 1.1%;border: 0;padding: 0">
+                                    <select
+                                        #indidebehaber
+                                        (change)="modificarDataFactura()"
+                                        [disabled]="true"
+                                        name=""
+                                        style="width: 100%">
+                                        <option
+                                                value="S">
+                                            DEBE
+                                        </option>
+                                        <option
+                                                value="H">
+                                            HABER
+                                        </option>
+                                    </select>
+                                </td>
+                                <td
+                                        class=" py-1"
+                                        style="width: 1.1%;border: 0;padding: 0">
+                                    <input
+                                        #inputimportedata
+                                        (change)="modificarDataFactura()"
+                                        [disabled]="true"
+                                        class="px-1 py-1 text-right"
+                                        style="max-width:120px !important;width:120px !important;"
+                                        type="text">
+                                </td>
+                                <td
+                                        class=" py-1"
+                                        style="width: 1.1%;border: 0px;padding: 0">
+
+
+
+                <span
+                        class="p-input-icon-right ">
+        <i
+            #iconoceco
+            (click)="abrirModalCeCo(iconoceco)"
+            class="pi pi-search cursor-pointer"></i>
+    <input
+        #cecoinput
+        (change)="modificarDataFactura()"
+        [disabled]="true"
+        class="px-1 py-1"
+        style="max-width:120px !important;width:120px !important;"
+        type="text">
+  </span>
+
+                                </td>
+                                <td
+                                        class=" py-1"
+                                        style="width: 1.1%;border: 0;padding: 0">
+
+                                    <input
+                                        #textocecoinput
+                                        (change)="modificarDataFactura()"
+                                        class="px-1 py-1"
+                                        disabled
+                                        style="max-width:150px !important;width:150px !important;"
+                                        type="text">
+
+                                </td>
+
+                                <td
+                                        class="py-1"
+                                        style="width: 1.4%;border: 0px;padding: 0">
+                                    <input
+                                        #indicadorcuenta
+                                        (change)="modificarDataFactura()"
+                                        [disabled]="true"
+                                        class=" text-center px-1 py-1"
+                                        style="max-width:80px !important;width:80px !important;"
+                                        type="text"
+                                        value="C1">
+                                </td>
+
+
+                            </tr>
+                        }
+
+
+                    </table>
+
+                </div>
+
+
+                <div
+                        class="wrap-items-file w-full  px-14 flex flex-row flex-wrap">
+
+                    @for (item of documentosOrdenados; track item; let ii = $index) {
+                        <div
+
+                                class="wrap-file-items flex flex-wrap flex-col   container "
+                                style="max-width: 150px !important;">
+
+                            @if (ii <= 21) {
+                                @for (subitem of item; track subitem) {
+                                    <div
+
+                                            class="file-items flex flex-wrap flex-row"
+                                            style=" max-width: 120px;
+                    display: flex;
+                    flex-direction: column;
+                     font-size: 11px;"
+                                    >
+
+                                        <app-file-item
+                                                [icon]="'fa fa-file'"
+                                                [link]="Config.API_URL + '/bandeja/archivo/' + subitem?.id"
+                                                [tag]="subitem?.etiqueta"
+                                                style="font-size: 12px; color: rgb(52, 97, 135);"
+                                        ></app-file-item>
+                                    </div>
+                                }
+
+
+                            }
+
+
+                        </div>
+                    }
+
+
+                </div>
+
+
+                <br
+                        clear="all">
+
+            </div>
+
+
+        </div>
+    </div>
+
+}
+
+
+
+

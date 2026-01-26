@@ -1,0 +1,158 @@
+
+<app-default-configuration [body]="cuerpo" [props]="propiedades"></app-default-configuration>
+
+
+<ng-template #cuerpo>
+
+    <div>
+        <div class="container">
+
+
+
+
+
+
+
+            <div >
+
+                <nz-table  #table   [nzData]="data" [nzBordered]="true" nzSize="middle"   >
+
+
+                    <thead>
+                    <tr >
+
+                        <th nzWidth="100px" class="text-center">ID</th>
+                        <th nzWidth="400px" class="text-center">RUC</th>
+                        <th nzWidth="100px" class="text-center">Mensaje</th>
+
+                        <th >Acciones</th>
+                    </tr>
+                    </thead>
+
+
+                    <tbody>
+
+
+                        @for(item of table.data;track item){
+                            <tr >
+
+                                <td>
+                                    <input
+
+                                            type="text"
+                                            nz-input
+                                            [(ngModel)]="item.id"
+                                            [ngModelOptions]="{standalone: true}"
+                                            [disabled]="true"
+                                            class="w-full p-2 border border-gray-300 rounded"
+                                    />
+                                </td>
+
+
+
+                                <td>
+
+                                    @if (data_config!=null){
+
+                                        <nz-select nzShowSearch nzAllowClear  [(ngModel)]="item.id_empresa" [disabled]="!item['edicion']" >
+
+
+                                            @for (rucs of data_config.empresas;track rucs){
+
+                                                <nz-option [nzLabel]="rucs.name" [nzValue]="rucs.id"></nz-option>
+                                            }
+
+
+
+                                        </nz-select>
+                                    }
+
+
+
+                                </td>
+
+
+
+
+                                <td>
+
+
+                                    @if (data_config!=null){
+
+                                        <nz-select nzShowSearch nzAllowClear  [(ngModel)]="item.id_mensaje" [disabled]="!item['edicion']" >
+
+
+                                            @for (mensaje of data_config.mensajes;track mensaje){
+
+                                                <nz-option [nzLabel]="mensaje.codeMessage" [nzValue]="mensaje.id"></nz-option>
+                                            }
+
+
+
+                                        </nz-select>
+                                    }
+
+
+
+
+
+
+
+                                </td>
+
+
+
+
+
+
+
+                                <td>
+
+
+
+
+                                    <div class="flex flex-row gap-x-1 items-center">
+
+                                        @if (item['edicion']){
+
+
+                                            <button   nz-button nzType="primary" nzSize="small"  class="mr-2"  nz-popconfirm
+                                                     nzPopconfirmTitle="Estas seguro de guardar los cambios?"
+                                                     nzPopconfirmPlacement="bottom"
+                                                     (nzOnConfirm)="guardar(item)"
+                                            >
+                                                Guardar
+                                            </button>
+                                        }
+
+
+                                        <button  nz-button nzType="default" nzDanger nzSize="small" nz-popconfirm
+                                                 nzPopconfirmTitle="Estas seguro de borrar el registro?"
+                                                 nzPopconfirmPlacement="bottom"
+                                                 (nzOnConfirm)="borrar(item)"  >
+                                            Borrar
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+
+
+
+
+                    </tbody>
+                </nz-table>
+
+                <div class="flex justify-end mt-4">
+                    <button nz-button nzType="primary" (click)="crear()">Crear Nuevo</button>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="col-span-2 flex gap-2 mt-4" *ngIf="data.length === 0">
+
+            <button class="btn btn-primary" (click)="crear()">Crear Nuevo</button>
+        </div>
+    </div>
+</ng-template>

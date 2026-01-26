@@ -1,0 +1,45 @@
+<td class="view-message w-1/4">
+    <span class="ancho_correo">{{ data.envia }}</span><br>
+
+
+
+    @switch (data.estadoValidacion) {
+        @case ('ERROR') {
+            <span
+                    class="label label-danger ">{{ data.estadoValidacion }}</span>
+        }
+        @case ('ARCHIVOS COMPLETOS') {
+            <span
+                    class="label label-success ">{{ data.estadoValidacion }}</span>
+
+        }
+        @case ('ARCHIVOS RECIBIDOS') {
+            <span
+                    class="label label-success ">{{ data.estadoValidacion }}</span>
+
+        }
+        @case ('INCOMPLETO') {
+            <span
+                    class="label label-warning ">{{ data.estadoValidacion }}</span>
+        }
+        @case ('PENDIENTE DE VALIDACION') {
+            <span
+                    class="label label-warning ">{{ data.estadoValidacion }}</span>
+        }
+
+    }
+
+</td>
+
+
+<td class="w-1/12">{{data.code}}</td>
+<td class="view-message textleft w-full">{{ data.asunto }}</td>
+
+<td class="view-message inbox-small-cells w-14">{{ data.archivos }}
+    <i class="fa fa-paperclip"
+    ></i>
+</td>
+<td class="view-message text-right w-14">{{ data.hora }}
+    <br> {{ data.fecha }}
+</td>
+

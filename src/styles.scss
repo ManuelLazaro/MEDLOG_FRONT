@@ -1,0 +1,88 @@
+/* You can add global styles to this file, and also import other style files */
+@import "tailwindcss/base";
+@import "tailwindcss/components";
+@import "tailwindcss/utilities";
+@import "tailwindcss/screens";
+
+@import "ng-zorro-antd/ng-zorro-antd.min.css";
+
+/* SAP GUI Variables - Following Design Guidelines */
+:root {
+  --sap-background: #e2eaf3;
+  --sap-surface: #ffffff;
+  --sap-border: #a9c6de;
+  --sap-border-dark: #3b6e99;
+  --sap-text: #000000;
+  --sap-text-secondary: #29347a;
+  --sap-blue: #3b6e99;
+  --sap-blue-hover: #29347a;
+  --sap-medium: #c9d8e7;
+  --sap-light: #e2eaf3;
+  --sap-small: #a9c6de;
+  --sap-yellow: #fff2cc;
+  --sap-green: #d4e4bc;
+  --sap-red: #f8cecc;
+  --sap-gray: #c9d8e7;
+  --sap-shadow: inset -1px -1px 0 #a9c6de, inset 1px 1px 0 #ffffff;
+  --sap-shadow-pressed: inset 1px 1px 0 #a9c6de, inset -1px -1px 0 #ffffff;
+  --sap-highlight: #3b6e99;
+  --sap-selection: #c9d8e7;
+  --sap-white: #ffffff;
+  --sap-strong: #3b6e99;
+  --sap-other: #29347a;
+}
+
+.p-dialog .p-dialog-content{
+  padding : 0 !important;
+}
+nz-date-picker,
+nz-range-picker {
+  margin: 0 8px 12px 0;
+}
+
+* {
+
+  box-sizing: border-box;
+}
+/*body {
+  font-family: 'Rubik', sans-serif;
+}*/
+.label-custom {
+  background-color: #01c0c8;
+}
+.label-success {
+  background-color: #28a745;
+}
+.label-info {
+  background-color: #41b3f9;
+}
+.label-warning {
+  background-color: #ffc107;
+}
+.label-danger {
+  background-color: #f33155;
+}
+.label-megna {
+  background-color: #01c0c8;
+}
+.label-primary {
+  background-color: #7460ee;
+}
+.label-purple {
+  background-color: #707cd2;
+}
+.label-red {
+  background-color: #f33155;
+}
+.label-inverse {
+  background-color: #4c5667;
+}
+.label-white {
+  background-color: #ffffff;
+}
+.label-default {
+  background-color: #e4e7ea;
+}
+.fc-toolbar-chunk{
+  display:none;
+}

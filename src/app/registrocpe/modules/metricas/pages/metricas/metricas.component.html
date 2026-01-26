@@ -1,0 +1,37 @@
+<div class="wraper-conta xl:px-5 xl:py-4 sm:px-10   xl:w-full  lg:w-full  w-full "
+     style="padding-bottom:70px">
+    <div class="container-conta xl:mt-10 xl:m-auto lg:m-auto xl:flex-col lg:flex-col sm:flex-col flex-col xl:w-full lg:w-full sm:w-full">
+
+
+        <div class="first-header">
+
+            <app-titulo-pagina
+                    [properties]="propiedades"></app-titulo-pagina>
+        </div>
+
+        <div class="flex flex-row gap-x-2 w-full h-full">
+            <div class="dashboard w-1/3 h-full bg-white">
+                <app-facturas-contabilizaciones></app-facturas-contabilizaciones>
+            </div>
+            <div class="dashboard w-1/3 h-full bg-white">
+                <app-usuarios-contabilizaciones></app-usuarios-contabilizaciones>
+            </div>
+            <div class="dashboard2 w-1/3 h-full " >
+                <div class="flex flex-col gap-y-2">
+
+                    <div class="bg-white" style="padding: 20px;">
+                        <app-promedios
+                                [op]="1"></app-promedios>
+                    </div>
+                    <div class="bg-white " style="padding: 20px;">
+                        <app-promedios
+                                [op]="2"></app-promedios>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+
+    </div>
+</div>

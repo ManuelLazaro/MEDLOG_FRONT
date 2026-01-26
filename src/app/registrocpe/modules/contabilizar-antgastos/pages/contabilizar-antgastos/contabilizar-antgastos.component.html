@@ -1,0 +1,223 @@
+<div
+  class="wraper-conta xl:px-2 xl:py-2 sm:px-5 lg:px-5 xl:w-full xl:h-screen lg:w-full lg:h-screen w-full h-screen"
+>
+  <div
+    class="container-conta xl:mt-14 xl:m-auto lg:m-auto xl:flex-col lg:flex-col sm:flex-col flex-col xl:w-full lg:w-full sm:w-full"
+  >
+    <div class="first-header">
+      <app-titulo-pagina [properties]="titulo"></app-titulo-pagina>
+      <div class="wraper-controls py-7 flex flex-col gap-y-3 px-16">
+        <div class="controls-primary m-auto w-full xl:w-full lg:w-full sm:w-full">
+          <!-- Aquí puedes agregar controles primarios si los necesitas -->
+        </div>
+
+        <div class="controls-secundary m-auto w-full xl:w-full lg:w-full sm:w-full">
+          <div class="wrap-controls-secundary flex flex-col gap-y-3 w-full">
+
+            <!-- Primera fila de filtros: Sociedad, Tipo, Fecha Desde, Fecha Hasta -->
+            <div class="flex flex-row gap-x-3 w-full">
+
+              <div class="sap-form-field flex flex-col gap-y-1 flex-1">
+                <label class="sap-label">Sociedad</label>
+                <p-dropdown [(ngModel)]="filtroSociedad" [options]="sociedades" optionLabel="label" optionValue="value"
+                  [filter]="true" filterPlaceholder="Buscar sociedad..." placeholder="Todos" [showClear]="true"
+                  styleClass="sap-dropdown">
+                </p-dropdown>
+              </div>
+
+              <div class="sap-form-field flex flex-col gap-y-1 flex-1">
+                <label class="sap-label">Tipo</label>
+                <p-dropdown [(ngModel)]="filtroTipo" [options]="tipos" optionLabel="label" optionValue="value"
+                  [filter]="true" filterPlaceholder="Buscar tipo..." placeholder="Todos" [showClear]="true"
+                  styleClass="sap-dropdown" (onChange)="onTipoChange()">
+                </p-dropdown>
+              </div>
+
+              <div class="sap-form-field flex flex-col gap-y-1 flex-1">
+                <label class="sap-label">Fecha Desde</label>
+                <p-calendar [(ngModel)]="filtroFechaDesde" dateFormat="dd/mm/yy" placeholder="Seleccionar fecha"
+                  [showIcon]="true" styleClass="sap-calendar">
+                </p-calendar>
+              </div>
+
+              <div class="sap-form-field flex flex-col gap-y-1 flex-1">
+                <label class="sap-label">Fecha Hasta</label>
+                <p-calendar [(ngModel)]="filtroFechaHasta" dateFormat="dd/mm/yy" placeholder="Seleccionar fecha"
+                  [showIcon]="true" styleClass="sap-calendar">
+                </p-calendar>
+              </div>
+
+            </div>
+
+            <!-- Segunda fila de filtros: Solicitante, N° Solicitud, Estado -->
+            <div class="flex flex-row gap-x-3 w-full">
+
+              <div class="sap-form-field flex flex-col gap-y-1 flex-1">
+                <label class="sap-label">Solicitante</label>
+                <p-dropdown [(ngModel)]="filtroSolicitante" [options]="solicitantes" optionLabel="label"
+                  optionValue="value" [filter]="true" filterPlaceholder="Buscar solicitante..." placeholder="Todos"
+                  [showClear]="true" styleClass="sap-dropdown">
+                </p-dropdown>
+              </div>
+
+              <div class="sap-form-field flex flex-col gap-y-1 flex-1">
+                <label class="sap-label">N° de Solicitud</label>
+                <p-dropdown [(ngModel)]="filtroID" [options]="IDs" optionLabel="label" optionValue="value"
+                  [filter]="true" filterPlaceholder="Buscar ID..." placeholder="Todos" [showClear]="true"
+                  styleClass="sap-dropdown">
+                </p-dropdown>
+              </div>
+
+              <div class="sap-form-field flex flex-col gap-y-1 flex-1">
+                <label class="sap-label">Estado</label>
+                <p-dropdown [(ngModel)]="filtroEstado" [options]="estados" optionLabel="label" optionValue="value"
+                  [filter]="true" filterPlaceholder="Buscar estado..." placeholder="Todos" [showClear]="true"
+                  styleClass="sap-dropdown">
+                </p-dropdown>
+              </div>
+
+              <!-- Espacio vacío para alineación -->
+              <div class="sap-form-field flex flex-col gap-y-1 flex-1">
+              </div>
+
+            </div>
+
+            <!-- Botones de acción -->
+            <div class="flex flex-row gap-x-3 w-full justify-end">
+              <button (click)="aplicarFiltros()" class="sap-button" style="background: #0070f3; color: white;"
+                type="button">
+                <i class="fas fa-search" style="margin-right: 6px;"></i>Buscar
+              </button>
+              <button (click)="limpiarFiltros()" class="sap-button" type="button">
+                <i class="fas fa-eraser" style="margin-right: 6px;"></i>Limpiar Filtros
+              </button>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="antgastos-content-table w-full pb-10">
+        <table>
+          <thead>
+            <tr>
+              <th [style]="{ width: '10px' }"></th>
+              <th>Sociedad</th>
+              <th>Solicitante</th>
+              <th>Nombre</th>
+              <th>ID</th>
+              <th>Fecha Solicitud</th>
+              <th>Tipo</th>
+              <th>Referencia</th>
+              <th>Motivo</th>
+              <th>Moneda</th>
+              <th>Importe</th>
+              <th>Área</th>
+              <th>Autorización</th>
+              <th>Doc. Anticipo</th>
+
+            </tr>
+          </thead>
+          <tbody>
+            @for (item of data() | paginate : { currentPage: currentPage,
+            itemsPerPage: sizeLimit, totalItems: data().length, id:'parent', }; ;
+            track item){
+            <tr>
+              <td [style]="{ width: '50px' }" >
+                @if(item.autorizacion.autorizado && !item.anticipo.autorizado){
+                  <i  class="fas fa-chevron-down" (click)="togleRow(item)"></i>
+                }
+
+
+                  <!--<i  class="fas fa-chevron-down" (click)="togleRow(item)"></i>-->
+
+
+
+              </td>
+
+              <td>{{ item.sociedad }}</td>
+              <td>{{ item.beneficiario }}</td>
+              <td>{{ item.nombre }}</td>
+              <td>{{ item.id }}</td>
+              <td>{{ item.fecha_solicitud }}</td>
+              <td>{{ item.tipo=='' ? 'No Aplica' : item.tipo }}</td>
+              @if(item.tipo_anticipo=='Proveedor'){
+                <td>{{ item.referencia }}</td>
+                }
+              @else{
+                <td>No Aplica</td>
+              }
+
+
+              <td>{{ item.motivo }}</td>
+              <td>{{ item.moneda }}</td>
+              <td>{{ item.importe }}</td>
+              <td>{{ item.area }}</td>
+              @if (item.autorizacion.autorizado){
+                <td>
+                  <i class="fas fa-check-circle icon aprobado"></i>{{ item.autorizacion.nro_doc }}
+                </td>
+                } @else{
+                <td><i class="fas fa-minus-circle icon rechazado"></i></td>
+                }
+                @if (item.anticipo.autorizado){
+                  <td>
+                    <i class="fas fa-check-circle icon aprobado"></i>{{ item.anticipo.nro_doc }}
+                  </td>
+                  } @else{
+
+                  <td><i class="fas fa-minus-circle icon rechazado"></i></td>
+                  }
+
+
+
+
+            </tr>
+
+            @if (item.open){
+              <tr class="no-padding" style="padding: 0;" >
+                <td class="no-padding" colspan="19" style="padding: 0;">
+
+                  <app-contabilizar-antgastos-detalle [item]="item"
+                  [bloq_pago]="bloq_pago"
+                                                      [clase_doc]="clase_doc"
+                                                      [cme]="cme"
+                                                      [via_pago]="via_pago"
+
+                  />
+
+                </td>
+              </tr>
+            }
+
+
+            } @if (data().length ==0){
+            <tr>
+              <td [attr.colspan]="17">Sin registros</td>
+            </tr>
+            }
+          </tbody>
+        </table>
+        <div class="w-full flex flex-row justify-center items-center py-2  bg-white">
+          <pagination-template
+            [id]="'parent'"
+          >
+            <span style="color:#6C757D;font-weight: 400;">Mostrando registros del {{currentPage == 1 ? currentPage : (currentPage*10)-9  }} al {{ ((currentPage) * 10) <=  data().length  ? (currentPage) * 10 :   data().length}} de un total de {{data().length}} registros</span>
+
+          </pagination-template>
+          <pagination-controls
+            (pageChange)="currentPage = $event"
+            [autoHide]="true"
+            [id]="'parent'"
+            [responsive]="true"
+            nextLabel=""
+            previousLabel=""
+
+
+          ></pagination-controls>
+        </div>
+      </div>
+
+  </div>
+</div>

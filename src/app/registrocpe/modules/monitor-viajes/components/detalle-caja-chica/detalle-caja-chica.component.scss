@@ -1,0 +1,1996 @@
+/* ===================================================================
+   INTERFAZ EMPRESARIAL: CONTABILIZAR ENTREGA A RENDIR
+   Diseño híbrido: SAP Fiori Horizon + SAP GUI Adaptado
+
+   Referencias:
+   - SAP Fiori Design Guidelines (Horizon) - brief_prosa_rendicion_empresarial.txt
+   - Guía General de Diseño del Sistema - guia_general_diseno_sistema.txt
+   - WCAG 2.1 Level AA (contraste mínimo 4.5:1, preferible 7:1)
+   =================================================================== */
+
+/* ===================================================================
+   VARIABLES CSS - Paleta SAP GUI Adaptado + Horizon
+   Combinación de colores corporativos sobrios con contraste accesible
+   =================================================================== */
+:host {
+  /* IMPORTANTE: El host debe tener ancho natural, sin restricciones */
+  display: block;
+  box-sizing: border-box;
+  /* No establecer width ni overflow aquí, dejar que fluya naturalmente */
+
+  /* Colores base SAP GUI (de la guía) */
+  --sap-background: #e2eaf3;
+  --sap-surface: #ffffff;
+  --sap-border: #a9c6de;
+  --sap-border-dark: #3b6e99;
+  --sap-text: #000000;
+  --sap-text-secondary: #29347a;
+  --sap-blue: #3b6e99;                      /* Ratio 4.92:1 con blanco */
+  --sap-blue-hover: #29347a;                /* Ratio 7.21:1 con blanco */
+  --sap-medium: #c9d8e7;
+  --sap-light: #e2eaf3;
+  --sap-small: #a9c6de;
+  --sap-yellow: #fff2cc;
+  --sap-green: #d4e4bc;
+  --sap-red: #f8cecc;
+  --sap-gray: #c9d8e7;
+
+  /* Sombras SAP GUI */
+  --sap-shadow: inset -1px -1px 0 #a9c6de, inset 1px 1px 0 #ffffff;
+  --sap-shadow-pressed: inset 1px 1px 0 #a9c6de, inset -1px -1px 0 #ffffff;
+  --sap-shadow-level-1: 0 1px 3px rgba(59, 110, 153, 0.12);
+  --sap-shadow-level-2: 0 2px 8px rgba(59, 110, 153, 0.15);
+  --sap-shadow-sticky: 0 -2px 12px rgba(59, 110, 153, 0.18);
+
+  /* Estados semánticos (con contraste WCAG AA) */
+  --sap-success: #2e7d32;                   /* Verde oscuro, ratio 6.01:1 */
+  --sap-warning: #e65100;                   /* Naranja, ratio 4.89:1 */
+  --sap-error: #c62828;                     /* Rojo, ratio 7.01:1 */
+  --sap-information: #1565c0;               /* Azul, ratio 6.84:1 */
+
+  /* Tipografía empresarial (de la guía) */
+  --sap-font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  --sap-font-family-mono: 'Courier New', monospace;
+
+  /* Espaciado consistente (múltiplos de 4px) */
+  --sap-spacing-xs: 4px;
+  --sap-spacing-sm: 8px;
+  --sap-spacing-md: 12px;
+  --sap-spacing-lg: 16px;
+  --sap-spacing-xl: 24px;
+
+  /* Transiciones suaves */
+  --sap-transition-fast: 150ms ease-in-out;
+  --sap-transition-normal: 250ms ease-in-out;
+}
+
+/* ===================================================================
+   BASE - Contenedor principal de la página
+   =================================================================== */
+.fiori-page {
+  font-family: var(--sap-font-family);
+  font-size: 11px;                          /* Tamaño base de la guía */
+  line-height: 1.4;
+  color: var(--sap-text);
+  background-color: var(--sap-background);
+
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  padding-bottom: 20px;
+  /* Permitir que el contenido tenga su ancho natural */
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+/* Modo compacto: densidad optimizada para desktop (≥10 filas) */
+.fiori-page.fiori-compact {
+  font-size: 11px;
+  line-height: 1.3;
+
+  .fiori-table th,
+  .fiori-table td {
+    padding: 4px 6px;
+  }
+
+  .fiori-input,
+  .fiori-select {
+    min-height: 22px;
+    padding: 4px 6px;
+    font-size: 11px;
+  }
+}
+
+/* ===================================================================
+   OBJECT PAGE HEADER - Cabecera con KPIs (estilo SAP GUI)
+   =================================================================== */
+.fiori-object-header {
+  background: linear-gradient(to bottom, var(--sap-blue), var(--sap-blue-hover));
+  border: 1px solid var(--sap-border-dark);
+  border-bottom: 2px solid var(--sap-border-dark);
+  box-shadow: var(--sap-shadow-level-1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-sizing: border-box;
+}
+
+.fiori-header-content {
+  margin: 0 auto;
+  padding: var(--sap-spacing-sm) var(--sap-spacing-lg);
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: var(--sap-spacing-lg);
+  align-items: center;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.fiori-header-title {
+  min-width: 0;
+}
+
+.fiori-title {
+  font-size: 14px;
+  font-weight: bold;
+  color: #ffffff;
+  margin: 0 0 var(--sap-spacing-xs);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.fiori-subtitle {
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.9);
+  display: flex;
+  align-items: center;
+  gap: var(--sap-spacing-xs);
+}
+
+.fiori-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* KPIs - Siempre visibles (requisito clave del brief) */
+.fiori-header-kpis {
+  display: flex;
+  gap: var(--sap-spacing-md);
+}
+
+.fiori-kpi {
+  text-align: center;
+  padding: var(--sap-spacing-sm) var(--sap-spacing-md);
+  background: linear-gradient(to bottom, #ffffff, var(--sap-light));
+  border: 1px solid var(--sap-border);
+  border-radius: 3px;
+  min-width: 100px;
+  box-shadow: var(--sap-shadow);
+}
+
+.fiori-kpi-value {
+  font-size: 20px;
+  font-weight: bold;
+  color: var(--sap-blue-hover);
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.fiori-kpi-label {
+  font-size: 10px;
+  color: var(--sap-text-secondary);
+  margin-top: 2px;
+  text-transform: uppercase;
+  font-weight: bold;
+}
+
+/* KPI principal destacado (Total General) - estilo amarillo SAP */
+.fiori-kpi-primary {
+  background: linear-gradient(to bottom, #ffeb3b, #ffd54f);
+  border: 2px solid #f57f17;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+
+  .fiori-kpi-value {
+    color: #000000;
+    font-size: 22px;
+  }
+
+  .fiori-kpi-label {
+    color: #000000;
+  }
+}
+
+/* Estado del documento */
+.fiori-header-status {
+  display: flex;
+  align-items: center;
+}
+
+.fiori-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: bold;
+  border: 1px solid;
+  text-transform: uppercase;
+}
+
+.fiori-status-badge.fiori-status-success {
+  background-color: var(--sap-green);
+  color: #155724;
+  border-color: #2e7d32;
+}
+
+.fiori-status-badge.fiori-status-error {
+  background-color: var(--sap-red);
+  color: #721c24;
+  border-color: var(--sap-error);
+}
+
+.fiori-status-icon {
+  font-size: 14px;
+}
+
+/* ===================================================================
+   OBJECT PAGE CONTENT - Área principal de contenido
+   =================================================================== */
+.fiori-page-content {
+  flex: 1;
+  margin: 0 auto;
+  padding: var(--sap-spacing-sm);
+  overflow-y: auto;
+  overflow-x: hidden; /* Prevent double scrollbars */
+  min-height: 0;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  
+  /* Ensure proper sizing on all devices */
+  @media (max-width: 768px) {
+    padding: var(--sap-spacing-xs);
+  }
+}
+
+/* ===================================================================
+   SECCIONES - Módulos de contenido (estilo SAP GUI)
+   =================================================================== */
+.fiori-section {
+  background-color: var(--sap-surface);
+  border: 1px solid var(--sap-border);
+  margin-bottom: var(--sap-spacing-sm);
+  overflow: hidden;
+}
+
+.fiori-section-header {
+  background: linear-gradient(to bottom, var(--sap-medium), var(--sap-small));
+  border-bottom: 1px solid var(--sap-border);
+  padding: 6px var(--sap-spacing-md);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.fiori-section-title {
+  font-size: 11px;
+  font-weight: bold;
+  color: var(--sap-text-secondary);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--sap-spacing-xs);
+}
+
+.fiori-section-toolbar {
+  display: flex;
+  gap: var(--sap-spacing-xs);
+}
+
+.fiori-section-content {
+  padding: var(--sap-spacing-md);
+}
+
+/* ===================================================================
+   BADGES Y ETIQUETAS (estilo SAP GUI)
+   =================================================================== */
+.fiori-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-size: 9px;
+  font-weight: bold;
+  text-transform: uppercase;
+  border: 1px solid;
+}
+
+.fiori-badge-critical {
+  background-color: var(--sap-red);
+  color: #721c24;
+  border-color: var(--sap-error);
+}
+
+.fiori-badge-info {
+  background-color: var(--sap-small);
+  color: var(--sap-text-secondary);
+  padding: 3px 8px;
+  border-radius: 3px;
+}
+
+.fiori-badge-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 20px;
+  padding: 0 6px;
+  background-color: var(--sap-light);
+  color: var(--sap-text-secondary);
+  border-radius: 3px;
+  font-size: 10px;
+  font-weight: bold;
+  border: 1px solid var(--sap-border);
+}
+
+/* ===================================================================
+   FORMULARIOS - Grid responsivo
+   =================================================================== */
+.fiori-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--sap-spacing-md);
+  margin-bottom: var(--sap-spacing-md);
+}
+
+.fiori-form-field {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.fiori-form-field.fiori-field-span-2 {
+  grid-column: span 2;
+}
+
+.fiori-label {
+  font-size: 11px;
+  font-weight: bold;
+  color: var(--sap-text);
+  margin-bottom: 4px;
+  display: block;
+}
+
+.fiori-required {
+  color: var(--sap-error);
+  font-weight: bold;
+  margin-left: 2px;
+}
+
+.fiori-field-help {
+  font-size: 9px;
+  color: #666;
+  margin-top: 2px;
+  font-style: italic;
+}
+
+/* Inputs y selects - Diseño SAP GUI */
+.fiori-input,
+.fiori-select {
+  font-family: var(--sap-font-family);
+  font-size: 11px;
+  padding: 4px 6px;
+  border: 1px solid var(--sap-border);
+  border-radius: 1px;
+  background-color: var(--sap-surface);
+  color: var(--sap-text);
+  min-height: 22px;
+  transition: all var(--sap-transition-fast);
+
+  &:hover:not(:disabled):not([readonly]) {
+    border-color: var(--sap-blue);
+  }
+
+  &:focus {
+    outline: 2px solid var(--sap-blue);
+    outline-offset: -1px;
+    border-color: var(--sap-blue);
+  }
+
+  &:disabled,
+  &[readonly] {
+    background-color: var(--sap-gray);
+    cursor: not-allowed;
+    opacity: 0.7;
+  }
+
+  &.fiori-input-error {
+    border-color: var(--sap-error);
+    background-color: var(--sap-red);
+  }
+}
+
+.fiori-select {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10'%3E%3Cpath fill='%23000000' d='M5 7L1 3h8z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 6px center;
+  padding-right: 24px;
+}
+
+/* Inputs inline en tablas (densidad compacta) */
+.fiori-input-inline,
+.fiori-select-inline {
+  min-height: 20px;
+  padding: 2px 4px;
+  font-size: 10px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.fiori-select-inline {
+  padding-right: 20px;
+  background-position: right 4px center;
+  background-size: 8px;
+}
+
+/* Checkbox con estilo SAP GUI */
+.fiori-checkbox-field {
+  display: flex;
+  align-items: center;
+  gap: var(--sap-spacing-sm);
+  padding-top: 6px;
+}
+
+.fiori-checkbox {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  accent-color: var(--sap-blue);
+
+  &:focus {
+    outline: 2px solid var(--sap-blue);
+    outline-offset: 2px;
+  }
+}
+
+.fiori-checkbox-label {
+  font-size: 11px;
+  color: var(--sap-text);
+  cursor: pointer;
+  user-select: none;
+}
+
+/* ===================================================================
+   BARRA DE INFORMACIÓN
+   =================================================================== */
+.fiori-info-bar {
+  background-color: #e3f2fd;
+  border-left: 4px solid var(--sap-blue);
+  padding: var(--sap-spacing-sm) var(--sap-spacing-md);
+  margin-bottom: var(--sap-spacing-sm);
+  display: flex;
+  align-items: center;
+  gap: var(--sap-spacing-sm);
+  font-size: 11px;
+  color: var(--sap-text);
+  border-radius: 2px;
+}
+
+/* ===================================================================
+   TABLAS RESPONSIVAS - Patrón SAP GUI + Fiori
+   =================================================================== */
+.fiori-table-container {
+  margin: 0;
+  overflow-x: auto;
+  overflow-y: visible;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+}
+
+/* Responsive behavior for different screen sizes */
+@media (min-width: 1200px) {
+  /* Large screens - increase column sizes for better readability */
+  .fiori-th-narrow,
+  .fiori-td-narrow {
+    width: 45px;
+  }
+  
+  .fiori-th-code,
+  .fiori-td-code {
+    width: 120px;
+  }
+  
+  .fiori-th-desc,
+  .fiori-td-desc {
+    min-width: 160px;
+  }
+  
+  .fiori-th-date,
+  .fiori-td-date {
+    width: 110px;
+  }
+  
+  .fiori-th-amount,
+  .fiori-td-amount {
+    width: 110px;
+  }
+  
+  .fiori-th-select,
+  .fiori-td-select {
+    width: 120px;
+  }
+}
+
+.fiori-table-wrapper {
+  max-height: 500px;
+  overflow-x: auto; /* Enable horizontal scrolling */
+  overflow-y: auto;
+  border: 1px solid var(--sap-border);
+  border-radius: 4px;
+  background-color: var(--sap-surface);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+}
+
+.fiori-table {
+  width: 100%; /* Use full container width */
+  border-collapse: collapse;
+  font-size: 11px;
+  background-color: var(--sap-surface);
+  table-layout: fixed; /* Fixed layout for predictable column sizing */
+  box-sizing: border-box;
+  /* Permitir que la tabla tenga su ancho natural basado en el contenido */
+  min-width: 100%; /* Ensure table takes at least full container width */
+
+  thead {
+    background: linear-gradient(to bottom, var(--sap-medium), var(--sap-small));
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+
+  th {
+    padding: 6px 8px;
+    text-align: left;
+    font-size: 11px;
+    font-weight: bold;
+    color: var(--sap-text-secondary);
+    border: 1px solid var(--sap-border);
+    white-space: nowrap;
+    line-height: 1.2;
+    background: linear-gradient(to bottom, var(--sap-medium), var(--sap-small)); /* Para mantener el color en sticky */
+  }
+
+  td {
+    padding: 6px 8px;
+    border: 1px solid var(--sap-border);
+    vertical-align: middle;
+    white-space: nowrap; /* Prevent text wrapping to maintain column widths */
+  }
+
+  tbody tr {
+    transition: background-color var(--sap-transition-fast);
+
+    &:nth-child(even) {
+      background-color: var(--sap-light);
+    }
+
+    &:hover {
+      background-color: var(--sap-small);
+    }
+
+    &.fiori-row-expanded {
+      background-color: #bbdefb;
+    }
+
+    &.fiori-row-error {
+      background-color: var(--sap-red);
+    }
+
+    &.fiori-row-first-position {
+      border-top: 2px solid var(--sap-border-dark); /* Separador visual para nuevos comprobantes */
+    }
+  }
+}
+
+/* Estilo para celdas agrupadas (datos de cabecera repetidos) */
+.fiori-td-grouped {
+  background-color: rgba(233, 238, 243, 0.5); /* Tono más claro para indicar repetición */
+  border-color: #d9d9d9;
+}
+
+/* Densidad compacta para maximizar filas visibles */
+.fiori-table-compact {
+  font-size: 11px;
+
+  th,
+  td {
+    padding: 4px 6px;
+  }
+}
+
+/* Columnas con anchos específicos */
+.fiori-th-narrow,
+.fiori-td-narrow {
+  width: 40px;
+  text-align: center;
+}
+
+.fiori-th-code,
+.fiori-td-code {
+  width: 110px;
+}
+
+.fiori-th-desc,
+.fiori-td-desc {
+  min-width: 140px;
+}
+
+.fiori-th-provider,
+.fiori-td-provider {
+  width: 130px;
+}
+
+.fiori-th-date,
+.fiori-td-date {
+  width: 100px;
+}
+
+.fiori-th-amount,
+.fiori-td-amount {
+  width: 100px;
+  text-align: right;
+}
+
+.fiori-th-positions,
+.fiori-td-positions {
+  width: 70px;
+  text-align: center;
+}
+
+.fiori-th-status,
+.fiori-td-status {
+  width: 110px;
+}
+
+.fiori-th-actions,
+.fiori-td-actions {
+  width: 70px;
+  text-align: center;
+}
+
+/* Columnas específicas para caja chica */
+.fiori-th-pos-code,
+.fiori-td-pos-code {
+  width: 100px;
+}
+
+.fiori-th-pos-account,
+.fiori-td-pos-account {
+  width: 110px;
+}
+
+.fiori-th-select,
+.fiori-td-select {
+  width: 110px;
+}
+
+/* Elementos de tabla con semántica visual */
+.fiori-code-badge {
+  font-family: var(--sap-font-family-mono);
+  font-size: 10px;
+  background-color: var(--sap-light);
+  padding: 2px 6px;
+  border-radius: 2px;
+  border: 1px solid var(--sap-border);
+  display: inline-block;
+  font-weight: bold;
+  color: var(--sap-text-secondary);
+}
+
+.fiori-provider-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.fiori-provider-name {
+  font-size: 11px;
+  color: var(--sap-text);
+  font-weight: normal;
+}
+
+.fiori-provider-meta {
+  font-size: 9px;
+  color: #666;
+}
+
+.fiori-amount {
+  font-family: var(--sap-font-family-mono);
+  font-weight: bold;
+  font-variant-numeric: tabular-nums;
+  color: var(--sap-text-secondary);
+}
+
+/* Estados semánticos con íconos + texto (no solo color - WCAG) */
+.fiori-status-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 3px;
+  font-size: 10px;
+  font-weight: bold;
+  border: 1px solid;
+  text-transform: uppercase;
+}
+
+.fiori-status-indicator.fiori-status-ready {
+  background-color: var(--sap-green);
+  color: #155724;
+  border-color: var(--sap-success);
+}
+
+.fiori-status-indicator.fiori-status-warning {
+  background-color: var(--sap-yellow);
+  color: #856404;
+  border-color: var(--sap-warning);
+}
+
+/* ===================================================================
+   FILAS EXPANDIBLES - Detalle de posiciones contables
+   =================================================================== */
+.fiori-expanded-row {
+  background-color: var(--sap-light);
+}
+
+.fiori-expanded-cell {
+  padding: 0 !important;
+}
+
+.fiori-positions-detail {
+  padding: var(--sap-spacing-sm);
+  background-color: #f5f5f5;
+  border-top: 2px solid var(--sap-blue);
+}
+
+.fiori-detail-title {
+  font-size: 11px;
+  font-weight: bold;
+  color: var(--sap-text-secondary);
+  margin: 0 0 var(--sap-spacing-sm);
+  display: flex;
+  align-items: center;
+  gap: var(--sap-spacing-xs);
+}
+
+.fiori-positions-table-wrapper {
+  overflow-x: auto;
+}
+
+/* Tabla de posiciones (nested) */
+.fiori-table-positions {
+  font-size: 10px;
+
+  th,
+  td {
+    padding: 4px 6px;
+  }
+}
+
+/* Columnas específicas de posiciones */
+.fiori-th-pos-narrow,
+.fiori-td-pos-narrow {
+  width: 30px;
+  text-align: center;
+}
+
+.fiori-th-pos-amount,
+.fiori-td-pos-amount {
+  width: 90px;
+  text-align: right;
+}
+
+.fiori-th-pos-date,
+.fiori-td-pos-date {
+  width: 100px;
+}
+
+.fiori-th-pos-text,
+.fiori-td-pos-text {
+  min-width: 160px;
+}
+
+.fiori-th-pos-actions,
+.fiori-td-pos-actions {
+  width: 40px;
+  text-align: center;
+}
+
+/* Fila de totales - estilo SAP amarillo */
+.fiori-row-total {
+  background: linear-gradient(to bottom, #ffeb3b, #ffd54f) !important;
+  border-top: 2px solid #f57f17 !important;
+  font-weight: bold;
+
+  td {
+    padding: 8px 6px !important;
+    border-bottom: none !important;
+  }
+}
+
+.fiori-td-total-label {
+  text-align: right;
+  color: var(--sap-text);
+}
+
+/* ===================================================================
+   BOTONES - SAP GUI Button Styles (de la guía)
+   =================================================================== */
+.fiori-button {
+  font-family: var(--sap-font-family);
+  font-size: 11px;
+  font-weight: normal;
+  padding: 4px 12px;
+  min-height: 24px;
+  border: 1px solid var(--sap-border);
+  border-radius: 2px;
+  background: linear-gradient(to bottom, #ffffff, var(--sap-light));
+  color: var(--sap-text);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sap-spacing-xs);
+  transition: all var(--sap-transition-fast);
+  white-space: nowrap;
+  box-shadow: var(--sap-shadow);
+
+  &:hover:not(:disabled) {
+    background: var(--sap-small);
+    border-color: var(--sap-blue);
+  }
+
+  &:active:not(:disabled) {
+    box-shadow: var(--sap-shadow-pressed);
+  }
+
+  &:focus {
+    outline: 2px solid var(--sap-blue);
+    outline-offset: 1px;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    background: var(--sap-gray);
+  }
+}
+
+/* Botón enfatizado (CTA principal) - estilo especial SAP */
+.fiori-button-emphasized {
+  background: linear-gradient(to bottom, #ffeb3b, #ffcc02);
+  color: #000000;
+  border: 2px solid #f57f17;
+  font-size: 13px;
+  font-weight: bold;
+  padding: 10px 24px;
+  min-height: 40px;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+  text-transform: uppercase;
+
+  &:hover:not(:disabled) {
+    background: linear-gradient(to bottom, #ffd54f, #ffb300);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.25);
+    border-color: #e65100;
+  }
+
+  &:active:not(:disabled) {
+    background: #ffcc02;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+  }
+}
+
+/* Botón transparente (acciones secundarias) */
+.fiori-button-transparent {
+  background-color: transparent;
+  border-color: transparent;
+  color: var(--sap-blue-hover);
+  box-shadow: none;
+  font-weight: bold;
+
+  &:hover:not(:disabled) {
+    background-color: rgba(59, 110, 153, 0.1);
+    border-color: var(--sap-border);
+  }
+}
+
+/* Botón de ícono (acciones en tabla) */
+.fiori-button-icon {
+  min-height: 28px;
+  padding: 4px;
+  min-width: 28px;
+  border-radius: 2px;
+
+  &:hover:not(:disabled) {
+    background-color: var(--sap-small);
+  }
+}
+
+/* Botón destructivo */
+.fiori-button-destructive {
+  color: var(--sap-error);
+  font-weight: bold;
+
+  &:hover:not(:disabled) {
+    background-color: var(--sap-red);
+    border-color: var(--sap-error);
+  }
+}
+
+/* ===================================================================
+   FOOTER STICKY - CTA Principal (estilo SAP GUI destacado)
+   Patrón: Floating Footer con botón amarillo especial
+   =================================================================== */
+.fiori-footer-sticky {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(to bottom, var(--sap-light), var(--sap-medium));
+  border-top: 2px solid var(--sap-border-dark);
+  box-shadow: var(--sap-shadow-sticky);
+  z-index: 1000;
+  padding: var(--sap-spacing-sm) var(--sap-spacing-lg);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.fiori-footer-content {
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--sap-spacing-lg);
+  box-sizing: border-box;
+}
+
+/* Footer de éxito (documento contabilizado) */
+.fiori-footer-success {
+  background: linear-gradient(to bottom, #c8e6c9, #a5d6a7);
+  border-top-color: var(--sap-success);
+}
+
+/* Iconos en footer */
+.fiori-icon-warning {
+  color: var(--sap-warning);
+  font-size: 16px;
+}
+
+.fiori-icon-success {
+  color: var(--sap-success);
+  font-size: 16px;
+}
+
+/* ===================================================================
+   ESTADO VACÍO - Empty State Pattern
+   =================================================================== */
+.fiori-empty-state {
+  text-align: center;
+  padding: var(--sap-spacing-xl) var(--sap-spacing-lg);
+  background-color: var(--sap-light);
+  border-radius: 3px;
+  margin: var(--sap-spacing-md);
+  border: 1px dashed var(--sap-border);
+}
+
+.fiori-empty-icon {
+  font-size: 48px;
+  opacity: 0.3;
+  margin-bottom: var(--sap-spacing-md);
+}
+
+.fiori-empty-title {
+  font-size: 14px;
+  font-weight: bold;
+  color: var(--sap-text);
+  margin-bottom: var(--sap-spacing-xs);
+}
+
+.fiori-empty-text {
+  font-size: 11px;
+  color: #666;
+}
+
+/* ===================================================================
+   ICONOS GENERALES
+   =================================================================== */
+.fiori-icon {
+  display: inline-block;
+  font-style: normal;
+  line-height: 1;
+}
+
+/* ===================================================================
+   RESPONSIVE - Adaptación a tablets y móviles
+   =================================================================== */
+@media (max-width: 1024px) {
+  .fiori-page-content {
+    padding: var(--sap-spacing-xs);
+  }
+
+  .fiori-header-content {
+    grid-template-columns: 1fr;
+    gap: var(--sap-spacing-sm);
+  }
+
+  .fiori-header-kpis {
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .fiori-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .fiori-form-field.fiori-field-span-2 {
+    grid-column: span 1;
+  }
+
+  .fiori-footer-content {
+    flex-direction: column;
+    gap: var(--sap-spacing-xs);
+  }
+
+  .fiori-footer-info {
+    text-align: center;
+    font-size: 10px;
+  }
+
+  .fiori-button-emphasized {
+    width: 100%;
+  }
+  
+  /* Tablet screens - slightly reduce column sizes */
+  .fiori-th-narrow,
+  .fiori-td-narrow {
+    width: 35px;
+  }
+  
+  .fiori-th-code,
+  .fiori-td-code {
+    width: 100px;
+  }
+  
+  .fiori-th-desc,
+  .fiori-td-desc {
+    min-width: 130px;
+  }
+  
+  .fiori-th-date,
+  .fiori-td-date {
+    width: 95px;
+  }
+  
+  .fiori-th-amount,
+  .fiori-td-amount {
+    width: 95px;
+  }
+  
+  .fiori-th-select,
+  .fiori-td-select {
+    width: 105px;
+  }
+}
+
+@media (max-width: 768px) {
+  .fiori-page {
+    font-size: 10px;
+  }
+
+  .fiori-title {
+    font-size: 13px;
+  }
+
+  .fiori-kpi-value {
+    font-size: 18px;
+  }
+
+  .fiori-table {
+    font-size: 10px;
+  }
+
+  .fiori-table-container {
+    overflow-x: auto;
+  }
+
+  .fiori-section-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--sap-spacing-xs);
+  }
+
+  .fiori-section-toolbar {
+    width: 100%;
+    justify-content: flex-end;
+  }
+  
+  /* Small screens - optimize column sizes for mobile */
+  .fiori-th-narrow,
+  .fiori-td-narrow {
+    width: 30px;
+  }
+  
+  .fiori-th-code,
+  .fiori-td-code {
+    width: 90px;
+  }
+  
+  .fiori-th-desc,
+  .fiori-td-desc {
+    min-width: 110px;
+  }
+  
+  .fiori-th-date,
+  .fiori-td-date {
+    width: 80px;
+  }
+  
+  .fiori-th-amount,
+  .fiori-td-amount {
+    width: 85px;
+  }
+  
+  .fiori-th-select,
+  .fiori-td-select {
+    width: 95px;
+  }
+}
+
+@media (max-width: 480px) {
+  .fiori-table-container {
+    overflow-x: auto;
+  }
+  
+  .fiori-th-narrow,
+  .fiori-td-narrow {
+    width: 25px;
+  }
+  
+  .fiori-th-code,
+  .fiori-td-code {
+    width: 80px;
+  }
+  
+  .fiori-th-desc,
+  .fiori-td-desc {
+    min-width: 100px;
+  }
+  
+  .fiori-th-date,
+  .fiori-td-date {
+    width: 70px;
+  }
+  
+  .fiori-th-amount,
+  .fiori-td-amount {
+    width: 80px;
+  }
+  
+  .fiori-th-select,
+  .fiori-td-select {
+    width: 90px;
+  }
+}
+
+/* ===================================================================
+   MEJORAS DE ACCESIBILIDAD - WCAG 2.1 Level AA/AAA
+   =================================================================== */
+
+/* Focus visible mejorado */
+*:focus-visible {
+  outline: 2px solid var(--sap-blue);
+  outline-offset: 2px;
+}
+
+/* Modo de alto contraste (Windows High Contrast Mode) */
+@media (prefers-contrast: high) {
+  :host {
+    --sap-blue: #0056b3;
+    --sap-text: #000000;
+    --sap-border: #000000;
+  }
+}
+
+/* Reducción de movimiento (respeto a preferencias del usuario) */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ===================================================================
+   UTILIDADES
+   =================================================================== */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.text-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ===================================================================
+   TABLA - Estilos mejorados con diferenciación visual
+   Cabecera vs Posiciones
+   =================================================================== */
+
+/* Encabezados de tabla - Diferenciar cabecera de posiciones */
+.fiori-table thead th {
+  background: linear-gradient(to bottom, #f5f8fa 0%, #e8eef3 100%);
+  color: var(--sap-text);
+  font-weight: 600;
+  text-align: left;
+  padding: 8px 6px;
+  border-bottom: 2px solid var(--sap-border-dark);
+  border-right: 1px solid var(--sap-border);
+  font-size: 11px;
+  white-space: nowrap;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  vertical-align: middle;
+}
+
+/* SECCIÓN DE CABECERA - Columnas de datos del comprobante (azul claro) */
+.fiori-th-narrow,
+.fiori-th-code,
+.fiori-th-date,
+.fiori-th-select,
+.fiori-th-number,
+.fiori-th-desc,
+.fiori-th-amount {
+  background: linear-gradient(to bottom, #e3f2fd 0%, #d1e7f8 100%) !important;
+  border-right: 1px solid #90caf9 !important;
+}
+
+/* Última columna de cabecera - borde separador fuerte */
+.fiori-th-amount {
+  border-right: 3px solid #1976d2 !important;
+  box-shadow: 2px 0 4px rgba(25, 118, 210, 0.1);
+}
+
+/* SECCIÓN DE POSICIONES - Columnas de posiciones contables (verde claro) */
+.fiori-th-pos-narrow,
+.fiori-th-pos-amount,
+.fiori-th-pos-code,
+.fiori-th-pos-account,
+.fiori-th-pos-select,
+.fiori-th-pos-date,
+.fiori-th-actions {
+  background: linear-gradient(to bottom, #e8f5e9 0%, #d7edd8 100%) !important;
+  border-right: 1px solid #a5d6a7 !important;
+}
+
+/* Primera columna de posiciones - borde inicial fuerte */
+.fiori-th-pos-narrow {
+  border-left: 3px solid #388e3c !important;
+  box-shadow: -2px 0 4px rgba(56, 142, 60, 0.1);
+}
+
+/* SECCIÓN DE DEVOLUCIÓN - Columnas de datos de devolución (rojo claro) */
+.fiori-th-devolucion-account,
+.fiori-th-devolucion-amount {
+  background: linear-gradient(to bottom, #ffebee 0%, #f8bbc8 100%) !important;
+  border-right: 1px solid #ef5350 !important;
+}
+
+/* Primera columna de devolución - borde inicial fuerte */
+.fiori-th-devolucion-account {
+  border-left: 3px solid #d32f2f !important;
+  box-shadow: -2px 0 4px rgba(211, 47, 47, 0.1);
+}
+
+/* SECCIÓN DE NO GRAVADA - Columnas de datos no gravados (naranja muy suave) */
+.fiori-th-no-gravada,
+.fiori-th-no-gravada-select {
+  background: linear-gradient(to bottom, #fff8e1 0%, #ffecb3 100%) !important;
+  border-right: 1px solid #ffb74d !important;
+}
+
+/* Primera columna de no gravada - borde inicial fuerte */
+.fiori-th-no-gravada {
+  border-left: 3px solid #f57c00 !important;
+  box-shadow: -2px 0 4px rgba(245, 124, 0, 0.1);
+}
+
+/* Celdas del tbody - Diferenciar cabecera de posiciones */
+.fiori-table tbody td {
+  padding: 6px;
+  border-bottom: 1px solid var(--sap-border);
+  border-right: 1px solid var(--sap-border);
+  font-size: 11px;
+  vertical-align: middle;
+  background-color: var(--sap-surface);
+}
+
+/* SECCIÓN DE CABECERA - Celdas de datos del comprobante (azul muy suave) */
+.fiori-td-narrow,
+.fiori-td-code,
+.fiori-td-date,
+.fiori-td-select,
+.fiori-td-number,
+.fiori-td-desc,
+.fiori-td-amount {
+  background-color: #f3f9ff !important;
+  border-right: 1px solid #bbdefb !important;
+}
+
+/* Última columna de cabecera - borde separador fuerte */
+.fiori-td-amount {
+  border-right: 1px solid #bbdefb !important;
+  font-weight: 600;
+  background: linear-gradient(to right, #f3f9ff 0%, #e3f2fd 100%) !important;
+}
+
+/* SECCIÓN DE POSICIONES - Celdas de posiciones contables (verde muy suave) */
+.fiori-td-pos-narrow,
+.fiori-td-pos-amount,
+.fiori-td-pos-code,
+.fiori-td-pos-account,
+.fiori-td-pos-select,
+.fiori-td-pos-date,
+.fiori-td-pos-actions {
+  background-color: #f9fdf9 !important;
+  border-right: 1px solid #c8e6c9 !important;
+}
+
+/* Primera columna de posiciones - borde inicial fuerte */
+.fiori-td-pos-narrow {
+  border-left: 3px solid #388e3c !important;
+  font-weight: 600;
+  background: linear-gradient(to right, #e8f5e9 0%, #f9fdf9 100%) !important;
+}
+
+/* SECCIÓN DE DEVOLUCIÓN - Celdas de datos de devolución (rojo muy suave) */
+.fiori-td-devolucion-account,
+.fiori-td-devolucion-amount {
+
+}
+
+/* Primera columna de devolución - borde inicial fuerte */
+.fiori-td-devolucion-account {
+
+  font-weight: 600;
+
+}
+
+/* SECCIÓN DE NO GRAVADA - Celdas de datos no gravados (naranja muy suave) */
+.fiori-td-no-gravada,
+.fiori-td-no-gravada-select {
+  background-color: #fffbf0 !important;
+  border-right: 1px solid #ffe0b2 !important;
+}
+
+/* Primera columna de no gravada - borde inicial fuerte */
+.fiori-td-no-gravada {
+  border-left: 3px solid #f57c00 !important;
+  font-weight: 600;
+  background: linear-gradient(to right, #fff8e1 0%, #fffbf0 100%) !important;
+}
+
+/* Última columna de no gravada - borde separador fuerte */
+.fiori-td-no-gravada-select {
+  border-right: 3px solid #f57c00 !important;
+  box-shadow: 2px 0 4px rgba(245, 124, 0, 0.1);
+}
+
+/* Hover en filas - mantener los colores de sección */
+.fiori-table tbody tr:hover {
+  .fiori-td-narrow,
+  .fiori-td-code,
+  .fiori-td-date,
+  .fiori-td-select,
+  .fiori-td-number,
+  .fiori-td-desc,
+  .fiori-td-amount {
+    background-color: #e3f2fd !important;
+  }
+
+  .fiori-td-pos-narrow,
+  .fiori-td-pos-amount,
+  .fiori-td-pos-code,
+  .fiori-td-pos-account,
+  .fiori-td-pos-select,
+  .fiori-td-pos-date,
+  .fiori-td-pos-actions {
+    background-color: #e8f5e9 !important;
+  }
+
+  .fiori-td-devolucion-account,
+  .fiori-td-devolucion-amount {
+
+  }
+
+  .fiori-td-no-gravada,
+  .fiori-td-no-gravada-select {
+    background-color: #fff8e1 !important;
+  }
+}
+
+/* Estados de error - mantener visible sobre los colores de fondo */
+.fiori-row-error {
+  .fiori-td-narrow,
+  .fiori-td-code,
+  .fiori-td-date,
+  .fiori-td-select,
+  .fiori-td-number,
+  .fiori-td-desc,
+  .fiori-td-amount {
+    background-color: #fff3e0 !important;
+    border-color: #ffb74d !important;
+  }
+
+  .fiori-td-pos-narrow,
+  .fiori-td-pos-amount,
+  .fiori-td-pos-code,
+  .fiori-td-pos-account,
+  .fiori-td-pos-select,
+  .fiori-td-pos-date,
+  .fiori-td-pos-actions {
+    background-color: #ffebee !important;
+    border-color: #ef5350 !important;
+  }
+}
+
+/* Leyenda visual opcional (puedes agregarla al header de la tabla) */
+.fiori-table-legend {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 8px;
+  padding: 8px 12px;
+  background: var(--sap-surface);
+  border: 1px solid var(--sap-border);
+  border-radius: 4px;
+  font-size: 10px;
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    .legend-color {
+      width: 20px;
+      height: 12px;
+      border: 1px solid var(--sap-border);
+      border-radius: 2px;
+    }
+
+    .legend-color-header {
+      background: linear-gradient(to bottom, #e3f2fd 0%, #d1e7f8 100%);
+      border-color: #90caf9;
+    }
+
+    .legend-color-position {
+      background: linear-gradient(to bottom, #e8f5e9 0%, #d7edd8 100%);
+      border-color: #a5d6a7;
+    }
+
+    .legend-color-no-gravada {
+      background: linear-gradient(to bottom, #fff8e1 0%, #ffecb3 100%);
+      border-color: #ffb74d;
+    }
+
+    .legend-color-devolucion {
+      background: linear-gradient(to bottom, #ffebee 0%, #f8bbc8 100%);
+      border-color: #ef5350;
+    }
+  }
+}
+
+/* ===================================================================
+   DROPDOWNS PERSONALIZADOS CON BÚSQUEDA
+   Estilos para selectores con input de búsqueda integrado
+   =================================================================== */
+
+.searchable-select-wrapper {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+}
+
+.searchable-select-button {
+  width: 100%;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 6px;
+  min-height: 20px;
+  max-height: 20px;
+  height: 20px;
+  background: white;
+  border: 1px solid var(--sap-border);
+  border-radius: 2px;
+  cursor: pointer;
+  font-family: var(--sap-font-family);
+  font-size: 10px;
+  color: var(--sap-text);
+  transition: all var(--sap-transition-fast);
+  line-height: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  &:hover:not(:disabled) {
+    background: var(--sap-light);
+    border-color: var(--sap-blue);
+  }
+
+  &:disabled {
+    background: var(--sap-gray);
+    color: #666;
+    cursor: not-allowed;
+    opacity: 0.7;
+  }
+
+  .dropdown-arrow {
+    font-size: 7px;
+    margin-left: 4px;
+    color: var(--sap-blue);
+    flex-shrink: 0;
+  }
+}
+
+.searchable-dropdown {
+  position: fixed;
+  margin-top: 2px;
+  background: white;
+  border: 2px solid var(--sap-blue);
+  border-radius: 2px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  z-index: 10000;
+  max-height: 300px;
+  display: flex;
+  flex-direction: column;
+  min-width: 250px;
+  max-width: 400px;
+}
+
+.searchable-input {
+  width: 100%;
+  padding: 6px 8px;
+  border: none;
+  border-bottom: 1px solid var(--sap-border);
+  font-family: var(--sap-font-family);
+  font-size: 11px;
+  outline: none;
+  position: sticky;
+  top: 0;
+  background: white;
+  z-index: 1;
+
+  &:focus {
+    border-bottom-color: var(--sap-blue);
+    background: var(--sap-light);
+  }
+
+  &::placeholder {
+    color: #999;
+    font-style: italic;
+  }
+}
+
+.searchable-options {
+  overflow-y: auto;
+  max-height: 250px;
+  text-align: left;
+
+  /* Estilos de scrollbar para Windows */
+  &::-webkit-scrollbar {
+    width: 12px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: var(--sap-light);
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: var(--sap-border);
+    border-radius: 6px;
+    border: 2px solid var(--sap-light);
+
+    &:hover {
+      background: var(--sap-blue);
+    }
+  }
+}
+
+.searchable-option {
+  padding: 6px 8px;
+  cursor: pointer;
+  font-family: var(--sap-font-family);
+  font-size: 11px;
+  color: var(--sap-text);
+  transition: all var(--sap-transition-fast);
+  border-bottom: 1px solid var(--sap-light);
+
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  &:hover {
+    background: var(--sap-blue);
+    color: white;
+  }
+
+  &:active {
+    background: var(--sap-blue-hover);
+  }
+}
+
+/* Ajustes para dropdowns dentro de tablas */
+.fiori-table {
+  .searchable-select-wrapper {
+    min-width: 80px;
+    max-width:  100px;
+    overflow: hidden;
+  }
+
+  .searchable-dropdown {
+    min-width: 250px;
+  }
+
+  /* Asegurar que los TDs con select no crezcan en altura */
+  td {
+    .searchable-select-button {
+      margin: 0;
+      vertical-align: middle;
+    }
+  }
+}
+
+/* Asegurar que los TDs mantengan su altura */
+.fiori-td-select,
+.fiori-td-date,
+.fiori-td-pos-select,
+.fiori-td-pos-code,
+.fiori-td-pos-account {
+  vertical-align: middle;
+
+  .searchable-select-wrapper {
+    display: block;
+    line-height: 1;
+  }
+}
+
+/* Responsive: En pantallas pequeñas, dropdowns a ancho completo */
+@media (max-width: 768px) {
+  .searchable-dropdown {
+    min-width: 200px;
+    max-width: 90vw;
+  }
+}
+
+/* Animación de apertura del dropdown */
+@keyframes dropdownFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.searchable-dropdown {
+  animation: dropdownFadeIn 150ms ease-out;
+}
+
+/* Estado de error en select */
+.searchable-select-button.fiori-input-error {
+  border-color: var(--sap-error);
+  background: #ffebee;
+}
+
+/* Estilo cuando el dropdown está abierto */
+.searchable-select-button:focus,
+.searchable-select-button:focus-visible {
+  outline: 2px solid var(--sap-blue);
+  outline-offset: 1px;
+}
+
+.numeros{
+  text-align: right;
+}
+.moneda{
+  text-align: center;
+}
+
+/* ===================================================================
+   COLUMNA DE ACCIÓN - Botón de rechazo
+   =================================================================== */
+.fiori-th-action,
+.fiori-td-action {
+  width: 60px;
+  text-align: center;
+  background: linear-gradient(to bottom, #ffebee 0%, #ffcdd2 100%) !important;
+  border-right: 1px solid #ef5350 !important;
+}
+
+.fiori-button-reject {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  min-height: 32px;
+  padding: 4px 8px;
+  border: 1px solid var(--sap-error);
+  border-radius: 4px;
+  background: linear-gradient(to bottom, #ffffff, #ffebee);
+  color: var(--sap-error);
+  cursor: pointer;
+  font-size: 14px;
+  transition: all var(--sap-transition-fast);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+
+  &:hover:not(:disabled) {
+    background: var(--sap-red);
+    color: #721c24;
+    border-color: #c62828;
+    box-shadow: 0 2px 4px rgba(198, 40, 40, 0.3);
+    transform: scale(1.05);
+  }
+
+  &:active:not(:disabled) {
+    transform: scale(0.98);
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.2);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background: var(--sap-gray);
+    color: #999;
+    border-color: var(--sap-border);
+  }
+
+  i {
+    font-size: 16px;
+  }
+}
+
+/* ===================================================================
+   MODAL DE RECHAZO
+   =================================================================== */
+.fiori-modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  animation: fadeIn 200ms ease-out;
+  backdrop-filter: blur(2px);
+}
+
+.fiori-modal-dialog {
+  background: var(--sap-surface);
+  border: 2px solid var(--sap-border-dark);
+  border-radius: 8px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  width: 90%;
+  max-width: 600px;
+  max-height: 90vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  animation: slideIn 250ms ease-out;
+}
+
+.fiori-modal-header {
+  background: linear-gradient(to bottom, var(--sap-red), #d32f2f);
+  border-bottom: 2px solid var(--sap-error);
+  padding: var(--sap-spacing-md) var(--sap-spacing-lg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.fiori-modal-title {
+  font-size: 16px;
+  font-weight: bold;
+  color: #ffffff;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--sap-spacing-sm);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.fiori-modal-close {
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  font-size: 20px;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: all var(--sap-transition-fast);
+  line-height: 1;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  &:active {
+    background: rgba(255, 255, 255, 0.3);
+  }
+}
+
+.fiori-modal-body {
+  padding: var(--sap-spacing-lg);
+  overflow-y: auto;
+  flex: 1;
+}
+
+.fiori-modal-info {
+  background-color: var(--sap-light);
+  border-left: 4px solid var(--sap-blue);
+  padding: var(--sap-spacing-md);
+  margin-bottom: var(--sap-spacing-lg);
+  border-radius: 4px;
+
+  p {
+    margin: 4px 0;
+    font-size: 11px;
+    color: var(--sap-text);
+
+    strong {
+      color: var(--sap-text-secondary);
+      font-weight: bold;
+    }
+  }
+}
+
+.fiori-textarea {
+  width: 100%;
+  min-height: 100px;
+  padding: var(--sap-spacing-sm);
+  border: 1px solid var(--sap-border);
+  border-radius: 4px;
+  font-family: var(--sap-font-family);
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--sap-text);
+  resize: vertical;
+  transition: all var(--sap-transition-fast);
+  box-sizing: border-box;
+
+  &:focus {
+    outline: 2px solid var(--sap-blue);
+    outline-offset: -1px;
+    border-color: var(--sap-blue);
+    background-color: #f8fcff;
+  }
+
+  &.fiori-input-error {
+    border-color: var(--sap-error);
+    background-color: var(--sap-red);
+  }
+
+  &::placeholder {
+    color: #999;
+    font-style: italic;
+  }
+}
+
+.fiori-field-error {
+  display: block;
+  color: var(--sap-error);
+  font-size: 10px;
+  font-weight: bold;
+  margin-top: 4px;
+}
+
+.fiori-modal-footer {
+  background: linear-gradient(to bottom, var(--sap-light), var(--sap-medium));
+  border-top: 1px solid var(--sap-border);
+  padding: var(--sap-spacing-md) var(--sap-spacing-lg);
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--sap-spacing-md);
+}
+
+.fiori-button-reject-confirm {
+  background: linear-gradient(to bottom, #ef5350, #d32f2f);
+  color: #ffffff;
+  border: 1px solid #c62828;
+  font-weight: bold;
+  box-shadow: 0 2px 4px rgba(211, 47, 47, 0.3);
+
+  &:hover:not(:disabled) {
+    background: linear-gradient(to bottom, #f44336, #c62828);
+    box-shadow: 0 3px 6px rgba(211, 47, 47, 0.4);
+  }
+
+  &:active:not(:disabled) {
+    background: #c62828;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background: var(--sap-gray);
+    color: #666;
+    border-color: var(--sap-border);
+  }
+}
+
+/* Animaciones del modal */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Responsive para el modal */
+@media (max-width: 768px) {
+  .fiori-modal-dialog {
+    width: 95%;
+    max-height: 95vh;
+  }
+
+  .fiori-modal-body {
+    padding: var(--sap-spacing-md);
+  }
+
+  .fiori-modal-footer {
+    flex-direction: column;
+    gap: var(--sap-spacing-sm);
+
+    .fiori-button {
+      width: 100%;
+    }
+  }
+}

@@ -1,0 +1,144 @@
+<div class="monitor-viajes-detalle-content-table w-full pb-10">
+    <table>
+      <thead>
+        <tr>
+          <th [style]="{ width: '10px' }"></th>
+          <th>Clase Gto.</th>
+          <th>Cuenta</th>
+          <th>Descripción de Cuenta</th>
+          <th>Total</th>
+          <th>Sub Total</th>
+          <th>Moneda</th>
+          <th>IGV</th>
+          <th>Tipo Comp.</th>
+          <th>Nro. Comprobante</th>
+          <th>RUC</th>
+        <th>Razon Social</th>
+          <th>Fecha. Emisión</th>
+          <th>Fecha. Contabilidad</th>
+          <th>Texto</th>
+          <th>CeCo</th>
+          <th>Orden</th>
+          <th>P.E.P.</th>
+          <th>Nro. Documento</th>
+          <th>Ejercicio</th>
+          <th>SUNAT</th> 
+        </tr>
+      </thead>
+      <tbody>
+        @for (item of data;
+        track item; let index=$index){
+        <tr>
+          <td [style]="{ width: '50px' }">
+            {{index +1}}
+          </td>
+
+          <td>{{ item.clase_gto }}</td>
+          <td>{{ item.cuenta }}</td>
+          <td>{{ item.descripcion_cuenta }}</td>
+          <td>{{calculateImporteTotal(item.importe,item.impto)}}</td>
+          <td>{{ item.importe | number:'1.2-2' }}</td>
+          <td>{{ item.moneda }}</td>
+
+          <td>{{ item.impto }}</td>
+       <!--   - "00": Otros (cuando no corresponda a los tipos definidos o no sea claro).
+          - "01": Factura.
+          - "02": Recibo por honorarios.
+          - "03": Boleta de venta.
+          - "05": Boleto de compañía de aviación comercial por transporte aéreo regular de pasajeros.
+          - "12": Ticket o cinta emitido por máquina registradora.
+          - "14": Recibo por servicios públicos de suministro (luz, agua, telefonía, etc.).-->
+
+          <td>
+
+            @switch (item.tcomp){
+
+              @case (0){
+                Otros
+              }
+
+              @case (1){
+                Factura
+              }
+
+              @case (2){
+                Recibo por honorarios
+              }
+
+              @case (3){
+                Boleta de venta
+              }
+
+              @case (5){
+                Boleto de compañía de aviación comercial por transporte aéreo regular de pasajeros
+              }
+
+              @case (12){
+                Ticket o cinta emitido por máquina registradora
+              }
+
+              @case (14){
+                Recibo por servicios públicos de suministro (luz, agua, telefonía, etc.)
+              }
+
+              @default{
+
+              }
+
+            }
+
+
+          </td>
+          <td>{{ item.comprobante.nombre }}
+            <i class="fas fa-file-pdf" style="color: #74C0FC; cursor: pointer; margin-left: 8px;" (click)="descargarPDFComprobante(item)" title="Descargar PDF del comprobante"></i>
+          </td>
+          <td>{{ item.ruc }}</td>
+          <td>{{ item.razon_social }}</td>
+          <td>{{ item.fecha_emision | date:'dd/MM/yy' }}</td>
+          <td>{{ item.fecha_contabilidad | date:'dd/MM/yy' }}</td>
+          <td>{{ item.texto }}</td>
+          <td>{{ item.ceco }}</td>
+          <td>{{ item.orden }}</td>
+          <td>{{ item.pep }}</td>
+          <td>{{ item.documento }}</td>
+          <td>{{ item.ejercicio }}</td>
+          <!-- Added SUNAT validation status display with icons -->
+          <td class="sunat-status-cell">
+            @if (item.validacion_sunat === 'OK') {
+              <i class="fas fa-check-circle sunat-icon valid" title="Validado por SUNAT"></i>
+            } @else if (item.validacion_sunat === 'ERROR') {
+              <i class="fas fa-minus-circle sunat-icon rejected" title="Rechazado por SUNAT"></i>
+            } @else {
+              <i class="fas fa-hourglass-half sunat-icon pending" title="Pendiente"></i>
+            }
+          </td>
+        </tr>
+        }
+
+
+        @if (data.length ==0){
+        <tr>
+          <td [attr.colspan]="21">Sin registros</td> <!-- Updated colspan to 21 -->
+        </tr>
+        }
+      </tbody>
+    </table>
+    <!-- <div class="w-full flex flex-row justify-center items-center py-2  bg-white">
+      <pagination-template
+        [id]="'parent'"
+      >
+        <span style="color:#6C757D;font-weight: 400;">Mostrando registros del {{currentPage == 1 ? currentPage : (currentPage*10)-9  }} al {{ ((currentPage) * 10) <=  data.length  ? (currentPage) * 10 :   data.length}} de un total de {{data.length}} registros</span>
+
+      </pagination-template>
+      <pagination-controls
+        (pageChange)="currentPage = $event"
+        [autoHide]="true"
+        [id]="'parent'"
+        [responsive]="true"
+        nextLabel=""
+        previousLabel=""
+
+
+      ></pagination-controls>
+    </div> -->
+  </div>

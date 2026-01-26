@@ -1,0 +1,65 @@
+.custom-form-container {
+  padding: 20px;
+  background-color: #ffffff;
+  border: 1px solid #dcdcdc;
+  border-radius: 4px;
+  margin-top: 20px;
+  box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.custom-form .form-group {
+  margin-bottom: 15px;
+}
+
+.custom-textarea {
+  width: 100%;
+  padding: 10px;
+  border-radius: 4px;
+  border: 1px solid #dcdcdc;
+  box-sizing: border-box;
+  background-color: #f9f9f9;
+  color: #333;
+  font-family: inherit;
+}
+
+.checkbox-group {
+  display: flex;
+  align-items: center;
+}
+
+.checkbox-group input[type="checkbox"] {
+  margin-right: 10px;
+}
+
+.custom-button {
+  background-color: #2196f3; /* Azul claro */
+  border: none;
+  color: white;
+  padding: 10px 20px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 14px;
+  margin-top: 10px;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background-color 0.3s ease;
+}
+
+.custom-button:hover {
+  background-color: #1976d2;
+}
+
+.preview-container {
+  margin-top: 20px;
+  padding: 10px;
+  border: 1px solid #dcdcdc;
+  background-color: #f5f5f5;
+  border-radius: 4px;
+}
+
+.preview-content {
+  border: 1px solid #dcdcdc;
+  padding: 10px;
+  background-color: #ffffff;
+}

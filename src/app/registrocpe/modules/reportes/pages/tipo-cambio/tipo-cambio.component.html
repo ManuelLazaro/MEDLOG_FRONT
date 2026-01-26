@@ -1,0 +1,117 @@
+
+
+<div class=" xl:px-5 xl:py-4 sm:px-10 lg:px-10  xl:w-full  lg:w-full  w-full " style="padding-bottom:70px">
+  <div class=" xl:mt-14 xl:m-auto lg:m-auto xl:flex-col lg:flex-col sm:flex-col flex-col xl:w-full lg:w-full sm:w-full">
+
+
+    <div class="">
+
+      <app-titulo-pagina [properties]="propiedades"></app-titulo-pagina>
+
+      <div class="wraper-controlsd  pt-7 pb-2 flex flex-col gap-y-1 px-16 " >
+
+        <div class=" m-auto  w-full xl:w-full lg:w-full  sm:w-full  " >
+
+          <div class="wrap-controls-primaryd gap-x-8 w-full xl:w-full lg:w-full  sm:w-full      ">
+
+
+          </div>
+
+
+        </div>
+
+        <div class=" m-auto w-full xl:w-full lg:w-full sm:w-full flex flex-row " style="border:solid 0px blue;align-items: center" >
+
+          <div class=" flex flex-row  w-full " style="border:solid 0px blue;justify-content:flex-start;width: 45%" >
+
+
+
+
+            <div class="boton flex flex-row gap-x-3 px-3 py-1 btn btn-info cusor-pointer "  (click)="goPrev()" >
+
+              <svg style="fill: white" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24"><path d="M16.67 0l2.83 2.829-9.339 9.175 9.339 9.167-2.83 2.829-12.17-11.996z"/></svg>
+
+            </div>
+
+            <div class="boton flex flex-row gap-x-3 px-3 py-1 btn btn-info cusor-pointer "  (click)="goNext()" >
+
+              <svg style="fill: white" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24"><path d="M7.33 24l-2.83-2.829 9.339-9.175-9.339-9.167 2.83-2.829 12.17 11.996z"/></svg>
+
+            </div>
+
+            <div class="boton ml-4 flex flex-row gap-x-3 px-3 py-1 btn btn-info cusor-pointer "  (click)="goCurrent()"  [ngClass]="currentStatus==true ? 'currenttime' : ''" >
+
+              <button>Mes Actual</button>
+
+            </div>
+
+            <div class=" ml-4">
+              <input type="date" class="form-control"  [(ngModel)]="datesearch" [ngModelOptions]="{standalone: true}" >
+            </div>
+
+            <div class=" ml-4">
+              <!--<input type="date" class="form-control"  [(ngModel)]="datesearch" [ngModelOptions]="{standalone: true}" >-->
+
+              <!--return switch (codigoMoneda) {
+              case "USD" -> "Dólar de N.A.";
+              case "CAD" -> "Dólar Canadiense";
+              case "CLP" -> "Peso Chileno";
+              case "GBP" -> "Libra Esterlina";
+              case "MXN" -> "Peso Mexicano";
+              case "CHF" -> "Franco Suizo";
+              case "EUR" -> "Euro";
+              default -> "";
+              };-->
+
+              <select (change)="cambiarMoneda()" [(ngModel)]="currentMoneda" [ngModelOptions]="{standalone: true}">
+
+                <option value="USD">Dólar de N.A.</option>
+                <option value="CAD">Dólar Canadiense</option>
+                <option value="CLP">Peso Chileno</option>
+                <option value="GBP">Libra Esterlina</option>
+                <option value="MXN">Peso Mexicano</option>
+                <option value="CHF">Franco Suizo</option>
+                <option value="EUR">Euro</option>
+
+              </select>
+
+
+
+            </div>
+
+
+            <div class="boton ml-4 flex flex-row gap-x-3 px-3 py-1 btn btn-info cusor-pointer "  (click)="buscar()"  >
+
+              <button >Buscar</button>
+
+            </div>
+
+
+          </div>
+
+          <div class="title pl-4" style="width:35%;font-size: 1.5rem" >
+            <h2>{{currentTtiee}}</h2>
+          </div>
+
+
+        </div>
+
+
+
+      </div>
+
+    </div>
+
+    <div class="contabilizar-content-tabled w-full h-full px-10 pb-7">
+
+      <full-calendar #calendar  locale="es" [options]="calendarOptions"></full-calendar>
+
+
+    </div>
+
+
+
+  </div>
+
+
+</div>

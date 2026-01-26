@@ -1,0 +1,211 @@
+<div class="grid grid-cols-1 gap-4 h-auto overflow-auto pb-10 pt-2 flex-nowrap  pl-12 pr-6 ">
+
+
+    <cdk-virtual-scroll-viewport
+            class="example-viewport"
+            itemSize="50">
+        <table class="h-20   "
+               style="padding-left: 20px !important;width: 100%; !important;">
+
+
+            <thead>
+            <tr style="background: white;">
+
+
+                <th [style.top]="inverseOfTranslation()"
+                    style="width:40px">
+                    Ord.Compra
+                </th>
+                <th [style.top]="inverseOfTranslation()"
+                    style="width:40px">
+                    Importe Total
+                </th>
+                <th [style.top]="inverseOfTranslation()"
+                    style="width:40px">
+                    Importe Facturado
+                </th>
+                <th [style.top]="inverseOfTranslation()"
+                    style="width:40px">
+                    Importe Pendiente
+                </th>
+
+
+
+            </tr>
+
+
+            </thead>
+
+
+            <tbody>
+
+
+                @for ( item of datamodificada;track item;let i=$index){
+
+                    <tr style="background: white;" *ngIf="item.pedido!=null">
+
+
+                        <td style="text-align: center;vertical-align:top">
+                            {{item.pedido}}
+                        </td>
+                        <td style="text-align: center" >
+
+                            <div class="grid grid-cols-2 justify-between   w-full">
+
+                                <span>{{item.moneda}}   </span>
+
+                                <span class="text-right">{{item.importe_orden | number:'1.2-3':'en-US'}}</span>
+
+
+                            </div>
+
+
+                        </td>
+                        <td style="text-align: center" >
+
+                            <div class="grid grid-cols-2 justify-between   w-full">
+
+                                <span>{{item.moneda}}   </span>
+
+                                <span class="text-right">{{item.importe_orden_facturado | number:'1.2-3':'en-US'}}</span>
+
+
+                            </div>
+
+
+                        </td>
+                        <td style="text-align: center" >
+
+                            <div class="grid grid-cols-2 justify-between   w-full">
+
+                                <span>{{item.moneda}}   </span>
+
+                                <span class="text-right">{{item.importe_orden_pendiente | number:'1.2-3':'en-US'}}</span>
+
+
+                            </div>
+
+
+                        </td>
+
+
+
+
+
+                    </tr>
+                }
+
+
+
+            </tbody>
+        </table>
+   <!--     <div class="pt-5 pl-8" *ngIf=" dataformateadaOrdenes()">
+            <span style="font-size: 0.8rem;font-weight: normal">{{mensajeOrdenes()}}</span>
+        </div>
+        <div class="pt-5 pl-8" *ngIf=" dataformateadaImporte()">
+            <span style="font-size: 0.8rem;font-weight: normal">{{mensajeImporte()}}</span>
+        </div>
+        <div class="pt-5 pl-8" *ngIf=" dataformateadaMoneda()">
+            <span style="font-size: 0.8rem;font-weight: normal">{{mensajeOrdenesMoneda()}}</span>
+        </div>-->
+    </cdk-virtual-scroll-viewport>
+
+
+
+
+    <!--<cdk-virtual-scroll-viewport
+            class="example-viewport"
+            itemSize="50">
+        <table class="h-20   "
+               style="padding-left: 20px !important;width: 90%;margin-left: -20px !important;">
+
+
+            <thead>
+            <tr style="background: white;">
+
+                <th [style.top]="inverseOfTranslation()"
+                    style="width:12px">
+                    Validación
+                </th>
+                <th [style.top]="inverseOfTranslation()"
+                    style="width:70px">
+                    Estado
+                </th>
+
+
+            </tr>
+
+
+            </thead>
+
+
+            <tbody>
+
+            <tr style="background: white;">
+                <td class="text-right pl-4"
+                    style="width:5px !important;">
+
+                    Proveedor
+                    tiene
+                    O/C
+                </td>
+                <td class="text-center">
+
+                    <div class="w-full flex flex-row justify-center">
+                        <svg [ngStyle]="{'fill': dataformateadaOrdenes() ? 'green' : 'red'}"
+                             height="15"
+                             viewBox="0 0 24 24"
+                             width="15"
+                             xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="12"
+                                    cy="12"
+                                    r="12"/>
+                        </svg>
+                    </div>
+
+
+                </td>
+
+
+            </tr>
+
+            <tr style="background: white;">
+                <td class="text-right pl-4"
+                    style="width:5px !important;">
+
+
+                    Importa
+                    Factura
+                    menor
+                    o
+                    igual
+                    a
+                    O/C
+
+                </td>
+                <td class="text-center">
+
+
+                    <div class="w-full flex flex-row justify-center">
+                        <svg [ngStyle]="{'fill': dataformateadaImporte() ? 'green' : 'red'}"
+                             height="15"
+                             viewBox="0 0 24 24"
+                             width="15"
+                             xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="12"
+                                    cy="12"
+                                    r="12"/>
+                        </svg>
+                    </div>
+
+                </td>
+
+
+            </tr>
+
+
+            </tbody>
+        </table>
+    </cdk-virtual-scroll-viewport>-->
+
+</div>

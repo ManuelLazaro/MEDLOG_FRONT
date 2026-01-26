@@ -1,0 +1,122 @@
+/* Estilos para el contenido del modal*/
+
+
+
+.line {
+  width: 100%;
+  height: 2px;
+  background-color: #7F7F7F;
+  margin-top: 20px;
+}
+.line2 {
+  width: 100%;
+  height: 1px;
+  background-color: #4472C4;
+  margin-top: 10px;
+}
+.line3 {
+  width: 100%;
+  height: 1px;
+  background-color: #4472C4;
+  margin-top: 10px;
+}
+
+textarea {
+  border: solid 1px #ccc;
+  outline: none;
+  padding: 5px;
+  box-sizing: border-box;
+}
+.modal-content {
+  background-color: #fff;
+  margin-top: 20px;
+  margin-right: auto;
+  margin-left: auto;
+  padding-top: 20px;
+  border-radius: 5px;
+  width: 100%;
+  font-family: '72-SemiboldDuplex', '72-SemiboldDuplexfull', '72', '72full', serif;
+
+  select,
+  input[type="text"],
+  textarea {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 30px;
+    box-sizing: border-box;
+    outline: none;
+    user-focus: none;
+  }
+  input {
+    &[type="file"] {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 30px;
+      box-sizing: border-box;
+    }
+    &[type="submit"] {
+      width: 30%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid black;
+      border-radius: 4px;
+      box-sizing: border-box;
+      background-color: #70AD47;
+      color: white;
+      border: solid 1px black;
+      border-radius: 4px;
+      cursor: pointer;
+
+      &:hover {
+        background-color: #8dc966;
+      }
+    }
+  }
+}/* Estilos para el campo de selección*/
+
+/* Estilos para los campos de texto y el botón de enviar*/
+
+/* Estilos para el botón de enviar*/
+
+/* Estilos para el botón de cerrar*/
+
+.close {
+  color: #aaa;
+  float: right;
+  font-size: 28px;
+  font-weight: bold;
+
+  &:hover,
+  &:focus {
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
+  }
+}
+\:host ::ng-deep .p-dialog-content {
+  padding-bottom: 0 !important;
+}
+.p-dialog-content {
+  padding-bottom: 0 !important;
+}
+.boton-cargar {
+  background-color: #3B82F6;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  i {
+    margin-right: 5px;
+  }
+}
+th {
+  background: white !important;
+  height: 5px !important;
+}
+span {
+  color: black !important;
+}

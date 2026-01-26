@@ -1,0 +1,255 @@
+
+/* Estilos para el componente de detalle de monitor de viajes */
+.monitor-viajes-detalle-content-table {
+  background: #e6f3ff; /* Celeste claro para mayor diferenciación y suavidad */
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05); /* Sombra más suave */
+  overflow: hidden;
+  margin: 20px 0;
+}
+
+.monitor-viajes-detalle-content-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px; /* Tamaño más legible para los ojos */
+  margin: 0;
+}
+
+/* Estilos para el header de la tabla */
+.monitor-viajes-detalle-content-table thead {
+  //background: linear-gradient(135deg, #8aa8c9 0%, #87ceeb 100%); /* Azul del sistema aún más claro */
+  background-color: #7aaae1;
+  color: white;
+}
+
+.monitor-viajes-detalle-content-table thead th {
+  padding: 12px 8px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 11px;
+//   text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border: none;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.monitor-viajes-detalle-content-table thead th:first-child {
+  border-top-left-radius: 8px;
+}
+
+.monitor-viajes-detalle-content-table thead th:last-child {
+  border-top-right-radius: 8px;
+}
+
+/* Estilos para las filas de datos */
+.monitor-viajes-detalle-content-table tbody tr {
+  border-bottom: 1px solid #e9ecef;
+  transition: all 0.2s ease;
+}
+
+.monitor-viajes-detalle-content-table tbody tr:hover {
+  background-color: rgba(111, 160, 212, 0.06); /* Hover muy sutil con el color del header más claro */
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05); /* Sombra más suave */
+}
+
+.monitor-viajes-detalle-content-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.monitor-viajes-detalle-content-table tbody td {
+  padding: 10px 8px;
+  border: none;
+  vertical-align: middle;
+  color: #4a5568; /* Gris más suave para el texto */
+  font-size: 12px; /* Tamaño más legible */
+}
+
+/* Estilos para el índice de fila */
+.monitor-viajes-detalle-content-table tbody td:first-child {
+  background-color: #e6f3ff; /* Celeste claro igual al fondo de la tabla */
+  font-weight: 600;
+  color: #6fa0d4; /* Color del header más claro */
+  text-align: center;
+  width: 40px;
+}
+
+/* Estilos para campos específicos */
+.monitor-viajes-detalle-content-table tbody td:nth-child(5) {
+  /* Importe */
+  text-align: right;
+  font-weight: 600;
+  color: #28a745;
+}
+
+.monitor-viajes-detalle-content-table tbody td:nth-child(11) {
+  /* Fecha */
+  white-space: nowrap;
+  min-width: 70px;
+  font-size: 11px; /* Mismo tamaño que las otras celdas */
+}
+
+/* Estilos para el estado vacío */
+.monitor-viajes-detalle-content-table tbody tr td[colspan] {
+  text-align: center;
+  padding: 40px 20px;
+  color: #718096; /* Gris más suave */
+  font-style: italic;
+  background-color: #e6f3ff; /* Celeste claro igual al fondo de la tabla */
+}
+
+/* Responsividad */
+@media (max-width: 1200px) {
+  .monitor-viajes-detalle-content-table {
+    font-size: 11px;
+  }
+
+  .monitor-viajes-detalle-content-table thead th,
+  .monitor-viajes-detalle-content-table tbody td {
+    padding: 8px 4px;
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 768px) {
+  .monitor-viajes-detalle-content-table {
+    overflow-x: auto;
+    display: block;
+    white-space: nowrap;
+  }
+
+  .monitor-viajes-detalle-content-table table {
+    min-width: 800px;
+  }
+}
+
+/* Animaciones */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.monitor-viajes-detalle-content-table {
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* Estilos para mejorar la legibilidad */
+.monitor-viajes-detalle-content-table tbody td {
+  line-height: 1.4;
+}
+
+.monitor-viajes-detalle-content-table thead th {
+  line-height: 1.2;
+}
+
+/* Scroll personalizado para tablas largas */
+.monitor-viajes-detalle-content-table {
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.monitor-viajes-detalle-content-table::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.monitor-viajes-detalle-content-table::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 3px;
+}
+
+.monitor-viajes-detalle-content-table::-webkit-scrollbar-thumb {
+  background: #6fa0d4; /* Color del header más claro */
+  border-radius: 3px;
+}
+
+.monitor-viajes-detalle-content-table::-webkit-scrollbar-thumb:hover {
+  background: #5a8bc4; /* Hover del header del sistema */
+}
+
+/* Estilos para el contenedor principal */
+.monitor-viajes-detalle-content-table {
+  position: relative;
+}
+
+/* Loading state (si se necesita en el futuro) */
+.loading-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.loading-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  color: #6fa0d4; /* Color del header más claro */
+}
+
+.loading-spinner {
+  width: 30px;
+  height: 30px;
+  border: 3px solid #f3f3f3;
+  border-top: 3px solid #6fa0d4; /* Color del header más claro */
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Estilos para el ícono de PDF en comprobantes */
+.monitor-viajes-detalle-content-table .fas.fa-file-pdf {
+  transition: all 0.2s ease;
+  font-size: 12px;
+}
+
+.monitor-viajes-detalle-content-table .fas.fa-file-pdf:hover {
+  transform: scale(1.1);
+  opacity: 0.8;
+}
+
+/* Estilos para el estado de validación SUNAT con iconos */
+.sunat-status-cell {
+  text-align: center;
+  width: 40px; /* Reduced width for SUNAT column */
+}
+
+.sunat-icon {
+  font-size: 12px;
+  padding: 2px;
+  border-radius: 50%;
+}
+
+.sunat-icon.valid {
+  color: #28a745; /* Green for valid */
+  background-color: rgba(40, 167, 69, 0.1);
+}
+
+.sunat-icon.rejected {
+  color: #dc3545; /* Red for rejected */
+  background-color: rgba(220, 53, 69, 0.1);
+}
+
+.sunat-icon.pending {
+  color: #ffc107; /* Yellow for pending */
+  background-color: rgba(255, 193, 7, 0.1);
+}

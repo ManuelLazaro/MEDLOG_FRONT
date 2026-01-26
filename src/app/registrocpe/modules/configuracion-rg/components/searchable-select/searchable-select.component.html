@@ -1,0 +1,44 @@
+<div class="searchable-select" [class.disabled]="disabled" [class.open]="isOpen">
+  <div class="searchable-select-trigger" (click)="toggleDropdown()">
+    <span class="searchable-select-value" *ngIf="selectedLabel; else placeholderTemplate">
+      {{ selectedLabel }}
+    </span>
+    <ng-template #placeholderTemplate>
+      <span class="searchable-select-placeholder">{{ placeholder }}</span>
+    </ng-template>
+    <div class="searchable-select-icons">
+      <i class="fas fa-times searchable-select-clear" *ngIf="selectedValue" (click)="clearSelection($event)"></i>
+      <i class="fas fa-chevron-down searchable-select-arrow" [class.open]="isOpen"></i>
+    </div>
+  </div>
+
+
+  <div class="searchable-select-dropdown" *ngIf="isOpen">
+    <div class="searchable-select-search-container">
+      <i class="fas fa-search searchable-select-search-icon"></i>
+      <input
+        type="text"
+        class="searchable-select-search"
+        [(ngModel)]="searchText"
+        placeholder="Buscar..."
+        (click)="$event.stopPropagation()">
+    </div>
+
+    <div class="searchable-select-options">
+      <div
+        *ngFor="let option of filteredOptions"
+        class="searchable-select-option"
+        [class.selected]="isStringArray() ? option === selectedValue : option.value === selectedValue"
+        (click)="selectOption(option)">
+        <span *ngIf="isStringArray()">{{ option }}</span>
+        <span *ngIf="!isStringArray()">{{ option.value }} - {{ option.label }}</span>
+      </div>
+
+      <div *ngIf="filteredOptions.length === 0" class="searchable-select-empty">
+        <i class="fas fa-search"></i>
+        <span>No se encontraron resultados</span>
+      </div>
+    </div>
+  </div>
+</div>
+

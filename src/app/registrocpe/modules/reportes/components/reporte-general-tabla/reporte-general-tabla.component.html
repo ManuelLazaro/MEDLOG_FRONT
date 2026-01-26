@@ -1,0 +1,13 @@
+
+
+<angular-slickgrid #slickgrid
+                   (onAngularGridCreated)="angularGridReady($event)"
+                   [columnDefinitions]="columnas"
+                   [dataset]="data"
+                   [gridOptions]="gridConfig"
+                   class="table-responsive"
+                   gridId="grid1"
+                   style="display:flex; flex-direction:row;"
+
+>
+</angular-slickgrid>

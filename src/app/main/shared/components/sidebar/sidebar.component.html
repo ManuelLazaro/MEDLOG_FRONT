@@ -1,0 +1,23 @@
+<div class="xl:flex bg-white flex dark:bg-gray-800 h-full w-60 "
+  [ngClass]="getShow() ? 'mostrarsidebar':'ocultarsidebar'" style="z-index: -1;">
+  <div class="flex  flex-col sm:flex-row sm:justify-around   bg-white " [ngClass]="getShow() ? 'sidebar':'ocultar'">
+    <div class=" bg-white h-screen  w-60 xl:w-60 fixed ">
+      <div class="flex flex-col items-center justify-center mx-6 mt-20 titledashboard ">
+        <img class="pb-2" src="assets/MEDLOG.png" width="300" height="100%" (click)="goHome()"
+          style="cursor:pointer;" />
+        <span>{{user?.role == 'ROLE_ADMIN' ? 'ADMINISTRADOR' : user?.role}}</span>
+
+      </div>
+      <nav class="mt-6 px-2 ">
+
+
+        <dazzle-menu-item class="w-full" (click)="goScroll(item)" *ngFor="let item of menuItem"
+          [properties]="item"></dazzle-menu-item>
+
+
+
+
+      </nav>
+    </div>
+  </div>
+</div>

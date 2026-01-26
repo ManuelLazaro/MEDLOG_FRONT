@@ -1,0 +1,100 @@
+.wraper {
+  font-family: "72", Arial, Helvetica, sans-serif;
+  box-shadow: 0 0 0 0.0625rem rgb(0 0 0 / 10%), 0 0.125rem 0.5rem 0 rgb(0 0 0 / 10%);
+}
+.exclamtion {
+  font-size: 20px;
+}
+.normal {
+  font-size: 16px;
+  display: none;
+  visibility: hidden;
+}
+.bottom {
+
+  justify-content: center;
+}
+
+
+.card {
+  background: white;
+  border-radius: 4px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.card-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.icon-container {
+  background-color: #ebf3ff;
+  padding: 8px;
+  border-radius: 4px;
+}
+
+.icon {
+  width: 20px;
+  height: 20px;
+  color: #0854a0;
+}
+
+.title {
+  color: #1c1e21;
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.subtitle {
+  color: #6b7280;
+  font-size: 14px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  background-color: #f8f9fa;
+  color: #374151;
+  font-weight: 600;
+  font-size: 14px;
+  text-align: left;
+  padding: 12px 20px;
+}
+
+td {
+  padding: 12px 20px;
+  color: #374151;
+  font-size: 14px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+tr:hover {
+  background-color: #f0f7ff;
+}
+
+.count-badge {
+  background-color: #ebf3ff;
+  color: #0854a0;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-weight: 500;
+  display: inline-block;
+  min-width: 40px;
+  text-align: center;
+}
+
+.align-right {
+  text-align: right;
+}

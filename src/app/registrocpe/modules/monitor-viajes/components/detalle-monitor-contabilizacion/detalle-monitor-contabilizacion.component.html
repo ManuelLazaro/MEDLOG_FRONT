@@ -1,0 +1,891 @@
+<!-- Interfaz Empresarial: Contabilizar Entrega a Rendir -->
+<!-- Diseño basado en SAP Fiori List Report + Object Page (Horizon Theme) -->
+<div class="fiori-page" [class.fiori-compact]="modoCompacto" (click)="closeAllDropdowns()">
+
+  <!-- ========================================================================
+       OBJECT PAGE HEADER - Resumen de la Rendición
+       Patrón: SAP Fiori Object Page header con KPIs
+       ======================================================================== -->
+  <header class="fiori-object-header" *ngIf="mostrarHeader">
+    <div class="fiori-header-content">
+      <!-- Título principal del objeto -->
+
+
+
+      <!-- Estado del documento -->
+      <div class="fiori-header-status">
+        <span class="fiori-status-badge" [class.fiori-status-success]="formularioValido"
+          [class.fiori-status-error]="!formularioValido" role="status"
+          [attr.aria-label]="formularioValido ? 'Documento válido' : 'Documento incompleto'">
+          <span class="fiori-status-icon" aria-hidden="true">{{formularioValido ? '✓' : '⚠'}}</span>
+          <span class="fiori-status-text">{{formularioValido ? 'Listo' : 'Faltar Completar Datos'}}</span>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       OBJECT PAGE CONTENT - Secciones colapsables
+       ======================================================================== -->
+  <main class="fiori-page-content" [ngStyle]="{maxWidth:(this.heightParent-10)+'px'}">
+    <!-- SECCIÓN: Parámetros de Rendición (I_HEADER_REND) -->
+    <section class="fiori-section">
+      <header class="fiori-section-header">
+        <h2 class="fiori-section-title">
+          <span class="fiori-icon" aria-hidden="true">📋</span>
+          Información General
+        </h2>
+        <span class="fiori-badge fiori-badge-critical" role="status">Obligatorio</span>
+      </header>
+
+      <div class="fiori-section-content">
+        <div class="fiori-form-grid">
+          <!-- Fila única con todos los campos -->
+          <div class="fiori-form-field fiori-field-required">
+            <label for="ercodigo" class="fiori-label">
+              ID
+              <span class="fiori-required" aria-label="obligatorio">*</span>
+            </label>
+            <input type="text" id="ercodigo" class="fiori-input" [(ngModel)]="documento.numeroDocumentoRef"
+              maxlength="12" placeholder="Máx. 12 caracteres" (blur)="actualizarEstadoFormulario()" [readonly]="true"
+              [class.fiori-input-error]="!documento.numeroDocumentoRef"
+              [attr.aria-invalid]="!documento.numeroDocumentoRef" aria-describedby="ercodigo-help">
+            <small id="ercodigo-help" class="fiori-field-help">Código único de la rendición empresarial</small>
+          </div>
+
+          <div class="fiori-form-field fiori-field-required">
+            <label for="partner" class="fiori-label">
+              Codigo Solicitante
+              <span class="fiori-required" aria-label="obligatorio">*</span>
+            </label>
+            <input type="text" id="partner" class="fiori-input" [(ngModel)]="documento.dni" maxlength="10"
+              placeholder="Máx. 10 caracteres" (blur)="actualizarEstadoFormulario()" [readonly]="true"
+              [class.fiori-input-error]="!documento.dni" [attr.aria-invalid]="!documento.dni">
+          </div>
+
+          <div class="fiori-form-field fiori-field-required">
+            <label for="compCode" class="fiori-label">
+              Sociedad
+              <span class="fiori-required" aria-label="obligatorio">*</span>
+            </label>
+            <input type="text" id="compCode" class="fiori-input" [(ngModel)]="documento.sociedad" maxlength="4"
+              [readonly]="true" (blur)="actualizarEstadoFormulario()">
+          </div>
+
+          <div class="fiori-form-field">
+            <label for="zuonr" class="fiori-label">N° Solicitud</label>
+            <input type="text" id="zuonr" class="fiori-input" [(ngModel)]="documento.campoDocSAP" maxlength="18"
+              placeholder="Máx. 18 caracteres" [readonly]="true" (blur)="actualizarEstadoFormulario()">
+          </div>
+
+          <!-- Campo Ejercicio - Solo se muestra si hay N° Solicitud -->
+          <div class="fiori-form-field" *ngIf="mostrarEjercicio">
+            <label for="ejercicio" class="fiori-label">Ejercicio</label>
+            <input type="text" id="ejercicio" class="fiori-input" [(ngModel)]="ejercicio" maxlength="18"
+              placeholder="Máx. 18 caracteres" [readonly]="true" (blur)="actualizarEstadoFormulario()">
+          </div>
+
+          <!-- Campo Fecha Contabilización -->
+          <div class="fiori-form-field">
+            <label for="fechaContab" class="fiori-label">F. Contab.</label>
+            <input type="date" id="fechaContab" class="fiori-input" [(ngModel)]="fechaContabilizacionGeneral"
+              [readonly]="soloLectura || estadoContabilizado" (input)="onFechaContabilizacionGeneralChange()">
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    @if(detalleapi.reembolsos !=undefined){
+    @if (detalleapi.reembolsos.length > 0) {
+
+
+
+    <section class="fiori-section " style="max-width:700px">
+      <header class="fiori-section-header">
+        <h2 class="fiori-section-title">
+          <span class="fiori-icon" aria-hidden="true">💰</span>
+          Datos de Reembolso
+        </h2>
+      </header>
+
+
+
+
+      <div class="fiori-table-container" *ngIf="detalleapi.reembolsos.length > 0">
+        <div class="fiori-table-wrapper">
+          <table class="fiori-table fiori-table-compact" role="table" aria-label="Datos de devolución">
+            <thead>
+              <tr>
+
+                <th scope="col" class="fiori-th-devolucion-date ">Importe de Reembolso</th>
+
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let fila of detalleapi.reembolsos; let i = index" class="fiori-table-row">
+
+                <!-- Importe Devolución -->
+                <td class="fiori-td-devolucion-amount">
+                  <input type="number" class="fiori-input fiori-input-inline numeros" [(ngModel)]="fila.amntdoccur"
+                    step="0.01" min="0" placeholder="0.00" (blur)="actualizarEstadoFormulario()" [readonly]="true"
+                    style="width: 120px;">
+                </td>
+
+
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+
+      <!-- Estado vacío -->
+      <div class="fiori-empty-state" *ngIf="filasTabla.length === 0" role="status">
+        <div class="fiori-empty-icon" aria-hidden="true">💰</div>
+        <div class="fiori-empty-title">No hay datos de devolución</div>
+        <div class="fiori-empty-text">Los datos se cargarán automáticamente desde los comprobantes</div>
+      </div>
+    </section>
+    }
+    }
+
+    @if (detalleapi.devoluciones.length > 0) {
+
+
+
+    <section class="fiori-section " style="max-width:700px">
+      <header class="fiori-section-header">
+        <h2 class="fiori-section-title">
+          <span class="fiori-icon" aria-hidden="true">💰</span>
+          Datos de Devolución
+        </h2>
+      </header>
+
+      <!-- Tabla de devoluciones -->
+
+
+      <div class="fiori-table-container" *ngIf="detalleapi.devoluciones.length > 0">
+        <div class="fiori-table-wrapper">
+          <table class="fiori-table fiori-table-compact" role="table" aria-label="Datos de devolución">
+            <thead>
+              <tr>
+                <th scope="col" class="fiori-th-devolucion-narrow w-1/8">#</th>
+                <th scope="col" class="fiori-th-narrow">Voucher</th>
+                <th scope="col" class="fiori-th-devolucion-date">Fecha de Contabilización</th>
+                <th scope="col" class="fiori-th-devolucion-date">Fecha de Documento</th>
+                <th scope="col" class="fiori-th-devolucion-date " style="max-width: 70px">Cuenta Bancaria</th>
+                <th scope="col" class="fiori-th-devolucion-date ">Importe de Devolución</th>
+
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let fila of detalleapi.devoluciones; let i = index" class="fiori-table-row">
+                <!-- Número de fila -->
+                <td class="fiori-td-devolucion-narrow">{{i + 1}}</td>
+                <td class="fiori-td-narrow">
+                  <i (click)="abrirPestanaDevolucion(fila.url)" class="fas fa-file-pdf ml-2 text-red-600"
+                    title="Voucher"></i>
+                </td>
+                <td class="fiori-td-devolucion-date">
+                  <input type="date" class="fiori-input fiori-input-inline" [(ngModel)]="fila.fechacontabilizacion"
+                    [readonly]="soloLectura || estadoContabilizado" (blur)="actualizarEstadoFormulario()"
+                    style="width: 150px;">
+                </td>
+
+
+                <td class="fiori-td-devolucion-date">
+                  <input type="date" class="fiori-input fiori-input-inline" [(ngModel)]="fila.fechadocumento"
+                    [readonly]="soloLectura || estadoContabilizado" (blur)="actualizarEstadoFormulario()"
+                    style="width: 150px;">
+                </td>
+
+                <!-- Cuenta Bancaria con búsqueda -->
+                <td class="fiori-td-devolucion-account">
+                  <div class="searchable-select-wrapper" (click)="$event.stopPropagation()">
+                    <button type="button" class="fiori-select fiori-select-inline searchable-select-button"
+                      [disabled]="soloLectura || estadoContabilizado" style="min-width: 200px;"
+                      [attr.data-dropdown-id]="'cuentaBancariaDev_' + i"
+                      (click)="toggleDropdown('cuentaBancariaDev_' + i, configuracion.cuentas_bancarias || [])">
+                      {{getDisplayText(fila.glaccount, configuracion.cuentas_bancarias)}}
+                      <span class="dropdown-arrow">▼</span>
+                    </button>
+                    <div class="searchable-dropdown" *ngIf="isDropdownOpen('cuentaBancariaDev_' + i)"
+                      [attr.data-dropdown-content]="'cuentaBancariaDev_' + i">
+                      <input type="text" class="searchable-input" placeholder="Buscar cuenta bancaria..."
+                        [(ngModel)]="searchableDropdowns['cuentaBancariaDev_' + i].searchText"
+                        (input)="filterOptions('cuentaBancariaDev_' + i, configuracion.cuentas_bancarias || [])"
+                        (click)="$event.stopPropagation()">
+                      <div class="searchable-options">
+                        <div class="searchable-option"
+                          (click)="selectOption('cuentaBancariaDev_' + i, '', fila, 'glaccount')">-- Seleccionar --
+                        </div>
+                        <div class="searchable-option"
+                          *ngFor="let value of getFilteredOptions('cuentaBancariaDev_' + i)"
+                          (click)="selectOption('cuentaBancariaDev_' + i, value.value, fila, 'glaccount')">
+                          {{value.value}} - {{value.label}}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </td>
+
+                <!-- Importe Devolución -->
+                <td class="fiori-td-devolucion-amount">
+                  <input type="number" class="fiori-input fiori-input-inline numeros" [(ngModel)]="fila.amntdoccur"
+                    step="0.01" min="0" placeholder="0.00" (blur)="actualizarEstadoFormulario()"
+                    [readonly]="soloLectura || estadoContabilizado" style="width: 120px;">
+                </td>
+
+
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+
+      <!-- Estado vacío -->
+      <div class="fiori-empty-state" *ngIf="filasTabla.length === 0" role="status">
+        <div class="fiori-empty-icon" aria-hidden="true">💰</div>
+        <div class="fiori-empty-title">No hay datos de devolución</div>
+        <div class="fiori-empty-text">Los datos se cargarán automáticamente desde los comprobantes</div>
+      </div>
+    </section>
+    }
+
+    <!-- ========================================================================
+         LIST REPORT: Comprobantes y Posiciones Unificados
+         Patrón: Tabla única con datos de cabecera y posiciones en la misma fila
+         ======================================================================== -->
+    <section class="fiori-section">
+      <header class="fiori-section-header">
+        <h2 class="fiori-section-title">
+          <span class="fiori-icon" aria-hidden="true">📦</span>
+          Comprobantes
+        </h2>
+      </header>
+
+
+
+      <!-- Tabla unificada de comprobantes y posiciones -->
+      <div class="fiori-table-container" *ngIf="filasTabla.length > 0">
+        <div class="fiori-table-wrapper">
+          <table class="fiori-table fiori-table-compact" role="table" aria-label="Posiciones contables">
+            <thead>
+              <tr>
+                <th scope="col" class="fiori-th-narrow">#</th>
+                <th scope="col" class="fiori-th-narrow">SUNAT</th>
+                <th *ngIf="detalleapi.header_rendicion.ercodigo.includes('REE')" scope="col" class="fiori-th-action">
+                  Acción</th>
+                <th scope="col" class="fiori-th-code">Comprobante</th>
+
+                <th scope="col" class="fiori-th-narrow">PDF</th>
+                <th scope="col" class="fiori-th-code">Tipo de Documento</th>
+                <th scope="col" class="fiori-th-code">RUC</th>
+
+                <th scope="col" class="fiori-th-code">Razon Social</th>
+                <th scope="col" class="fiori-th-date">F. Emision. </th>
+                <th scope="col" class="fiori-th-date">F. Contab. *</th>
+                <th scope="col" class="fiori-th-date">Tipo Retencion</th>
+                <th scope="col" class="fiori-th-date">Indicador Retencion</th>
+
+                <th scope="col" class="fiori-th-number">T. Cambio</th>
+                <th scope="col" class="fiori-th-select">Clase Doc. *</th>
+                <th scope="col" class="fiori-th-select">Ind. IVA</th>
+                <th scope="col" class="fiori-th-desc">Texto Cab. *</th>
+                <th scope="col" class="fiori-th-select">Moneda</th>
+                <th scope="col" class="fiori-th-amount">IGV</th>
+                <th scope="col" class="fiori-th-amount">Importe Total</th>
+                <!-- SECCIÓN DE NO GRAVADA - Solo mostrar si hay registros con no_gravada > 0 -->
+                <th scope="col" class="fiori-th-no-gravada" *ngIf="tieneNoGravada">Servicios</th>
+                <th scope="col" class="fiori-th-no-gravada-select" *ngIf="tieneNoGravada">Ind. IVA Servicios</th>
+                <!-- FIN SECCIÓN DE NO GRAVADA -->
+                <th scope="col" class="fiori-th-pos-narrow">#Pos</th>
+                <th scope="col" class="fiori-th-pos-amount">Importe *</th>
+                <th scope="col" class="fiori-th-pos-account">Cuenta Mayor</th>
+                <th scope="col" class="fiori-th-pos-code">C. Costo</th>
+                <th scope="col" class="fiori-th-pos-code">Orden</th>
+                <th scope="col" class="fiori-th-pos-code">PEP</th>
+                <th scope="col" class="fiori-th-pos-select">IVA</th>
+                <th scope="col" class="fiori-th-pos-date">F. Base</th>
+                <th scope="col" class="fiori-th-pos-select">Vía Pago</th>
+
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let fila of filasTabla; let i = index" class="fiori-table-row"
+                [class.fiori-row-error]="fila.importePosicion <= 0">
+
+                <td class="fiori-td-narrow">{{fila.numeroFila}}</td>
+
+                <!-- SUNAT Validation Status Icon -->
+                <td class="sunat-status-cell">
+                  <i *ngIf="fila.validacionSunat === 'OK'" class="fas fa-check-circle sunat-icon valid"
+                    title="Validado por SUNAT"></i>
+                  <i *ngIf="fila.validacionSunat === 'ERROR'" class="fas fa-minus-circle sunat-icon rejected"
+                    title="Rechazado por SUNAT"></i>
+                  <i *ngIf="!fila.validacionSunat || fila.validacionSunat !== 'OK' && fila.validacionSunat !== 'ERROR'"
+                    class="fas fa-hourglass-half sunat-icon pending" title="Pendiente"></i>
+                </td>
+
+                <td *ngIf="detalleapi.header_rendicion.ercodigo.includes('REE')" class="fiori-td-action">
+                  <button type="button" class="fiori-button-reject" (click)="abrirModalRechazo(fila)"
+                    [disabled]="soloLectura || estadoContabilizado" title="Rechazar comprobante">
+                    <i class="fas fa-minus-circle"></i>
+                  </button>
+                </td>
+
+                <td class="fiori-td-desc">
+                  <input type="text" [id]="'numeroDocumento_' + i" class="fiori-input fiori-input-inline"
+                    [(ngModel)]="fila.numeroDocumento" (blur)="actualizarEstadoFormulario()"
+                    [readonly]="soloLectura || estadoContabilizado" [class.fiori-input-error]="!fila.numeroDocumento"
+                    [attr.aria-invalid]="!fila.numeroDocumento">
+                </td>
+                <td class="fiori-td-narrow">
+                  <i (click)="abrirPestana(fila)" class="fas fa-file-pdf ml-2 text-red-600" title="PDF"></i>
+                </td>
+
+                <td class="fiori-td-desc">
+                  <select [id]="'tipoDocumento_' + i" class="fiori-select fiori-input-inline"
+                    [(ngModel)]="fila.tipoDocumento" (change)="actualizarEstadoFormulario()"
+                    [disabled]="soloLectura || estadoContabilizado" [class.fiori-input-error]="!fila.tipoDocumento"
+                    [attr.aria-invalid]="!fila.tipoDocumento">
+
+                    <option value="" disabled selected>Seleccione tipo de documento</option>
+                    <option value="01">01 - Factura</option>
+                    <option value="02">02 - Recibo por honorarios</option>
+                    <option value="03">03 - Boleta de venta</option>
+                    <option value="00">00 - Otros documentos</option>
+                  </select>
+                </td>
+
+
+
+                <td class="fiori-td-desc">
+                  <input type="text" [id]="'rucProveedor_' + i" class="fiori-input fiori-input-inline"
+                    [(ngModel)]="fila.rucProveedor" (blur)="actualizarEstadoFormulario()"
+                    [readonly]="soloLectura || estadoContabilizado" [class.fiori-input-error]="!fila.rucProveedor"
+                    [attr.aria-invalid]="!fila.rucProveedor">
+                </td>
+
+
+
+                <td class="fiori-td-code">
+                  <span class="fiori-code-badge">{{fila.nombreProveedor}}</span>
+                </td>
+
+
+
+
+                <td class="fiori-td-code">
+
+                  <input type="date" [id]="'fechaDocumento' + i" class="fiori-input fiori-input-inline"
+                    [(ngModel)]="fila.fechaDocumento" (blur)="actualizarEstadoFormulario()" [readonly]="true"
+                    [class.fiori-input-error]="!fila.fechaDocumento" [attr.aria-invalid]="!fila.fechaDocumento">
+
+
+                </td>
+
+                <td class="fiori-td-date">
+                  <input type="date" [id]="'fechaContab_' + i" class="fiori-input fiori-input-inline"
+                    [(ngModel)]="fila.fechaContabilizacion" (input)="onFechaContabilizacionChange(fila)"
+                    [readonly]="soloLectura || estadoContabilizado"
+                    [class.fiori-input-error]="!fila.fechaContabilizacion"
+                    [attr.aria-invalid]="!fila.fechaContabilizacion">
+                </td>
+
+                <!-- Tipo Retención con búsqueda -->
+                <td class="fiori-td-date">
+                  <div class="searchable-select-wrapper" (click)="$event.stopPropagation()">
+                    <button type="button" class="fiori-select fiori-select-inline searchable-select-button"
+                      [disabled]="soloLectura || estadoContabilizado" [attr.data-dropdown-id]="'tipoRetencion_' + i"
+                      (click)="toggleDropdown('tipoRetencion_' + i, configuracion.tipos_retencion)">
+                      {{getDisplayText(fila.tipoRetencion, configuracion.tipos_retencion)}}
+                      <span class="dropdown-arrow">▼</span>
+                    </button>
+                    <div class="searchable-dropdown" *ngIf="isDropdownOpen('tipoRetencion_' + i)"
+                      [attr.data-dropdown-content]="'tipoRetencion_' + i">
+                      <input type="text" class="searchable-input" placeholder="Buscar..."
+                        [(ngModel)]="searchableDropdowns['tipoRetencion_' + i].searchText"
+                        (input)="filterOptions('tipoRetencion_' + i, configuracion.tipos_retencion)"
+                        (click)="$event.stopPropagation()">
+                      <div class="searchable-options">
+                        <div class="searchable-option"
+                          (click)="selectOption('tipoRetencion_' + i, '', fila, 'tipoRetencion')">--</div>
+                        <div class="searchable-option" *ngFor="let value of getFilteredOptions('tipoRetencion_' + i)"
+                          (click)="selectOption('tipoRetencion_' + i, value.value, fila, 'tipoRetencion')">
+                          {{value.value}} - {{value.label}}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </td>
+
+                <!-- Indicador Retención con búsqueda -->
+                <td class="fiori-td-date">
+                  <div class="searchable-select-wrapper" (click)="$event.stopPropagation()">
+                    <button type="button" class="fiori-select fiori-select-inline searchable-select-button"
+                      [disabled]="soloLectura || estadoContabilizado"
+                      [attr.data-dropdown-id]="'indicadorRetencion_' + i"
+                      (click)="toggleDropdown('indicadorRetencion_' + i, getCodigosRetencionFiltrados(fila))">
+                      {{getDisplayText(fila.indicadorRetencion, configuracion.codigos_retencion)}}
+                      <span class="dropdown-arrow">▼</span>
+                    </button>
+                    <div class="searchable-dropdown" *ngIf="isDropdownOpen('indicadorRetencion_' + i)"
+                      [attr.data-dropdown-content]="'indicadorRetencion_' + i">
+                      <input type="text" class="searchable-input" placeholder="Buscar..."
+                        [(ngModel)]="searchableDropdowns['indicadorRetencion_' + i].searchText"
+                        (input)="filterOptions('indicadorRetencion_' + i, getCodigosRetencionFiltrados(fila))"
+                        (click)="$event.stopPropagation()">
+                      <div class="searchable-options">
+                        <div class="searchable-option"
+                          (click)="selectOption('indicadorRetencion_' + i, '', fila, 'indicadorRetencion')">--</div>
+                        <div class="searchable-option"
+                          *ngFor="let value of getFilteredOptions('indicadorRetencion_' + i)"
+                          (click)="selectOption('indicadorRetencion_' + i, value.value, fila, 'indicadorRetencion')">
+                          {{value.value}} - {{value.label}}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </td>
+
+
+
+
+                <td class="fiori-td-number">
+                  <input type="number" [id]="'tipoCambio_' + i" class="fiori-input fiori-input-inline"
+                    [(ngModel)]="fila.tipoCambio" step="0.0001" min="0" placeholder="0.0000"
+                    (blur)="actualizarEstadoFormulario()" [readonly]="soloLectura || estadoContabilizado"
+                    style="width: 90px;">
+                </td>
+
+                <!-- Clase Documento con búsqueda -->
+                <td class="fiori-td-select">
+                  <div class="searchable-select-wrapper" (click)="$event.stopPropagation()">
+                    <button type="button" class="fiori-select fiori-select-inline searchable-select-button"
+                      [disabled]="soloLectura || estadoContabilizado" [class.fiori-input-error]="!fila.claseDocumento"
+                      [attr.data-dropdown-id]="'claseDoc_' + i"
+                      (click)="toggleDropdown('claseDoc_' + i, configuracion.clase_documento)">
+                      {{getDisplayText(fila.claseDocumento, configuracion.clase_documento)}}
+                      <span class="dropdown-arrow">▼</span>
+                    </button>
+                    <div class="searchable-dropdown" *ngIf="isDropdownOpen('claseDoc_' + i)"
+                      [attr.data-dropdown-content]="'claseDoc_' + i">
+                      <input type="text" class="searchable-input" placeholder="Buscar..."
+                        [(ngModel)]="searchableDropdowns['claseDoc_' + i].searchText"
+                        (input)="filterOptions('claseDoc_' + i, configuracion.clase_documento)"
+                        (click)="$event.stopPropagation()">
+                      <div class="searchable-options">
+                        <div class="searchable-option"
+                          (click)="selectOption('claseDoc_' + i, '', fila, 'claseDocumento')">--</div>
+                        <div class="searchable-option" *ngFor="let value of getFilteredOptions('claseDoc_' + i)"
+                          (click)="selectOption('claseDoc_' + i, value.value, fila, 'claseDocumento')">
+                          {{value.value}} - {{value.label}}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </td>
+
+                <!-- Indicador IVA Cabecera con búsqueda -->
+                <td class="fiori-td-select">
+                  <div class="searchable-select-wrapper" (click)="$event.stopPropagation()">
+                    <button type="button" class="fiori-select fiori-select-inline searchable-select-button"
+                      [disabled]="soloLectura || estadoContabilizado" [attr.data-dropdown-id]="'indicadorIvaCab_' + i"
+                      (click)="toggleDropdown('indicadorIvaCab_' + i, configuracion.indicadores_iva)">
+                      {{getDisplayText(fila.indicadorIvaCabecera, configuracion.indicadores_iva)}}
+                      <span class="dropdown-arrow">▼</span>
+                    </button>
+                    <div class="searchable-dropdown" *ngIf="isDropdownOpen('indicadorIvaCab_' + i)"
+                      [attr.data-dropdown-content]="'indicadorIvaCab_' + i">
+                      <input type="text" class="searchable-input" placeholder="Buscar..."
+                        [(ngModel)]="searchableDropdowns['indicadorIvaCab_' + i].searchText"
+                        (input)="filterOptions('indicadorIvaCab_' + i, configuracion.indicadores_iva)"
+                        (click)="$event.stopPropagation()">
+                      <div class="searchable-options">
+                        <div class="searchable-option"
+                          (click)="selectOption('indicadorIvaCab_' + i, '', fila, 'indicadorIvaCabecera')">--</div>
+                        <div class="searchable-option" *ngFor="let value of getFilteredOptions('indicadorIvaCab_' + i)"
+                          (click)="selectOption('indicadorIvaCab_' + i, value.value, fila, 'indicadorIvaCabecera')">
+                          {{value.value}} - {{value.label}}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </td>
+
+                <td class="fiori-td-desc">
+                  <input type="text" [id]="'textoCab_' + i" class="fiori-input fiori-input-inline"
+                    [(ngModel)]="fila.textoCabecera" maxlength="45" placeholder="Máx. 45 caracteres"
+                    (blur)="actualizarEstadoFormulario()" [readonly]="soloLectura || estadoContabilizado"
+                    [class.fiori-input-error]="!fila.textoCabecera" [attr.aria-invalid]="!fila.textoCabecera">
+                </td>
+
+
+
+                <td class="fiori-td-select">
+                  <div class="searchable-select-wrapper" (click)="$event.stopPropagation()">
+                    <button type="button" class="fiori-select fiori-select-inline searchable-select-button"
+                      [disabled]="true" [attr.data-dropdown-id]="'moneda_' + i"
+                      (click)="toggleDropdown('moneda_' + i, [{value: 'PEN', label: 'Soles'}, {value: 'USD', label: 'Dólares'}, {value: 'EUR', label: 'Euros'}])">
+                      {{fila.moneda || '--'}}
+                      <span class="dropdown-arrow">▼</span>
+                    </button>
+                    <div class="searchable-dropdown" *ngIf="isDropdownOpen('moneda_' + i)"
+                      [attr.data-dropdown-content]="'moneda_' + i">
+                      <input type="text" class="searchable-input" placeholder="Buscar..."
+                        [(ngModel)]="searchableDropdowns['moneda_' + i].searchText"
+                        (input)="filterOptions('moneda_' + i, [{value: 'PEN', label: 'Soles'}, {value: 'USD', label: 'Dólares'}, {value: 'EUR', label: 'Euros'}])"
+                        (click)="$event.stopPropagation()">
+                      <div class="searchable-options">
+                        <div class="searchable-option" (click)="selectOption('moneda_' + i, 'PEN', fila, 'moneda')">PEN
+                        </div>
+                        <div class="searchable-option" (click)="selectOption('moneda_' + i, 'USD', fila, 'moneda')">USD
+                        </div>
+                        <div class="searchable-option" (click)="selectOption('moneda_' + i, 'EUR', fila, 'moneda')">EUR
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </td>
+
+                <td class="fiori-td-code ">
+                  <input type="text" [id]="'importeImpuesto_' + i" class="fiori-input fiori-input-inline numeros"
+                    [(ngModel)]="fila.importeImpuesto" (blur)="actualizarEstadoFormulario()"
+                    [class.fiori-input-error]="!fila.fechaContabilizacion"
+                    [attr.aria-invalid]="!fila.fechaContabilizacion">
+
+                </td>
+
+
+
+                <td class="fiori-td-amount  gap-x-2">
+                  <input type="text" [id]="'importeTotal' + i" class="fiori-input fiori-input-inline numeros"
+                    [(ngModel)]="fila.importeTotal" (blur)="actualizarEstadoFormulario()"
+                    [class.fiori-input-error]="!fila.fechaContabilizacion"
+                    [attr.aria-invalid]="!fila.fechaContabilizacion">
+                </td>
+
+                <!-- SECCIÓN DE NO GRAVADA -->
+                <!-- No Gravada -->
+                <td class="fiori-td-no-gravada" *ngIf="tieneNoGravada">
+                  <input type="number" [id]="'noGravada_' + i" class="fiori-input fiori-input-inline numeros"
+                    [(ngModel)]="fila.no_gravada" step="0.01" min="0" placeholder="0.00"
+                    (blur)="actualizarEstadoFormulario()" [readonly]="soloLectura || estadoContabilizado"
+                    style="width: 100px;">
+                </td>
+
+                <!-- Indicador IVA No Gravada con búsqueda -->
+                <td class="fiori-td-no-gravada-select" *ngIf="tieneNoGravada">
+                  <div class="searchable-select-wrapper" (click)="$event.stopPropagation()">
+                    <button type="button" class="fiori-select fiori-select-inline searchable-select-button"
+                      [disabled]="soloLectura || estadoContabilizado" style="width: 100px;"
+                      [attr.data-dropdown-id]="'indicadorIvaNoGravada_' + i"
+                      (click)="toggleDropdown('indicadorIvaNoGravada_' + i, configuracion.indicadores_iva)">
+                      {{getDisplayText(fila.indicadorIvaNoGravada, configuracion.indicadores_iva)}}
+                      <span class="dropdown-arrow">▼</span>
+                    </button>
+                    <div class="searchable-dropdown" *ngIf="isDropdownOpen('indicadorIvaNoGravada_' + i)"
+                      [attr.data-dropdown-content]="'indicadorIvaNoGravada_' + i">
+                      <input type="text" class="searchable-input" placeholder="Buscar..."
+                        [(ngModel)]="searchableDropdowns['indicadorIvaNoGravada_' + i].searchText"
+                        (input)="filterOptions('indicadorIvaNoGravada_' + i, configuracion.indicadores_iva)"
+                        (click)="$event.stopPropagation()">
+                      <div class="searchable-options">
+                        <div class="searchable-option"
+                          (click)="selectOption('indicadorIvaNoGravada_' + i, '', fila, 'indicadorIvaNoGravada')">--
+                        </div>
+                        <div class="searchable-option"
+                          *ngFor="let value of getFilteredOptions('indicadorIvaNoGravada_' + i)"
+                          (click)="selectOption('indicadorIvaNoGravada_' + i, value.value, fila, 'indicadorIvaNoGravada')">
+                          {{value.value}} - {{value.label}}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </td>
+                <!-- FIN SECCIÓN DE NO GRAVADA -->
+
+                <!-- DATOS DE POSICIÓN -->
+                <td class="fiori-td-pos-narrow">{{fila.numeroPosicion}}</td>
+
+                <td class="fiori-td-pos-amount">
+                  <input type="number" class="fiori-input fiori-input-inline" [(ngModel)]="fila.importePosicion"
+                    step="0.01" min="0" placeholder="0.00" (blur)="validarImporteFila(i)" [readonly]="true"
+                    [class.fiori-input-error]="fila.importePosicion <= 0"
+                    [attr.aria-invalid]="fila.importePosicion <= 0" style="width: 100px;">
+                </td>
+
+                <!-- Cuenta Mayor con búsqueda -->
+                <td class="fiori-td-pos-account">
+                  <div class="searchable-select-wrapper" (click)="$event.stopPropagation()">
+                    <button type="button" class="fiori-select fiori-select-inline searchable-select-button"
+                      [disabled]="soloLectura || estadoContabilizado" style="min-width: 120px;"
+                      [attr.data-dropdown-id]="'cuentaMayor_' + i"
+                      (click)="toggleDropdown('cuentaMayor_' + i, configuracion.cuenta_mayor)">
+                      {{getDisplayText(fila.cuentaMayor, configuracion.cuenta_mayor)}}
+                      <span class="dropdown-arrow">▼</span>
+                    </button>
+                    <div class="searchable-dropdown" *ngIf="isDropdownOpen('cuentaMayor_' + i)"
+                      [attr.data-dropdown-content]="'cuentaMayor_' + i">
+                      <input type="text" class="searchable-input" placeholder="Buscar..."
+                        [(ngModel)]="searchableDropdowns['cuentaMayor_' + i].searchText"
+                        (input)="filterOptions('cuentaMayor_' + i, configuracion.cuenta_mayor)"
+                        (click)="$event.stopPropagation()">
+                      <div class="searchable-options">
+                        <div class="searchable-option"
+                          (click)="selectOption('cuentaMayor_' + i, '', fila, 'cuentaMayor')">--</div>
+                        <div class="searchable-option" *ngFor="let value of getFilteredOptions('cuentaMayor_' + i)"
+                          (click)="selectOption('cuentaMayor_' + i, value.value, fila, 'cuentaMayor')">
+                          {{value.value}} - {{value.label}}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </td>
+
+                <!-- Centro Costo con búsqueda -->
+                <td class="fiori-td-pos-code">
+                  <div class="searchable-select-wrapper" (click)="$event.stopPropagation()">
+                    <button type="button" class="fiori-select fiori-select-inline searchable-select-button"
+                      [disabled]="soloLectura || estadoContabilizado" style="min-width: 100px;"
+                      [attr.data-dropdown-id]="'centroCosto_' + i"
+                      (click)="toggleDropdown('centroCosto_' + i, configuracion.centro_costo)">
+                      {{getDisplayText(fila.centroCosto, configuracion.centro_costo)}}
+                      <span class="dropdown-arrow">▼</span>
+                    </button>
+                    <div class="searchable-dropdown" *ngIf="isDropdownOpen('centroCosto_' + i)"
+                      [attr.data-dropdown-content]="'centroCosto_' + i">
+                      <input type="text" class="searchable-input" placeholder="Buscar..."
+                        [(ngModel)]="searchableDropdowns['centroCosto_' + i].searchText"
+                        (input)="filterOptions('centroCosto_' + i, configuracion.centro_costo)"
+                        (click)="$event.stopPropagation()">
+                      <div class="searchable-options">
+                        <div class="searchable-option"
+                          (click)="selectOption('centroCosto_' + i, '', fila, 'centroCosto')">--</div>
+                        <div class="searchable-option" *ngFor="let value of getFilteredOptions('centroCosto_' + i)"
+                          (click)="selectOption('centroCosto_' + i, value.value, fila, 'centroCosto')">
+                          {{value.value}} - {{value.label}}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </td>
+
+                <!-- Orden con búsqueda -->
+                <td class="fiori-td-pos-code">
+                  <div class="searchable-select-wrapper" (click)="$event.stopPropagation()">
+                    <button type="button" class="fiori-select fiori-select-inline searchable-select-button"
+                      [disabled]="soloLectura || estadoContabilizado" style="min-width: 100px;"
+                      [attr.data-dropdown-id]="'orden_' + i"
+                      (click)="toggleDropdown('orden_' + i, configuracion.orden)">
+                      {{getDisplayText(fila.orden, configuracion.orden)}}
+                      <span class="dropdown-arrow">▼</span>
+                    </button>
+                    <div class="searchable-dropdown" *ngIf="isDropdownOpen('orden_' + i)"
+                      [attr.data-dropdown-content]="'orden_' + i">
+                      <input type="text" class="searchable-input" placeholder="Buscar..."
+                        [(ngModel)]="searchableDropdowns['orden_' + i].searchText"
+                        (input)="filterOptions('orden_' + i, configuracion.orden)" (click)="$event.stopPropagation()">
+                      <div class="searchable-options">
+                        <div class="searchable-option" (click)="selectOption('orden_' + i, '', fila, 'orden')">--</div>
+                        <div class="searchable-option" *ngFor="let value of getFilteredOptions('orden_' + i)"
+                          (click)="selectOption('orden_' + i, value.value, fila, 'orden')">
+                          {{value.value}} - {{value.label}}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </td>
+
+                <!-- Elemento PEP con búsqueda -->
+                <td class="fiori-td-pos-code">
+                  <div class="searchable-select-wrapper" (click)="$event.stopPropagation()">
+                    <button type="button" class="fiori-select fiori-select-inline searchable-select-button"
+                      [disabled]="soloLectura || estadoContabilizado" style="min-width: 100px;"
+                      [attr.data-dropdown-id]="'elementoPep_' + i"
+                      (click)="toggleDropdown('elementoPep_' + i, configuracion.elemento_pep)">
+                      {{getDisplayText(fila.elementoPep, configuracion.elemento_pep)}}
+                      <span class="dropdown-arrow">▼</span>
+                    </button>
+                    <div class="searchable-dropdown" *ngIf="isDropdownOpen('elementoPep_' + i)"
+                      [attr.data-dropdown-content]="'elementoPep_' + i">
+                      <input type="text" class="searchable-input" placeholder="Buscar..."
+                        [(ngModel)]="searchableDropdowns['elementoPep_' + i].searchText"
+                        (input)="filterOptions('elementoPep_' + i, configuracion.elemento_pep)"
+                        (click)="$event.stopPropagation()">
+                      <div class="searchable-options">
+                        <div class="searchable-option"
+                          (click)="selectOption('elementoPep_' + i, '', fila, 'elementoPep')">--</div>
+                        <div class="searchable-option" *ngFor="let value of getFilteredOptions('elementoPep_' + i)"
+                          (click)="selectOption('elementoPep_' + i, value.value, fila, 'elementoPep')">
+                          {{value.value}} - {{value.label}}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </td>
+
+                <!-- Indicador IVA Posición con búsqueda -->
+                <td class="fiori-td-pos-select">
+                  <div class="searchable-select-wrapper" (click)="$event.stopPropagation()">
+                    <button type="button" class="fiori-select fiori-select-inline searchable-select-button"
+                      [disabled]="soloLectura || estadoContabilizado" style="width: 70px;"
+                      [attr.data-dropdown-id]="'indicadorIvaPos_' + i"
+                      (click)="toggleDropdown('indicadorIvaPos_' + i, configuracion.indicadores_iva)">
+                      {{getDisplayText(fila.indicadorIvaPosicion, configuracion.indicadores_iva)}}
+                      <span class="dropdown-arrow">▼</span>
+                    </button>
+                    <div class="searchable-dropdown" *ngIf="isDropdownOpen('indicadorIvaPos_' + i)"
+                      [attr.data-dropdown-content]="'indicadorIvaPos_' + i">
+                      <input type="text" class="searchable-input" placeholder="Buscar..."
+                        [(ngModel)]="searchableDropdowns['indicadorIvaPos_' + i].searchText"
+                        (input)="filterOptions('indicadorIvaPos_' + i, configuracion.indicadores_iva)"
+                        (click)="$event.stopPropagation()">
+                      <div class="searchable-options">
+                        <div class="searchable-option"
+                          (click)="selectOption('indicadorIvaPos_' + i, '', fila, 'indicadorIvaPosicion')">--</div>
+                        <div class="searchable-option" *ngFor="let value of getFilteredOptions('indicadorIvaPos_' + i)"
+                          (click)="selectOption('indicadorIvaPos_' + i, value.value, fila, 'indicadorIvaPosicion')">
+                          {{value.value}} - {{value.label}}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </td>
+
+                <td class="fiori-td-pos-date">
+                  <input type="date" class="fiori-input fiori-input-inline" [(ngModel)]="fila.fechaBase"
+                    [readonly]="soloLectura || estadoContabilizado" style="width: 130px;">
+                </td>
+
+                <!-- Vía Pago con búsqueda -->
+                <td class="fiori-td-pos-select">
+                  <div class="searchable-select-wrapper" (click)="$event.stopPropagation()">
+                    <button type="button" class="fiori-select fiori-select-inline searchable-select-button"
+                      [disabled]="soloLectura || estadoContabilizado" style="width: 80px;"
+                      [attr.data-dropdown-id]="'viaPago_' + i"
+                      (click)="toggleDropdown('viaPago_' + i, configuracion.via_pago)">
+                      {{fila.viaPago || '--'}}
+                      <span class="dropdown-arrow">▼</span>
+                    </button>
+                    <div class="searchable-dropdown" *ngIf="isDropdownOpen('viaPago_' + i)"
+                      [attr.data-dropdown-content]="'viaPago_' + i">
+                      <input type="text" class="searchable-input" placeholder="Buscar..."
+                        [(ngModel)]="searchableDropdowns['viaPago_' + i].searchText"
+                        (input)="filterOptions('viaPago_' + i, configuracion.via_pago)"
+                        (click)="$event.stopPropagation()">
+                      <div class="searchable-options">
+                        <div class="searchable-option" (click)="selectOption('viaPago_' + i, '', fila, 'viaPago')">--
+                        </div>
+                        <div class="searchable-option" *ngFor="let value of getFilteredOptions('viaPago_' + i)"
+                          (click)="selectOption('viaPago_' + i, value.value, fila, 'viaPago')">
+                          {{value.value}}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </td>
+
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Estado vacío -->
+      <div class="fiori-empty-state" *ngIf="filasTabla.length === 0" role="status">
+        <div class="fiori-empty-icon" aria-hidden="true">📋</div>
+        <div class="fiori-empty-title">No hay comprobantes cargados</div>
+        <div class="fiori-empty-text">Los comprobantes se cargarán automáticamente desde la entrega</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       FOOTER STICKY - CTA Principal único
+       Patrón: SAP Fiori floating footer con acción principal destacada
+       ======================================================================== -->
+  <footer class="fiori-footer-sticky" *ngIf="mostrarAcciones && !soloLectura && !estadoContabilizado">
+    <div class="fiori-footer-content">
+      <div class="fiori-footer-info">
+        <span class="fiori-icon fiori-icon-warning" aria-hidden="true">⚠️</span>
+        <span><strong>IMPORTANTE:</strong> Se enviarán TODOS los comprobantes y posiciones a SAP en una sola transacción
+          RFC</span>
+      </div>
+      <div class="fiori-footer-actions">
+        <button type="button" class="fiori-button fiori-button-emphasized" (click)="contabilizarDocumento()"
+          [disabled]="!formularioValido || filasTabla.length === 0"
+          [attr.aria-disabled]="!formularioValido || filasTabla.length === 0">
+          <span class="fiori-icon" aria-hidden="true">📤</span>
+          Contabilizar
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Footer alternativo cuando está contabilizado -->
+  <footer class="fiori-footer-sticky fiori-footer-success" *ngIf="estadoContabilizado">
+    <div class="fiori-footer-content">
+      <div class="fiori-footer-info">
+        <span class="fiori-icon fiori-icon-success" aria-hidden="true">✅</span>
+        <span><strong>DOCUMENTO CONTABILIZADO:</strong> Este documento ya fue enviado a SAP y no puede ser
+          modificado.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal de Rechazo -->
+  <div class="fiori-modal-backdrop" *ngIf="mostrarModalRechazo" (click)="cerrarModalRechazo()">
+    <div class="fiori-modal-dialog" (click)="$event.stopPropagation()">
+      <div class="fiori-modal-header">
+        <h3 class="fiori-modal-title">
+          <span class="fiori-icon" aria-hidden="true">⚠️</span>
+          Rechazar Comprobante
+        </h3>
+        <button type="button" class="fiori-modal-close" (click)="cerrarModalRechazo()" aria-label="Cerrar">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+
+      <div class="fiori-modal-body">
+        <div class="fiori-modal-info">
+          <p><strong>Comprobante:</strong> {{comprobanteSeleccionado?.numeroDocumento}}</p>
+          <p><strong>RUC:</strong> {{comprobanteSeleccionado?.rucProveedor}}</p>
+          <p><strong>Razón Social:</strong> {{comprobanteSeleccionado?.nombreProveedor}}</p>
+        </div>
+
+        <div class="fiori-form-field">
+          <label for="motivoRechazo" class="fiori-label">
+            Motivo del Rechazo
+            <span class="fiori-required" aria-label="obligatorio">*</span>
+          </label>
+          <textarea id="motivoRechazo" class="fiori-textarea" [(ngModel)]="motivoRechazo"
+            placeholder="Escriba el motivo del rechazo..." rows="2" maxlength="250"
+            [class.fiori-input-error]="!motivoRechazo && intentoRechazar"
+            [attr.aria-invalid]="!motivoRechazo && intentoRechazar">
+          </textarea>
+          <small class="fiori-field-help">Máximo 250 caracteres ({{motivoRechazo.length}}/250)</small>
+          <small class="fiori-field-error" *ngIf="!motivoRechazo && intentoRechazar">
+            El motivo del rechazo es obligatorio
+          </small>
+        </div>
+      </div>
+
+      <div class="fiori-modal-footer">
+        <button type="button" class="fiori-button" (click)="cerrarModalRechazo()">
+          Cancelar
+        </button>
+        <button type="button" class="fiori-button fiori-button-reject-confirm" (click)="confirmarRechazo()"
+          [disabled]="!motivoRechazo">
+          <span class="fiori-icon" aria-hidden="true">🚫</span>
+          Rechazar Comprobante
+        </button>
+      </div>
+    </div>
+  </div>
+
+</div>

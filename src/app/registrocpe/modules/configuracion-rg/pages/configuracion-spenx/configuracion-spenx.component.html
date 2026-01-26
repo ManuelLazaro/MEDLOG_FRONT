@@ -1,0 +1,166 @@
+<div class="configuracion-container mt-8">
+  <!-- MENÚ ÁRBOL LATERAL (SIDEBAR) - ESTILO ÁRBOL PROFESIONAL -->
+  <aside class="config-sidebar">
+    <div class="sidebar-header">
+      <span class="header-icon">⚙️</span>
+      <span class="header-text">Configuración</span>
+    </div>
+
+    <!-- ÁRBOL EXPANDIBLE -->
+    <nav class="tree-view">
+      <!-- Nodo Raíz: Sistema -->
+      <div class="tree-node root-node">
+        <div class="node-header" (click)="toggleNode('sistema')">
+          <span class="expand-arrow" [class.expanded]="expandedNodes['sistema']">▶</span>
+          <span class="node-icon">📋</span>
+          <span class="node-label">Sistema</span>
+        </div>
+
+        <!-- Hijos del nodo Sistema -->
+        <div class="node-children" *ngIf="expandedNodes['sistema']">
+          <div class="tree-node child-node" [class.selected]="currentView === 'ceco'" (click)="selectView('ceco')">
+            <div class="node-content">
+              <span class="node-icon">👥</span>
+              <span class="node-label">Áreas CECO</span>
+            </div>
+          </div>
+
+          <div class="tree-node child-node" [class.selected]="currentView === 'workflow'"
+            (click)="selectView('workflow')">
+            <div class="node-content">
+              <span class="node-icon">⚙️</span>
+              <span class="node-label">Workflow</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Nodo: Base de Datos -->
+      <div class="tree-node root-node">
+        <div class="node-header" (click)="toggleNode('database')">
+          <span class="expand-arrow" [class.expanded]="expandedNodes['database']">▶</span>
+          <span class="node-icon">🗄️</span>
+          <span class="node-label">Base de Datos</span>
+          <span class="node-badge">NUEVO</span>
+        </div>
+
+        <!-- Hijos del nodo Base de Datos -->
+        <div class="node-children" *ngIf="expandedNodes['database']">
+          <div class="tree-node child-node" [class.selected]="currentView === 'tablas-dinamicas'"
+            (click)="selectView('tablas-dinamicas')">
+            <div class="node-content">
+              <span class="node-icon">🗂️</span>
+              <span class="node-label">Vistas de mantenimiento</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </aside>
+
+  <!-- PANEL DE CONTENIDO DINÁMICO -->
+  <main class="config-content mt-4">
+
+
+    <!-- Vista: Áreas CECO -->
+    <div *ngIf="currentView === 'ceco'" class="view-container">
+      <div class="placeholder-view">
+        <app-configuracion-rg></app-configuracion-rg>
+      </div>
+    </div>
+
+
+
+    <!-- Vista: Workflow -->
+    <div *ngIf="currentView === 'workflow'" class="view-container">
+      <div class="placeholder-view">
+        <app-liberacion-config [loading]="loading" (loadingChange)="loading = $event">
+        </app-liberacion-config>
+      </div>
+    </div>
+
+    <!-- Vista: TABLAS DINÁMICAS RG_* (NUEVO) -->
+    <div *ngIf="currentView === 'tablas-dinamicas'" class="view-container view-fullscreen">
+      <div class="dynamic-crud-container">
+        <!-- Toolbar Superior -->
+        <div class="dynamic-toolbar">
+          <button class="btn-toolbar" (click)="loadTables()">
+            🔌 Cargar Tablas
+          </button>
+          <button class="btn-toolbar" (click)="refresh()">
+            🔄 Actualizar
+          </button>
+          <span class="separator"></span>
+          <span class="info">{{ statusText }}</span>
+        </div>
+
+        <!-- Layout Principal: Explorer + Content -->
+        <div class="dynamic-layout">
+          <!-- Object Explorer -->
+          <aside class="object-explorer">
+            <div class="explorer-header">🗂️ Explorador de Objetos</div>
+            <div class="explorer-content">
+              <app-dynamic-table-tree [tables]="tables" (nodeSelected)="onTreeNodeSelected($event)"
+                (editObject)="onEditObject($event)">
+              </app-dynamic-table-tree>
+            </div>
+          </aside>
+
+          <!-- Resizer -->
+          <div class="resizer"></div>
+
+          <!-- Content Area - Dinámico según tipo -->
+          <main class="content-area">
+            <!-- Tablas -->
+            <app-dynamic-table-content *ngIf="activeContentType === 'table'" [currentTable]="currentTable"
+              [metadata]="currentMetadata">
+            </app-dynamic-table-content>
+
+            <!-- Vistas -->
+            <app-views-viewer *ngIf="activeContentType === 'view'" [viewName]="currentViewName || ''">
+            </app-views-viewer>
+
+            <!-- Stored Procedures -->
+            <app-procedure-executor *ngIf="activeContentType === 'procedure'"
+              [procedureName]="currentProcedureName || ''">
+            </app-procedure-executor>
+
+            <!-- Editor de Queries -->
+            <app-query-editor *ngIf="activeContentType === 'query'">
+            </app-query-editor>
+
+            <!-- Summary / Empty State -->
+            <div *ngIf="activeContentType === 'summary'" class="summary-view">
+              <!-- Contenido vacío - sin mensaje de bienvenida -->
+            </div>
+          </main>
+        </div>
+
+        <!-- Status Bar -->
+        <div class="status-bar">
+          <span>● {{ statusText }}</span>
+          <span *ngIf="currentTable">Tabla: {{ currentTable }}</span>
+          <span *ngIf="currentViewName">Vista: {{ currentViewName }}</span>
+          <span *ngIf="currentProcedureName">SP: {{ currentProcedureName }}</span>
+          <span *ngIf="activeContentType === 'query'">Editor SQL</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Sistema de Mensajes -->
+  <div class="messages-container">
+    <div *ngFor="let message of messages" class="message-toast" [class.success]="message.type === 'success'"
+      [class.error]="message.type === 'error'" [class.info]="message.type === 'info'"
+      [class.warning]="message.type === 'warning'" (click)="removeMessage(message)">
+      <span class="message-icon">
+        {{ message.type === 'success' ? '✓' : message.type === 'error' ? '✖' : 'ℹ' }}
+      </span>
+      <span class="message-text">{{ message.text }}</span>
+    </div>
+  </div>
+
+  <!-- Editor de Objetos (Modal) -->
+  <app-object-editor *ngIf="showEditor" [objectData]="editorData" (close)="onEditorClose()" (saved)="onEditorSaved()">
+  </app-object-editor>
+</div>

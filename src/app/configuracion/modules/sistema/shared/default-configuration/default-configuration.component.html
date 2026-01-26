@@ -1,0 +1,23 @@
+
+
+    <div class="container-mensajes-recepcion w-full flex flex-row gap-x-5" style="border:solid 0px blue">
+        <div class="itt w-full">
+            @if (showHeader){
+                <div class="px-3  flex flex-row gap-x-2" style="align-items: center; margin-bottom:3px">
+                    <div class="h-full flex flex-row pb-1" style="align-items:center">
+                        <i class="{{props.icono}}" style="color:rgb(52, 97, 135) !important"></i>
+                    </div>
+                    <div class="h-full flex flex-row " style="align-items:center">
+                        <span style="color:rgb(52, 97, 135) !important;font-size:18px" class="h-full" >{{props.titulo}}</span>
+                    </div>
+
+                </div>
+            }
+
+
+            <div class="body-configuration w-full">
+                <ng-container [ngTemplateOutlet]="body"></ng-container>
+            </div>
+        </div>
+    </div>
+

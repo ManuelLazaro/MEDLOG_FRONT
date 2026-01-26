@@ -1,0 +1,346 @@
+<div class="wraper-controls pb-2">
+
+    <div class="analista-controls-primary w-full xl:w-full lg:w-full  sm:w-full">
+
+        <div class="wrap-controls-primary w-full xl:w-full lg:w-full  sm:w-full      ">
+
+            <div class="load   xl:h-10 ">
+
+                <button
+                        (click)="load(ss.value,ss.value,fd.value,fi.value)"
+                        class="form-control btn xl:h-full"
+                        id="buscar"
+                        name="buscar"
+                        style="border-radius: 30%; width: 40px;background: #427cac;"
+                        title="Buscar"
+                        type="button"
+                        value="Buscar"
+                >
+                    <i class="fas fa-sync-alt" style="color: white;"></i>
+                </button>
+
+            </div>
+            <div class="sociedad relative xl:h-10">
+                <select #ss
+                        class="block appearance-none w-36 h-full  px-5 pr-8   rounded leading-tight focus:outline-none focus:bg-white focus:border-gray-500"
+
+                >
+                    <option value="">Sociedad</option>
+                    @for (item of empresas;track item){
+                        <option
+                                [value]="item.ruc"
+                        >{{item.name}} - {{item.ruc}}</option>
+                    }
+
+
+                </select>
+                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-700">
+                    <svg class="fill-current h-4 w-4" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/>
+                    </svg>
+                </div>
+
+
+            </div>
+            <div class="ruc xl:h-10 mx-3 relative " style="position: relative">
+
+            </div>
+            <div class="fecha-inic xl:h-10">
+
+                <div class="wrap-fecha-ini xl:h-full">
+                    <input #fd [value]="ini" class="form-control xl:h-full pl-2 " id="fecha_ini"
+                           name="fecha_ini"
+                           onblur="(this.type='text')" onfocus="(this.type='date')" placeholder="Factura Desde" type="text">
+                </div>
+
+            </div>
+            <div class="fecha-finc xl:h-10">
+                <div class="wrap-fecha-finc xl:h-full">
+                    <input #fi [value]="today" class="form-control xl:h-full pl-2" id="fecha_fin"
+                           name="fecha_ini"
+                           onblur="(this.type='text')" onfocus="(this.type='date')" placeholder="Factura Hasta" type="text">
+                </div>
+            </div>
+        </div>
+    </div>
+    <form>
+        <div class="analista-controls-secondary" style="font-size: 12px">
+
+            <div class="wrap-controls-secondary w-full xl:w-full lg:w-full  sm:w-full   ">
+
+                <div class="soc relative xl:h-7">
+
+                    <select (change)="filterGlobal($event, 'contains','none','abbreviation')"
+                            [(ngModel)]="ssc"
+                            [disabled]="filterSignal()"
+                            class="custom-select block appearance-none w-full xl:h-full  px-4 pr-8 xl:h-full  rounded leading-tight focus:outline-none focus:bg-white focus:border-gray-500 "
+                            id="sociedad"
+                            name="sociedad"
+                    >
+                        <option value="">Sociedad</option>
+                        @for (item of sociedades;track item){
+
+                            <option
+                                    [value]="item.split('-')[0].trim()"
+                            >{{item}}</option>
+                        }
+                    </select>
+                    <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-700">
+                        <svg class="fill-current h-4 w-4"
+                             viewBox="0 0 20 20"
+                             xmlns="http://www.w3.org/2000/svg"
+                        >
+                            <path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"
+                            />
+                        </svg>
+                    </div>
+                </div>
+                <div class="estado relative xl:h-7">
+                    <select (change)="filterEstadoFiltros($event, 'equals','none','statusFinal')"
+                            [disabled]="filterSignal()" #tipodato
+                            class="custom-select block appearance-none w-full xl:h-full  px-4 pr-8 xl:h-full  rounded leading-tight focus:outline-none focus:bg-white focus:border-gray-500 "
+                            id="estado"
+                            name="estado">
+                        <option value="">Estado</option>
+                        <option value="CONTABILIZADO">Contabilizado</option>
+                        <option value="POR_CONTABILIZAR">Por Contabilizar</option>
+                        <option value="ERROR">Error</option>
+                        <option value="RECHAZADO">Rechazado</option>
+                        <option value="ANULADO">Anulado</option>
+                        <option value="PENDIENTE">Pendiente</option>
+                    </select>
+                    <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-700">
+                        <svg class="fill-current h-4 w-4"
+                             viewBox="0 0 20 20"
+                             xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="tipo xl:h-7 relative">
+                    <select (change)="filterGlobal($event, 'equals','none','tiponuevo')"
+                            [disabled]="filterSignal()"
+                            class="custom-select block appearance-none w-full xl:h-full  px-4 pr-8 xl:h-full  rounded leading-tight focus:outline-none focus:bg-white focus:border-gray-500 "
+                            id="tipo"
+                            name="tipo">
+
+                        <option value="">Tipo</option>
+                        <option value="07">N_CREDITO</option>
+                        <option value="08">N_DEBITO</option>
+                    </select>
+                    <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-700">
+                        <svg class="fill-current h-4 w-4"
+                             viewBox="0 0 20 20"
+                             xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="esc xl:h-7 relative">
+                    <select (change)="filtroEscenario($event, 'contains','none','prefix',credito,debito)"
+                            [disabled]="filterSignal()"
+                            class="custom-select block appearance-none w-full xl:h-full  px-4 pr-8  rounded leading-tight focus:outline-none focus:bg-white focus:border-gray-500 "
+                            id="escenario"
+                            name="tipo">
+                        <option value="">Escen.</option>
+                        @for (item of escenarios;track item){
+                            <option
+                                    [value]="item"
+                            >{{item}}</option>
+                        }
+                    </select>
+                    <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-700">
+                        <svg class="fill-current h-4 w-4"
+                             viewBox="0 0 20 20"
+                             xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/>
+                        </svg>
+                    </div>
+                </div>
+
+
+
+
+                <div class="rzocial xl:h-7">
+
+                    <form (submit)="filterGlobal(rzocial, 'contains','none','razonSocial')"
+                          class="input-group flex flex-row ">
+                        <input #rzocial
+                               [disabled]="filterSignal()"
+                               class="form-control w-32"
+                               id="rzocial"
+                               name="rzocial"
+                               placeholder="Razón Social"
+                               style="font-size: 12px !important"
+                               type="text">
+
+                        <div class="input-group-append xl:h-full">
+                            <button (click)="filterGlobal(rzocial, 'contains','none','razonSocial')"
+                                    [disabled]="filterSignal()"
+                                    class="btn btn-outline-secondary btn_buscarsocial xl:h-7"
+                                    style="background: #427cac;"
+                                    type="button">
+
+                                <i class="fa fa-search px-2"
+                                   style="color: white;"
+                                ></i>
+                            </button>
+                        </div>
+
+
+                    </form>
+
+                </div>
+                <form (submit)="filterGlobal(rucs, 'contains','none','ruc')" class="rucseconday xl:h-7">
+
+                    <div class="input-group  flex flex-row ">
+                        <input #rucs [disabled]="filterSignal()"
+                               class="form-control w-36"
+                               id="ruc"
+                               name="ruc"
+                               placeholder="RUC"
+                               style="font-size: 12px !important"
+                               type="text">
+                        <div class="input-group-append xl:h-full">
+
+                            <button (click)="filterGlobal(rucs, 'contains','none','ruc')"
+                                    [disabled]="filterSignal()"
+                                    class="btn btn-outline-secondary btn_buscar xl:h-7"
+                                    style="background: #427cac;"
+                                    type="button">
+                                <i class="fa fa-search px-2"
+                                   style="color: white;"
+                                ></i>
+                            </button>
+                        </div>
+                    </div>
+
+                </form>
+                <form (submit)="filterGlobal(comprobante, 'contains','none','comprobante')" class="comprobante xl:h-7">
+                    <div class="input-group  flex flex-row ">
+                        <input #comprobante [disabled]="filterSignal()" class="form-control" id="factura" name="factura"
+                               onkeyup="this.value=this.value.toUpperCase();"
+                               placeholder="N° Comprobante" style="font-size: 12px !important" type="text">
+                        <div class="input-group-append xl:h-full">
+                            <button (click)="filterGlobal(comprobante, 'contains','none','comprobante')"
+                                    [disabled]="filterSignal()" class="btn btn-outline-secondary btn_buscar xl:h-7"
+                                    style="background: #427cac;"
+                                    type="button"><i class="fa fa-search px-2" style="color: white;"></i></button>
+                        </div>
+                    </div>
+
+                </form>
+
+                <div class="mensaje relative xl:h-7">
+                    <select (change)="filterGlobal($event, 'equals','none','mensaje')"
+                            [disabled]="filterSignal()"
+                            class="custom-select block appearance-none w-full xl:h-full  px-4 pr-8 xl:h-full  rounded leading-tight focus:outline-none focus:bg-white focus:border-gray-500 " id="codigo_error" name="estado">
+                        <option value="">Mensaje</option>
+                        @for (item of mensajes;track item){
+                            <option  [value]="item.codigo">{{item.codigo}} - {{item.mensaje}}  </option>
+                        }
+
+
+
+                    </select>
+                    <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-700">
+                        <svg class="fill-current h-4 w-4" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/>
+                        </svg>
+                    </div>
+
+                </div>
+                <div class="mensaje relative xl:h-7">
+                    <select (change)="filterGlobal($event, 'equals','none','codigoNota')" #credito
+                            [disabled]="filterSignal()"
+                            class="custom-select block appearance-none w-full xl:h-full  px-4 pr-8 xl:h-full  rounded leading-tight focus:outline-none focus:bg-white focus:border-gray-500 " id="codigo_error" name="estado">
+                        <option value="">Tipo de Nota Credito</option>
+                        @for (item of notas;track item){
+                            <option  [value]="item.codigo">{{item.codigo.replaceAll("NC","").replaceAll("ND","")}} - {{item.descripcion}}  </option>
+                        }
+
+
+
+                    </select>
+                    <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-700">
+                        <svg class="fill-current h-4 w-4" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/>
+                        </svg>
+                    </div>
+
+                </div>
+                <div class="mensaje relative xl:h-7">
+                    <select (change)="filterGlobal($event, 'equals','none','codigoNota')" #debito
+                            [disabled]="filterSignal()"
+                            class="custom-select block appearance-none w-full xl:h-full  px-4 pr-8 xl:h-full  rounded leading-tight focus:outline-none focus:bg-white focus:border-gray-500 " id="codigo_error" name="estado">
+                        <option value="">Tipo de Nota Debito</option>
+                        @for (item of notasncnd;track item){
+                            <option  [value]="item.codigo">{{item.codigo.replaceAll("NC","").replaceAll("ND","")}} - {{item.descripcion}}  </option>
+                        }
+
+
+
+                    </select>
+                    <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-700">
+                        <svg class="fill-current h-4 w-4" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/>
+                        </svg>
+                    </div>
+
+                </div>
+
+
+
+
+
+                @if (tipodato.value=="ERROR"){
+                    @if(filtros.value=="01"){
+                        <div class="mensaje relative xl:h-7">
+                            <select #umbralselect   (change)="filterGlobal($event, 'equal','none','umbral')"
+                                    [disabled]="filterSignal()"
+                                    class="custom-select block appearance-none w-full xl:h-full  px-4 pr-8  rounded leading-tight focus:outline-none focus:bg-white focus:border-gray-500 " id="codigo_error" name="estado">
+
+                                <option value="999999999999">Umbral</option>
+                                @for (item of umbral;track item){
+                                    <option
+                                            [value]="item"
+                                    >{{item}}</option>
+                                }
+                            </select>
+                            <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-700">
+                                <svg class="fill-current h-4 w-4" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/>
+                                </svg>
+                            </div>
+
+                        </div>
+
+                    }
+                    <div class="mensaje relative xl:h-7">
+                        <select #filtros   (change)="filtroFiltros($event, 'equals','none','par')"
+                                [disabled]="filterSignal()"
+                                class="custom-select block appearance-none w-full xl:h-full  px-4 pr-8 xl:h-full  rounded leading-tight focus:outline-none focus:bg-white focus:border-gray-500 " id="codigo_error" name="estado">
+                            <option value="">Filtros</option>
+                            <option value="01">Umbral de diferencia</option>
+                            <option [value]="false">Sin DOC. Referencia</option>
+                            <option [value]="true">Con DOC. Referencia</option>
+                        </select>
+                        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-700">
+                            <svg class="fill-current h-4 w-4" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/>
+                            </svg>
+                        </div>
+
+                    </div>
+                }
+
+
+
+
+
+            </div>
+
+        </div>
+    </form>
+</div>
+<p class="w-full px-1" style="background: #f5f5f5; color: black;">{{mensajetable}}</p>

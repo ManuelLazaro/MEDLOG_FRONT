@@ -1,0 +1,14 @@
+<div class="modal-content">
+    <h2>Cambio de Estado</h2>
+
+    <label for="estado">Selecciona un estado:</label>
+    <select id="estado" #select>
+        <option value="ANULADO">Anulado</option>
+        <option value="ERROR">Error</option>
+      <option value="PENDIENTE_REVISAR">Pendiente Revisar</option>
+        <option value="POR_CONTABILIZAR">Por Contabilizar</option>
+    </select>
+
+    <button class="save-btn" (click)="guardar(select.value)">Guardar</button>
+    <button class="close-btn" (click)="close()">Cancelar</button>
+</div>

@@ -1,0 +1,44 @@
+th,
+td {
+  border: none;
+  @apply py-2;
+  vertical-align: top;
+  font-size: 0.7rem;
+
+  width: 10px;
+  height: 25px !important;
+  overflow-y: hidden;
+  font-family: "72" Arial Helvetica sans-serif;
+  letter-spacing: 0.1px;
+}
+tr {
+  height: 20px;
+  max-height: 20px;
+  user-select: none;
+}
+.example-viewport {
+  height: 300px;
+  width: 100%;
+}
+td {
+  font-size: 0.78rem;
+  color: #666666 !important;
+  text-align: center;
+}
+.example-item {
+  height: 50px;
+}
+thead tr:first-child th {
+  position: sticky;
+  top: 0px;
+  background-color: inherit;
+  color: #666666;
+  font-size: 0.7rem;
+}
+
+
+
+
+th {
+  border-bottom: solid 2px lightgrey;
+}

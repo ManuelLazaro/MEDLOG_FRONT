@@ -1,0 +1,35 @@
+<div class="w-full flex flex-col gap-y-1 menu-item-wrap" >
+  <div (click)="scroll(properties)" class="flex items-center text-dazzle-strong menu-item    bg-white dark:bg-gray-600">
+
+
+    <svg  *ngIf="  !properties.expanded && properties.children.length>0"
+          height="14" style="fill:#71b0ce" viewBox="0 0 24 24" width="14"
+          xmlns="http://www.w3.org/2000/svg">
+      <path
+        d="M12 0c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm6 13h-5v5h-2v-5h-5v-2h5v-5h2v5h5v2z"/>
+    </svg>
+    <svg  *ngIf=" properties.expanded && properties.children.length>0"
+          height="14" style="fill:#71b0ce" viewBox="0 0 24 24" width="14"
+          xmlns="http://www.w3.org/2000/svg">
+      <path
+        d="M12 0c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm6 13h-12v-2h12v2z"/>
+    </svg>
+
+
+    <span class="  w-full " style="margin-left: 0.8rem">
+                        {{properties.title}}
+                    </span>
+    <span class="flex-grow text-right">
+                    </span>
+  </div>
+
+
+  <ng-container *ngIf="properties.children.length>0 && properties.expanded">
+
+    <dazzle-menu-item-tree [tree]="properties.children" [newClass]="'ml-8'"></dazzle-menu-item-tree>
+
+  </ng-container>
+
+
+</div>
+

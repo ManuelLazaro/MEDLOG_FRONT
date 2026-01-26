@@ -1,0 +1,169 @@
+
+
+<div class="wraper-conta xl:px-2 xl:py-2 sm:px-5 lg:px-5  xl:w-full xl:h-screen lg:w-full lg:h-screen w-full h-screen">
+  <div class="container-conta xl:mt-14 xl:m-auto lg:m-auto xl:flex-col lg:flex-col sm:flex-col flex-col xl:w-full lg:w-full sm:w-full">
+
+
+    <div class="first-header">
+
+      <app-titulo-pagina [properties]="tituloContaFac"></app-titulo-pagina>
+      <div class="wraper-controls px-20 py-7 " >
+        <div class="controls-primary m-auto  w-full xl:w-full lg:w-full  sm:w-full  " >
+          <div class="wrap-controls-primary gap-x-8 w-full xl:w-full lg:w-full  sm:w-full      ">
+            <div class="load   xl:h-8 " >
+
+              <button class="form-control btn xl:h-full  " id="buscar" (click)="loadData()"
+                      name="buscar" style="border-radius: 30%; width: 35px;background: #427cac;" title="Buscar"
+                      type="button" value="Buscar"><i class="fas fa-sync-alt" style="color: white;font-size: 14px"> </i></button>
+            </div>
+            <div class="buscador xl:h-8">
+              <div class="input-group flex flex-row h-full ">
+                <input class="form-control w-96"  id="factura" name="factura" placeholder="" (keyup.enter)="filterGlobal(input.value, 'contains')"
+                       type="text" #input>
+                <div class="input-group-append xl:h-full">
+                  <button class="btn btn-outline-secondary btn_buscarsocial xl:h-8" (click)="filterGlobal(input.value, 'contains')"  style="background: #427cac;"
+                          type="button"><i class="fa fa-search px-3" style="color: white;font-size: 14px" ></i></button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+
+    <div class="contabilizar-content-table w-full pb-10  ">
+
+      <table
+      >
+
+
+
+
+        <thead >
+        <tr>
+          <th [style]="{'width':'10px'}" >
+
+          </th>
+          <th >Sociedad</th>
+          <th>Codigo</th>
+          <th >Motivo</th>
+          <th >Moneda</th>
+          <th>Importe</th>
+          <th>Imputacion</th>
+          <th >Usuario Creador</th>
+          <th>Estado</th>
+
+
+
+
+
+        </tr>
+        </thead>
+        <tbody >
+          @for (item of data  | paginate
+            : {
+              currentPage: currentPage,
+              itemsPerPage: sizeLimit,
+              totalItems: data.length,
+              id:'parent',
+            }; ; track item){
+            <tr #rowElement >
+              <td [style]="{'width':'50px'}" (click)="togleRow(item,rowElement)"   [ngClass]="!item.contabilizado ? ((item.rechazada) ? 'filarechazada':'') :  'filacontabilizada'" >
+
+                <i class="fas fa-chevron-down"></i>
+
+              </td>
+
+              <td [ngClass]="!item.contabilizado ? ((item.rechazada) ? 'filarechazada':'') :  'filacontabilizada'" >{{item.sociedad}}
+              </td>
+              <td [ngClass]="!item.contabilizado ? ((item.rechazada) ? 'filarechazada':'') :  'filacontabilizada'"  >{{item.codigo}}</td>
+              <td [ngClass]="!item.contabilizado ? ((item.rechazada) ? 'filarechazada':'') :  'filacontabilizada'"  >{{item.motivo}}</td>
+              <td [ngClass]="!item.contabilizado ? ((item.rechazada) ? 'filarechazada':'') :  'filacontabilizada'"  >{{item.moneda}}</td>
+              <td [ngClass]="!item.contabilizado ? ((item.rechazada) ? 'filarechazada':'') :  'filacontabilizada'"  >{{item.monto}}</td>
+              <td [style]="{'width':'270px'}"  style="text-align: center;padding-left:10px" [ngClass]="!item.contabilizado ? ((item.rechazada) ? 'filarechazada':'') :  'filacontabilizada'"  >{{
+                  item.imputacion
+
+                }}</td>
+
+
+              <td style="text-align:center !important;" class="" [ngClass]="!item.contabilizado ? ((item.rechazada) ? 'filarechazada':'') :  'filacontabilizada'"  >
+
+                <span class="text-center w-full">{{item.username | slice:0:28}}</span>
+
+              </td>
+              <td  style="width:auto"
+                   [ngClass]="!item.contabilizado ? ((item.rechazada) ? 'filarechazada':'') :  'filacontabilizada'"  >{{item.estado}}</td>
+
+
+            </tr>
+
+
+            @if (item.open){
+              <tr class="no-padding" style="padding: 0;" >
+                <td class="no-padding" colspan="16" style="padding: 0;">
+
+                  <app-solicitud-anticipo [item]="item" />
+
+                </td>
+              </tr>
+            }
+
+
+          }
+
+
+        <tr>
+
+
+          @if (data.length ==0){
+            <tr>
+              <td [attr.colspan]="16">
+                Sin registros
+              </td>
+            </tr>
+          }
+
+        </tbody>
+
+
+      </table>
+
+
+
+
+
+
+      <div class="w-full flex flex-row justify-center items-center py-2  bg-white">
+        <pagination-template
+          [id]="'parent'"
+        >
+          <span style="color:#6C757D;font-weight: 400;">Mostrando registros del {{currentPage == 1 ? currentPage : (currentPage*10)-9  }} al {{ ((currentPage) * 10) <=  data.length  ? (currentPage) * 10 :   data.length}} de un total de {{data.length}} registros</span>
+
+        </pagination-template>
+        <pagination-controls
+          (pageChange)="currentPage = $event"
+          [autoHide]="true"
+          [id]="'parent'"
+          [responsive]="true"
+          nextLabel=""
+          previousLabel=""
+
+
+        ></pagination-controls>
+      </div>
+
+    </div>
+
+
+
+  </div>
+
+
+</div>

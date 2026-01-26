@@ -1,0 +1,61 @@
+<img class="wave" src="assets/wave2.png" alt="onda decorativa">
+<div class="container m-auto ">
+  <div class="img">
+    <img src="assets/vertical.png" style="margin: 120px;width: 220px;height: 50%;" alt="logo vertical">
+
+
+
+  </div>
+  <div class="login-content">
+    <form id="formulario-sesion" class="my-3" [formGroup]="_formGroup" (submit)="logIn()">
+      <img class="m-auto noselect " src="assets/userlogin.png" alt="ícono usuario">
+
+      <h3 class="title mt-3  font-bold" style="color: rgb(0, 64, 128);font-size: 1.50rem"> DAZZLE </h3>
+      <h4 class="title">B I E N V E N I D O</h4>
+      <h5 class="title text-xl">Iniciar Sesión</h5>
+      <br>
+      <div class="input-div one" #user style="margin-top: 0px;">
+        <div class="i">
+          <i class="fas fa-user" style="color:#333232"></i>
+        </div>
+        <div class="div">
+          <h5 style="color:#333232">Usuario</h5>
+          <input (keydown.enter)="logIn()" style="color:#333232 !important;background:transparent" class="input"
+            id="usuario" formControlName="username" required type="text" (blur)="addFocus(user,'username')"
+            (focusin)="addFocus(user,'username')" (focusout)="removeFocus(user,'username')">
+        </div>
+      </div>
+      <div class="input-div pass" #pass>
+        <div class="i">
+          <i class="fas fa-lock" style="color:#333232"></i>
+        </div>
+        <div class="div">
+          <h5 style="color:#333232">Contraseña</h5>
+          <input (keydown.enter)="logIn()" class="input" id="clave" style="background:transparent"
+            formControlName="password" required type="password" (blur)="addFocus(pass,'password')"
+            (focusin)="addFocus(pass,'password')" (focusout)="removeFocus(pass,'password')">
+        </div>
+      </div>
+
+      <div class="w-full flex flex-row justify-center" style="padding:0 !important;margin-top: -20px">
+        <button class="btn w-full" type="submit">Login</button>
+      </div>
+
+      <div class=" ">
+        <small href="#" style="text-align: center;color: #5e2f6d;margin-top: 30px;">
+
+
+          <small><i style="color:black;font-style: italic;">Desarrollado por </i></small><B style="font-size: 12px;">
+            <small style="color: black;font-size: 17px;font-family: Arial;padding-left: 5px;"> Inda</small>
+            <small style="color: rgb(245, 174, 10);font-size: 17px;font-family: Arial;">LAB</small></B></small> - Ebisu
+        Consulting SAC
+      </div>
+    </form>
+  </div>
+
+</div>
+
+
+
+
+<!--<p-toast key="login"></p-toast>-->

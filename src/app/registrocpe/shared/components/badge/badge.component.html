@@ -1,0 +1,13 @@
+<span
+  [style]="{'background':props.color,'color':props.fontColor}"
+  class="badge">{{ props.mensaje }}</span>
+
+@if (props.subtext != '') {
+  <ng-container
+  >
+    -
+  </ng-container> {{ props.subtext }}
+}
+
+
+

@@ -1,0 +1,116 @@
+.wrap-controls-primary {
+  display: flex;
+  flex-direction: row;
+}
+.wraper-controls {
+  background: #f5f5f5;
+}
+
+input {
+  outline: none;
+  border: 1px solid #e4e7ea;
+}
+
+.contabilizar-content-table {
+  background: #F5F5F5;
+
+}
+table {
+  background: white;
+  table-layout: inherit;
+  position: relative;
+  width: 100%;
+}
+tr {
+
+  th {
+    background: #e2eaf3;
+    font-size: 12px;
+    font-family: "72", "72full", Arial, Helvetica, sans-serif;
+    padding: 4px 10px;
+    height: 40px;
+  }
+  td {
+    border: solid 1px #e9ecef;
+    font-size: 13px;
+    font-family: "72", "72full", Arial, Helvetica, sans-serif;
+    text-align: center;
+    background: white;
+    padding-top: 8px;
+    padding-right: 2px;
+    padding-left: 2px;
+    padding-bottom: 8px;
+
+
+  }
+}
+
+
+.filacontabilizada {
+  background: #AEEB95 !important;
+}
+
+.filarechazada {
+  background: #f38888 !important;
+}
+
+.ponerver {
+  background: #AEEB95 !important;
+}
+
+.vacio {
+  display: flex !important;
+}
+
+
+::ng-deep pagination-controls {
+  .ngx-pagination {
+    margin: 0;
+    padding: 0 !important;
+
+  }
+  .current,
+  .pagination-next,
+  .pagination-previous,
+  a[tabindex="0"] {
+    text-decoration: none !important;
+    padding: 5px 14px !important;
+    border-radius: 2px !important;
+  }
+  .current {
+    background: #E3F2FD !important;
+    span {
+      color: #6C757D !important;
+    }
+  }
+  .pagination-next,
+  .pagination-previous {
+    padding: 0 !important;
+    color: #A7ACB1 !important;
+    background: white !important;
+    font-size: 1.2rem;
+    a {
+      padding: 6px 18px !important;
+      background: white !important;
+      text-decoration: none !important;
+    }
+    &.disabled {
+      padding: 6px 18px !important;
+      cursor: not-allowed !important;
+    }
+  }
+  .pagination-next {
+    margin-left: 1rem !important;
+    background: white !important;
+  }
+  .pagination-previous {
+    margin-right: 1rem !important;
+  }
+  .pagination-previous:not(.disabled),
+  .pagination-next:not(.disabled) {
+    & > a {
+      color: #545454 !important;
+    }
+    background: white !important;
+  }
+}

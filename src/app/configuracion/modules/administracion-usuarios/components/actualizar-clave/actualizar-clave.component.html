@@ -1,0 +1,38 @@
+<div class="wrapermodel w-full">
+
+  <form class="containermodel w-full flex flex-col px-5 gap-y-3" (submit)="submit()" [formGroup]="grupo">
+    <div class="rowitem flex flex-row gap-x-3" >
+
+      <div class="item flex flex-col gap-y-2 w-full">
+        <span>Nueva Clave</span>
+        <input type="text" pInputText  formControlName="newPassword">
+      </div>
+
+
+    </div>
+
+
+
+
+    <div class="boton flex flex-row gap-x-2 px-2 py-2 btn btn-info-normal  justify-center"  [ngClass]="!this.grupo.valid ? 'btn-info-disabled': 'btn-info'" >
+
+
+      <button type="submit" class="text-center" style="justify-content: center" [disabled]="!this.grupo.valid"  > Actualizar Clave</button>
+    </div>
+
+
+
+
+
+
+  </form>
+
+  <div class="flex flex-row justify-end px-5 "  >
+
+
+    <button type="button"  class="xl:flex xl:flex-row mt-5    btn btn-secondary xl:w-full xl:h-10 xl:mb-3 xl:justify-end xl:items-end " (click)="ref1.close()" > Cerrar</button>
+  </div>
+
+
+
+</div>

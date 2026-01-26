@@ -1,0 +1,940 @@
+<div class="mt-20">
+  <!-- SAP GUI Style Header -->
+  <div class="sap-header">
+    <div class="sap-title-bar">
+      <h1 class="sap-title">Administración del Sistema de Rendición de Gastos</h1>
+
+
+    </div>
+  </div>
+
+  <!-- SAP GUI Navigation Tabs -->
+  <div class="sap-tabstrip">
+    <div class="sap-tab-headers">
+      <div
+        *ngFor="let tab of tabs"
+        class="sap-tab-header"
+        [class.sap-tab-active]="tab.active"
+        (click)="switchTab(tab.id)">
+        <span class="sap-tab-text">{{tab.title}}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SAP GUI Main Content Area -->
+  <div class="sap-main-content">
+
+    <!-- Toolbar Area -->
+    <div class="sap-toolbar">
+      <div class="sap-toolbar-left">
+        <button class="sap-button sap-button-create" (click)="openCreateDialog()" [disabled]="loading" *ngIf="activeTab !== 'dashboard'">
+          <span class="sap-icon">➕</span>
+          Crear
+        </button>
+        <button class="sap-button sap-button-edit" (click)="openEditDialog(selectedItems[0])" [disabled]="selectedItems.length !== 1 || activeTab === 'dashboard'">
+          <span class="sap-icon">✏️</span>
+          Modificar
+        </button>
+        <button class="sap-button sap-button-delete" (click)="deleteItem(selectedItems[0])" [disabled]="selectedItems.length !== 1 || activeTab === 'dashboard'">
+          <span class="sap-icon">🗑️</span>
+          {{selectedItems[0]?.activo ? 'Desactivar' : 'Activar'}}
+        </button>
+        <button class="sap-button sap-button-refresh" (click)="loadDataForActiveTab()" [disabled]="loading">
+          <span class="sap-icon">🔄</span>
+          Actualizar
+        </button>
+
+        <!-- Botones específicos por pestaña -->
+        <div *ngIf="activeTab === 'usuarios'" class="sap-button-group">
+          <button class="sap-button sap-button-special" (click)="openPermisosDialog(selectedItems[0])" [disabled]="selectedItems.length !== 1">
+            <span class="sap-icon">🔐</span>
+            Permisos
+          </button>
+          <button class="sap-button sap-button-warning" (click)="bulkResetPasswords()" [disabled]="selectedItems.length === 0">
+            <span class="sap-icon">🔑</span>
+            Reset Passwords
+          </button>
+        </div>
+
+        <!-- Operaciones masivas -->
+        <div *ngIf="selectedItems.length > 1 && activeTab !== 'dashboard'" class="sap-button-group">
+          <button class="sap-button sap-button-success" (click)="bulkActivate()">
+            <span class="sap-icon">✅</span>
+            Activar ({{selectedItems.length}})
+          </button>
+          <button class="sap-button sap-button-warning" (click)="bulkDeactivate()">
+            <span class="sap-icon">❌</span>
+            Desactivar ({{selectedItems.length}})
+          </button>
+        </div>
+      </div>
+
+      <div class="sap-toolbar-right">
+        <!-- Búsqueda avanzada -->
+        <!--<button class="sap-button" (click)="openAdvancedSearch()" *ngIf="activeTab === 'usuarios'">
+          <span class="sap-icon">🔍</span>
+          Búsqueda Avanzada
+        </button>-->
+
+        <!-- Exportar/Importar -->
+      <!--  <div class="sap-button-group" *ngIf="activeTab === 'usuarios' || activeTab === 'permisos'">
+          <button class="sap-button" (click)="exportData()">
+            <span class="sap-icon">📤</span>
+            Exportar
+          </button>
+          <button class="sap-button" (click)="openImportDialog()" *ngIf="activeTab === 'usuarios'">
+            <span class="sap-icon">📥</span>
+            Importar
+          </button>
+        </div>-->
+
+        <!-- Búsqueda simple -->
+        <div class="sap-search-box" *ngIf="activeTab !== 'dashboard'">
+          <input
+            type="text"
+            class="sap-input sap-search-input"
+            placeholder="Buscar..."
+            [(ngModel)]="searchTerm"
+            (keyup.enter)="onSearch()">
+          <button class="sap-search-button" (click)="onSearch()">🔍</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Status Bar -->
+    <div class="sap-status-bar">
+      <span class="sap-status-text">
+        {{activeTab === 'usuarios' ? 'Usuarios' :
+        activeTab === 'roles' ? 'Roles del Sistema' :
+        activeTab === 'objetos' ? 'Objetos del Sistema' :
+        activeTab === 'sociedades' ? 'Sociedades' :
+        activeTab === 'permisos' ? 'Permisos Granulares' :
+        activeTab === 'password-reset' ? 'Recuperación de Contraseñas' : 'Dashboard del Sistema'}}
+      </span>
+      <span class="sap-status-count" *ngIf="activeTab !== 'dashboard'">{{currentData.length}} elementos</span>
+      <span class="sap-status-loading" *ngIf="loading">⏳ Cargando...</span>
+    </div>
+
+    <!-- CONTENIDO POR PESTAÑAS -->
+
+    <!-- ========== DASHBOARD ========== -->
+    <div class="sap-dashboard-container" *ngIf="activeTab === 'dashboard'">
+      <div class="sap-dashboard-grid" *ngIf="dashboardStats">
+        <!-- Estadísticas de Usuarios -->
+        <div class="sap-dashboard-card">
+          <div class="sap-card-header">
+            <h3>👥 Usuarios del Sistema</h3>
+          </div>
+          <div class="sap-card-content">
+            <div class="sap-stat-row">
+              <span class="sap-stat-label">Total:</span>
+              <span class="sap-stat-value">{{dashboardStats.usuarios.total}}</span>
+            </div>
+            <div class="sap-stat-row">
+              <span class="sap-stat-label">Activos:</span>
+              <span class="sap-stat-value sap-stat-success">{{dashboardStats.usuarios.activos}}</span>
+            </div>
+            <div class="sap-stat-row">
+              <span class="sap-stat-label">Inactivos:</span>
+              <span class="sap-stat-value sap-stat-error">{{dashboardStats.usuarios.inactivos}}</span>
+            </div>
+            <div class="sap-stat-row">
+              <span class="sap-stat-label">Primer Login:</span>
+              <span class="sap-stat-value sap-stat-warning">{{dashboardStats.usuarios.primerLogin}}</span>
+            </div>
+            <div class="sap-stat-row">
+              <span class="sap-stat-label">Password Temporal:</span>
+              <span class="sap-stat-value sap-stat-warning">{{dashboardStats.usuarios.passwordTemporal}}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Estadísticas de Permisos -->
+        <div class="sap-dashboard-card">
+          <div class="sap-card-header">
+            <h3>🔐 Permisos del Sistema</h3>
+          </div>
+          <div class="sap-card-content">
+            <div class="sap-stat-row">
+              <span class="sap-stat-label">Total Asignaciones:</span>
+              <span class="sap-stat-value">{{dashboardStats.permisos.totalAsignaciones}}</span>
+            </div>
+            <div class="sap-stat-row">
+              <span class="sap-stat-label">Usuarios con Permisos:</span>
+              <span class="sap-stat-value sap-stat-success">{{dashboardStats.permisos.usuariosConPermisos}}</span>
+            </div>
+            <div class="sap-stat-row">
+              <span class="sap-stat-label">Usuarios sin Permisos:</span>
+              <span class="sap-stat-value sap-stat-error">{{dashboardStats.permisos.usuariosSinPermisos}}</span>
+            </div>
+            <div class="sap-stat-row">
+              <span class="sap-stat-label">Promedio por Usuario:</span>
+              <span class="sap-stat-value">{{dashboardStats.permisos.promedioPermisosPorUsuario}}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Estadísticas de Sociedades -->
+        <div class="sap-dashboard-card">
+          <div class="sap-card-header">
+            <h3>🏢 Sociedades</h3>
+          </div>
+          <div class="sap-card-content">
+            <div class="sap-stat-row">
+              <span class="sap-stat-label">Total:</span>
+              <span class="sap-stat-value">{{dashboardStats.sociedades.total}}</span>
+            </div>
+            <div class="sap-stat-row">
+              <span class="sap-stat-label">Activas:</span>
+              <span class="sap-stat-value sap-stat-success">{{dashboardStats.sociedades.activas}}</span>
+            </div>
+            <div class="sap-stat-row" *ngFor="let sociedad of dashboardStats.sociedades.usuariosPorSociedad | keyvalue">
+              <span class="sap-stat-label">{{sociedad.key}}:</span>
+              <span class="sap-stat-value">{{sociedad.value}} usuarios</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Estadísticas de Actividad -->
+        <div class="sap-dashboard-card">
+          <div class="sap-card-header">
+            <h3>📊 Actividad del Sistema</h3>
+          </div>
+          <div class="sap-card-content">
+            <div class="sap-stat-row">
+              <span class="sap-stat-label">Logins Hoy:</span>
+              <span class="sap-stat-value sap-stat-info">{{dashboardStats.actividad.loginsHoy}}</span>
+            </div>
+            <div class="sap-stat-row">
+              <span class="sap-stat-label">Logins Este Mes:</span>
+              <span class="sap-stat-value">{{dashboardStats.actividad.loginsEsteMes}}</span>
+            </div>
+            <div class="sap-stat-row">
+              <span class="sap-stat-label">Reset Passwords Hoy:</span>
+              <span class="sap-stat-value sap-stat-warning">{{dashboardStats.actividad.resetPasswordsHoy}}</span>
+            </div>
+            <div class="sap-stat-row">
+              <span class="sap-stat-label">Reset Passwords Este Mes:</span>
+              <span class="sap-stat-value">{{dashboardStats.actividad.resetPasswordsEsteMes}}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== TABLAS DE DATOS ========== -->
+    <div class="sap-table-container" *ngIf="activeTab !== 'dashboard'">
+
+      <!-- TABLA DE USUARIOS -->
+      <table class="sap-table" *ngIf="activeTab === 'usuarios' && !loading">
+        <thead class="sap-table-header">
+          <tr>
+            <th class="sap-th sap-th-checkbox">
+              <input type="checkbox" class="sap-checkbox"
+                     [checked]="selectedItems.length === currentData.length && currentData.length > 0"
+                     (change)="toggleSelectAll()">
+            </th>
+            <th class="sap-th">ID</th>
+            <th class="sap-th">Username</th>
+            <th class="sap-th">Nombre</th>
+            <th class="sap-th">Email</th>
+            <th class="sap-th">Sociedad</th>
+            <th class="sap-th">Estado</th>
+            <th class="sap-th">Primer Login</th>
+            <th class="sap-th">Pass Temporal</th>
+            <th class="sap-th">Fecha Creación</th>
+            <th class="sap-th">Acciones</th>
+          </tr>
+        </thead>
+        <tbody class="sap-table-body">
+          <tr *ngFor="let user of users; let i = index"
+              class="sap-table-row"
+              [class.sap-row-selected]="isSelected(user)"
+              (click)="toggleSelection(user)">
+            <td class="sap-td sap-td-checkbox">
+              <input type="checkbox" class="sap-checkbox"
+                     [checked]="isSelected(user)"
+                     (click)="$event.stopPropagation(); toggleSelection(user)">
+            </td>
+            <td class="sap-td">{{user.id}}</td>
+            <td class="sap-td">
+              <strong>{{user.username}}</strong>
+            </td>
+            <td class="sap-td">{{user.nombre}}</td>
+            <td class="sap-td">{{user.email}}</td>
+            <td class="sap-td">{{user.sociedades || '-'}}</td>
+            <td class="sap-td">
+              <span [class]="getStatusBadgeClass(user.activo)">
+                {{getStatusText(user.activo)}}
+              </span>
+            </td>
+            <td class="sap-td">
+              <span *ngIf="user.primerLogin" class="sap-badge sap-badge-warning">Sí</span>
+              <span *ngIf="!user.primerLogin">No</span>
+            </td>
+            <td class="sap-td">
+              <span *ngIf="user.passwordTemporal" class="sap-badge sap-badge-warning">Sí</span>
+              <span *ngIf="!user.passwordTemporal">No</span>
+            </td>
+            <td class="sap-td">{{user.createdAt | date:'dd/MM/yyyy'}}</td>
+            <td class="sap-td">
+              <div class="sap-action-buttons">
+                <button class="sap-button sap-button-small" (click)="$event.stopPropagation(); openEditDialog(user)">
+                  ✏️
+                </button>
+                <button class="sap-button sap-button-small" (click)="$event.stopPropagation(); openPermisosDialog(user)">
+                  🔐
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- TABLA DE ROLES -->
+      <table class="sap-table" *ngIf="activeTab === 'roles' && !loading">
+        <thead class="sap-table-header">
+          <tr>
+            <th class="sap-th sap-th-checkbox">
+              <input type="checkbox" class="sap-checkbox"
+                     [checked]="selectedItems.length === currentData.length && currentData.length > 0"
+                     (change)="toggleSelectAll()">
+            </th>
+            <th class="sap-th">ID</th>
+            <th class="sap-th">Código</th>
+            <th class="sap-th">Nombre</th>
+            <th class="sap-th">Descripción</th>
+            <th class="sap-th">Estado</th>
+            <th class="sap-th">Fecha Creación</th>
+          </tr>
+        </thead>
+        <tbody class="sap-table-body">
+          <tr *ngFor="let role of currentData; let i = index"
+              class="sap-table-row"
+              [class.sap-row-selected]="isSelected(role)"
+              (click)="toggleSelection(role)">
+            <td class="sap-td sap-td-checkbox">
+              <input type="checkbox" class="sap-checkbox"
+                     [checked]="isSelected(role)"
+                     (click)="$event.stopPropagation(); toggleSelection(role)">
+            </td>
+            <td class="sap-td">{{role.id}}</td>
+            <td class="sap-td">
+              <span class="sap-code">{{role.codigoRol}}</span>
+            </td>
+            <td class="sap-td">
+              <strong>{{role.nombre}}</strong>
+            </td>
+            <td class="sap-td">{{role.descripcion}}</td>
+            <td class="sap-td">
+              <span [class]="getStatusBadgeClass(role.activo)">
+                {{getStatusText(role.activo)}}
+              </span>
+            </td>
+            <td class="sap-td">{{role.createdAt | date:'dd/MM/yyyy'}}</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- TABLA DE OBJETOS -->
+      <table class="sap-table" *ngIf="activeTab === 'objetos' && !loading">
+        <thead class="sap-table-header">
+          <tr>
+            <th class="sap-th sap-th-checkbox">
+              <input type="checkbox" class="sap-checkbox"
+                     [checked]="selectedItems.length === currentData.length && currentData.length > 0"
+                     (change)="toggleSelectAll()">
+            </th>
+            <th class="sap-th">ID</th>
+            <th class="sap-th">Código</th>
+            <th class="sap-th">Nombre</th>
+            <th class="sap-th">Descripción</th>
+            <th class="sap-th">Estado</th>
+            <th class="sap-th">Fecha Creación</th>
+          </tr>
+        </thead>
+        <tbody class="sap-table-body">
+          <tr *ngFor="let objeto of currentData; let i = index"
+              class="sap-table-row"
+              [class.sap-row-selected]="isSelected(objeto)"
+              (click)="toggleSelection(objeto)">
+            <td class="sap-td sap-td-checkbox">
+              <input type="checkbox" class="sap-checkbox"
+                     [checked]="isSelected(objeto)"
+                     (click)="$event.stopPropagation(); toggleSelection(objeto)">
+            </td>
+            <td class="sap-td">{{objeto.id}}</td>
+            <td class="sap-td">
+              <span class="sap-code">{{objeto.codigoObjeto}}</span>
+            </td>
+            <td class="sap-td">
+              <strong>{{objeto.nombre}}</strong>
+            </td>
+            <td class="sap-td">{{objeto.descripcion}}</td>
+            <td class="sap-td">
+              <span [class]="getStatusBadgeClass(objeto.activo)">
+                {{getStatusText(objeto.activo)}}
+              </span>
+            </td>
+            <td class="sap-td">{{objeto.createdAt | date:'dd/MM/yyyy'}}</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- TABLA DE SOCIEDADES -->
+      <table class="sap-table" *ngIf="activeTab === 'sociedades' && !loading">
+        <thead class="sap-table-header">
+          <tr>
+            <th class="sap-th sap-th-checkbox">
+              <input type="checkbox" class="sap-checkbox"
+                     [checked]="selectedItems.length === currentData.length && currentData.length > 0"
+                     (change)="toggleSelectAll()">
+            </th>
+            <th class="sap-th">ID</th>
+            <th class="sap-th">Código</th>
+            <th class="sap-th">Nombre</th>
+            <th class="sap-th">Descripción</th>
+            <th class="sap-th">Estado</th>
+            <th class="sap-th">Fecha Creación</th>
+          </tr>
+        </thead>
+        <tbody class="sap-table-body">
+          <tr *ngFor="let sociedad of currentData; let i = index"
+              class="sap-table-row"
+              [class.sap-row-selected]="isSelected(sociedad)"
+              (click)="toggleSelection(sociedad)">
+            <td class="sap-td sap-td-checkbox">
+              <input type="checkbox" class="sap-checkbox"
+                     [checked]="isSelected(sociedad)"
+                     (click)="$event.stopPropagation(); toggleSelection(sociedad)">
+            </td>
+            <td class="sap-td">{{sociedad.id}}</td>
+            <td class="sap-td">
+              <span class="sap-code">{{sociedad.codigo}}</span>
+            </td>
+            <td class="sap-td">
+              <strong>{{sociedad.nombre}}</strong>
+            </td>
+            <td class="sap-td">{{sociedad.descripcion || '-'}}</td>
+            <td class="sap-td">
+              <span [class]="getStatusBadgeClass(sociedad.activo)">
+                {{getStatusText(sociedad.activo)}}
+              </span>
+            </td>
+            <td class="sap-td">{{sociedad.createdAt | date:'dd/MM/yyyy'}}</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- TABLA DE PASSWORD RESETS -->
+      <table class="sap-table" *ngIf="activeTab === 'password-reset' && !loading">
+        <thead class="sap-table-header">
+          <tr>
+            <th class="sap-th">ID</th>
+            <th class="sap-th">Código</th>
+            <th class="sap-th">Email</th>
+            <th class="sap-th">Username</th>
+            <th class="sap-th">Estado</th>
+            <th class="sap-th">Fecha Creación</th>
+            <th class="sap-th">Fecha Expiración</th>
+          </tr>
+        </thead>
+        <tbody class="sap-table-body">
+          <tr *ngFor="let reset of currentData; let i = index" class="sap-table-row">
+            <td class="sap-td">{{reset.id}}</td>
+            <td class="sap-td">
+              <span class="sap-code">{{reset.codigo}}</span>
+            </td>
+            <td class="sap-td">{{reset.email}}</td>
+            <td class="sap-td">
+              <strong>{{reset.username}}</strong>
+            </td>
+            <td class="sap-td">
+              <span [class]="reset.usado ? 'sap-badge sap-badge-success' : 'sap-badge sap-badge-warning'">
+                {{reset.usado ? 'Usado' : 'Pendiente'}}
+              </span>
+            </td>
+            <td class="sap-td">{{reset.fechaCreacion | date:'dd/MM/yyyy HH:mm'}}</td>
+            <td class="sap-td">{{reset.fechaExpiracion | date:'dd/MM/yyyy HH:mm'}}</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Loading State -->
+      <div class="sap-loading" *ngIf="loading">
+        <span>⏳ Cargando datos...</span>
+      </div>
+
+      <!-- Empty State -->
+      <div class="sap-empty-state" *ngIf="!loading && currentData.length === 0">
+        <div class="sap-empty-icon">📋</div>
+        <h3 class="sap-empty-title">No hay datos disponibles</h3>
+        <p class="sap-empty-message">No se encontraron elementos para mostrar en esta sección.</p>
+      </div>
+    </div>
+
+    <!-- ========== PAGINACIÓN ========== -->
+    <div class="sap-pagination" *ngIf="activeTab !== 'dashboard' && totalRecords > 0">
+      <div class="sap-pagination-info">
+        Mostrando {{currentPage * pageSize + 1}} - {{Math.min((currentPage + 1) * pageSize, totalRecords)}} de {{totalRecords}} elementos
+      </div>
+      <div class="sap-pagination-controls">
+        <p-paginator
+          [rows]="pageSize"
+          [totalRecords]="totalRecords"
+          [first]="currentPage * pageSize"
+          (onPageChange)="onPageChange($event)"
+          [rowsPerPageOptions]="[25, 50, 100]">
+        </p-paginator>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== DIÁLOGOS ========== -->
+
+<!-- DIÁLOGO DE USUARIO -->
+<p-dialog
+  header="{{isEditMode ? 'Editar Usuario' : 'Crear Usuario'}}"
+  [(visible)]="showUserDialog"
+  [modal]="true"
+  [closable]="true"
+  [style]="{width: '600px'}"
+  styleClass="sap-dialog">
+
+  <form [formGroup]="userForm" (ngSubmit)="saveUser()">
+    <div class="sap-form-container">
+      <!-- Datos básicos -->
+      <div class="sap-form-row">
+        <label class="sap-label">Username *:</label>
+        <input type="text" class="sap-input" formControlName="username"
+               [class.sap-input-error]="userForm.get('username')?.invalid && userForm.get('username')?.touched">
+      </div>
+
+      <div class="sap-form-row">
+        <label class="sap-label">Nombre *:</label>
+        <input type="text" class="sap-input" formControlName="nombre"
+               [class.sap-input-error]="userForm.get('nombre')?.invalid && userForm.get('nombre')?.touched">
+      </div>
+
+      <div class="sap-form-row">
+        <label class="sap-label">Email *:</label>
+        <input type="email" class="sap-input" formControlName="email"
+               [class.sap-input-error]="userForm.get('email')?.invalid && userForm.get('email')?.touched">
+      </div>
+
+      <!-- Datos opcionales -->
+      <div class="sap-form-row">
+        <label class="sap-label">Sociedad:</label>
+        <p-multiSelect
+          formControlName="sociedades"
+          [options]="sociedades"
+          optionLabel="nombre"
+          optionValue="codigo"
+          placeholder="Seleccionar sociedad"
+          display="chip">
+        </p-multiSelect>
+      </div>
+
+      <div class="sap-form-row">
+        <label class="sap-label">Código Acreedor:</label>
+        <input type="text" class="sap-input" formControlName="codigoAcreedor">
+      </div>
+
+ <!--     <div class="sap-form-row">
+        <label class="sap-label">Usuario :</label>
+        <input type="text" class="sap-input" formControlName="userSap">
+      </div>
+
+      <div class="sap-form-row">
+        <label class="sap-label">Password :</label>
+        <input type="password" class="sap-input" formControlName="passwordSap">
+      </div>-->
+
+      <div class="sap-form-row">
+        <label class="sap-label">Areas:</label>
+        <p-multiSelect
+          formControlName="areas"
+          [options]="areas"
+          optionLabel="nombre"
+          optionValue="codigo"
+          placeholder="Seleccionar Area"
+          display="chip">
+        </p-multiSelect>
+      </div>
+
+      <div class="sap-form-row">
+        <label class="sap-label">User Field:</label>
+        <input type="text" class="sap-input" formControlName="userField">
+      </div>
+
+
+      <!-- Estados (solo en edición) -->
+      <div *ngIf="isEditMode">
+        <div class="sap-form-row">
+          <div class="sap-checkbox-group">
+            <p-checkbox formControlName="activo" [binary]="true"></p-checkbox>
+            <label class="sap-label">Usuario Activo</label>
+          </div>
+        </div>
+
+        <div class="sap-form-row">
+          <div class="sap-checkbox-group">
+            <p-checkbox formControlName="primerLogin" [binary]="true"></p-checkbox>
+            <label class="sap-label">Primer Login</label>
+          </div>
+        </div>
+
+        <div class="sap-form-row">
+          <div class="sap-checkbox-group">
+            <p-checkbox formControlName="passwordTemporal" [binary]="true"></p-checkbox>
+            <label class="sap-label">Password Temporal</label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sap-dialog-footer">
+      <button type="button" class="sap-button" (click)="showUserDialog = false">Cancelar</button>
+      <button type="submit" class="sap-button sap-button-success" [disabled]="userForm.invalid || loading">
+        {{isEditMode ? 'Actualizar' : 'Crear'}}
+      </button>
+    </div>
+  </form>
+</p-dialog>
+
+<!-- DIÁLOGO DE ROL -->
+<p-dialog
+  header="{{isEditMode ? 'Editar Rol' : 'Crear Rol'}}"
+  [(visible)]="showRoleDialog"
+  [modal]="true"
+  [closable]="true"
+  [style]="{width: '500px'}"
+  styleClass="sap-dialog">
+
+  <form [formGroup]="roleForm" (ngSubmit)="saveRole()">
+    <div class="sap-form-container">
+      <div class="sap-form-row">
+        <label class="sap-label">Nombre *:</label>
+        <input type="text" class="sap-input" formControlName="nombre"
+               [class.sap-input-error]="roleForm.get('nombre')?.invalid && roleForm.get('nombre')?.touched">
+      </div>
+
+      <div class="sap-form-row">
+        <label class="sap-label">Descripción:</label>
+        <textarea class="sap-input sap-textarea" formControlName="descripcion" rows="3"></textarea>
+      </div>
+
+      <div class="sap-form-row" *ngIf="isEditMode">
+        <div class="sap-checkbox-group">
+          <p-checkbox formControlName="activo" [binary]="true"></p-checkbox>
+          <label class="sap-label">Rol Activo</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="sap-dialog-footer">
+      <button type="button" class="sap-button" (click)="showRoleDialog = false">Cancelar</button>
+      <button type="submit" class="sap-button sap-button-success" [disabled]="roleForm.invalid || loading">
+        {{isEditMode ? 'Actualizar' : 'Crear'}}
+      </button>
+    </div>
+  </form>
+</p-dialog>
+
+<!-- DIÁLOGO DE OBJETO -->
+<p-dialog
+  header="{{isEditMode ? 'Editar Objeto' : 'Crear Objeto'}}"
+  [(visible)]="showObjetoDialog"
+  [modal]="true"
+  [closable]="true"
+  [style]="{width: '500px'}"
+  styleClass="sap-dialog">
+
+  <form [formGroup]="objetoForm" (ngSubmit)="saveObjeto()">
+    <div class="sap-form-container">
+      <div class="sap-form-row">
+        <label class="sap-label">Nombre *:</label>
+        <input type="text" class="sap-input" formControlName="nombre"
+               [class.sap-input-error]="objetoForm.get('nombre')?.invalid && objetoForm.get('nombre')?.touched">
+      </div>
+
+      <div class="sap-form-row">
+        <label class="sap-label">Tipo *:</label>
+        <p-dropdown
+          formControlName="tipo"
+          [options]="[
+            {label: 'Entregas a Rendir', value: 'ERE'},
+            {label: 'Reembolso', value: 'REE'},
+            {label: 'Anticipo al Proveedor', value: 'APR'},
+            {label: 'Caja Chica', value: 'CCH'}
+          ]"
+          optionLabel="label"
+          optionValue="value"
+          placeholder="Seleccionar tipo"
+          [class.sap-input-error]="objetoForm.get('tipo')?.invalid && objetoForm.get('tipo')?.touched">
+        </p-dropdown>
+      </div>
+
+      <div class="sap-form-row" *ngIf="isEditMode">
+        <div class="sap-checkbox-group">
+          <p-checkbox formControlName="activo" [binary]="true"></p-checkbox>
+          <label class="sap-label">Objeto Activo</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="sap-dialog-footer">
+      <button type="button" class="sap-button" (click)="showObjetoDialog = false">Cancelar</button>
+      <button type="submit" class="sap-button sap-button-success" [disabled]="objetoForm.invalid || loading">
+        {{isEditMode ? 'Actualizar' : 'Crear'}}
+      </button>
+    </div>
+  </form>
+</p-dialog>
+
+<!-- DIÁLOGO DE SOCIEDAD -->
+<p-dialog
+  header="{{isEditMode ? 'Editar Sociedad' : 'Crear Sociedad'}}"
+  [(visible)]="showSociedadDialog"
+  [modal]="true"
+  [closable]="true"
+  [style]="{width: '500px'}"
+  styleClass="sap-dialog">
+
+  <form [formGroup]="sociedadForm" (ngSubmit)="saveSociedad()">
+    <div class="sap-form-container">
+      <div class="sap-form-row">
+        <label class="sap-label">Código *:</label>
+        <input type="text" class="sap-input" formControlName="codigo"
+               [class.sap-input-error]="sociedadForm.get('codigo')?.invalid && sociedadForm.get('codigo')?.touched">
+      </div>
+
+      <div class="sap-form-row">
+        <label class="sap-label">Nombre *:</label>
+        <input type="text" class="sap-input" formControlName="nombre"
+               [class.sap-input-error]="sociedadForm.get('nombre')?.invalid && sociedadForm.get('nombre')?.touched">
+      </div>
+
+      <div class="sap-form-row" *ngIf="isEditMode">
+        <div class="sap-checkbox-group">
+          <p-checkbox formControlName="activo" [binary]="true"></p-checkbox>
+          <label class="sap-label">Sociedad Activa</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="sap-dialog-footer">
+      <button type="button" class="sap-button" (click)="showSociedadDialog = false">Cancelar</button>
+      <button type="submit" class="sap-button sap-button-success" [disabled]="sociedadForm.invalid || loading">
+        {{isEditMode ? 'Actualizar' : 'Crear'}}
+      </button>
+    </div>
+  </form>
+</p-dialog>
+
+<!-- DIÁLOGO DE PERMISOS -->
+<p-dialog
+  header="Gestión de Permisos"
+  [(visible)]="showPermisosDialog"
+  [modal]="true"
+  [closable]="true"
+  [style]="{width: '800px'}"
+  styleClass="sap-dialog">
+
+  <!-- Formulario para agregar permiso -->
+  <div class="sap-form-container">
+
+    <form [formGroup]="permisoForm" (ngSubmit)="addPermiso()">
+      <div class="sap-form-row">
+        <label class="sap-label">Rol *:</label>
+        <p-dropdown
+          formControlName="rolId"
+          [options]="roles"
+          optionLabel="nombre"
+          optionValue="id"
+          placeholder="Seleccionar rol">
+        </p-dropdown>
+      </div>
+
+      <div class="sap-form-row">
+        <label class="sap-label">Objeto *:</label>
+        <p-dropdown
+          formControlName="objetoId"
+          [options]="objetos"
+          optionLabel="nombre"
+          optionValue="id"
+          placeholder="Seleccionar objeto">
+        </p-dropdown>
+      </div>
+
+      <div class="sap-form-row">
+        <div class="sap-checkbox-group">
+          <p-checkbox formControlName="todasSociedades" [binary]="true"></p-checkbox>
+          <label class="sap-label">Todas las Sociedades</label>
+        </div>
+      </div>
+
+      <div class="sap-form-row" *ngIf="!permisoForm.get('todasSociedades')?.value">
+        <label class="sap-label">Sociedad:</label>
+        <p-dropdown
+          formControlName="sociedadId"
+          [options]="sociedades"
+          optionLabel="nombre"
+          optionValue="id"
+          placeholder="Seleccionar sociedad">
+        </p-dropdown>
+      </div>
+
+      <div class="sap-form-row">
+        <button type="submit" class="sap-button sap-button-success" [disabled]="permisoForm.invalid">
+          Agregar Permiso
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Lista de permisos actuales -->
+  <div class="sap-permisos-list">
+    <h4>Permisos Actuales</h4>
+    <table class="sap-table">
+      <thead>
+        <tr>
+          <th class="sap-th">Rol</th>
+          <th class="sap-th">Objeto</th>
+          <th class="sap-th">Sociedad</th>
+          <th class="sap-th">Estado</th>
+          <th class="sap-th">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let permiso of permisos" class="sap-table-row">
+          <td class="sap-td">{{permiso.rolCodigo}}</td>
+          <td class="sap-td">{{permiso.objetoCodigo}}</td>
+          <td class="sap-td">
+            <span *ngIf="permiso.todasSociedades" class="sap-badge sap-badge-info">Todas</span>
+            <span *ngIf="!permiso.todasSociedades">{{permiso.sociedadCodigo}}</span>
+          </td>
+          <td class="sap-td">
+            <span [class]="getStatusBadgeClass(permiso.activo)">
+              {{getStatusText(permiso.activo)}}
+            </span>
+          </td>
+          <td class="sap-td">
+            <button class="sap-button sap-button-delete" (click)="removePermiso(permiso)">
+              🗑️
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</p-dialog>
+
+<!-- DIÁLOGO DE BÚSQUEDA AVANZADA -->
+<p-dialog
+  header="Búsqueda Avanzada"
+  [(visible)]="showAdvancedSearchDialog"
+  [modal]="true"
+  [closable]="true"
+  [style]="{width: '700px'}"
+  styleClass="sap-dialog">
+
+  <form [formGroup]="advancedSearchForm" (ngSubmit)="executeAdvancedSearch()">
+    <div class="sap-form-container">
+      <!-- Campos de texto -->
+      <div class="sap-form-row">
+        <label class="sap-label">Username:</label>
+        <input type="text" class="sap-input" formControlName="username">
+      </div>
+
+      <div class="sap-form-row">
+        <label class="sap-label">Nombre:</label>
+        <input type="text" class="sap-input" formControlName="nombre">
+      </div>
+
+      <div class="sap-form-row">
+        <label class="sap-label">Email:</label>
+        <input type="email" class="sap-input" formControlName="email">
+      </div>
+
+      <!-- Filtros de estado -->
+      <div class="sap-form-row">
+        <label class="sap-label">Estado:</label>
+        <p-dropdown
+          formControlName="activo"
+          [options]="[{label: 'Todos', value: null}, {label: 'Activos', value: true}, {label: 'Inactivos', value: false}]"
+          optionLabel="label"
+          optionValue="value">
+        </p-dropdown>
+      </div>
+
+      <!-- Filtros múltiples -->
+      <div class="sap-form-row">
+        <label class="sap-label">Roles:</label>
+        <p-multiSelect
+          formControlName="roles"
+          [options]="roles"
+          optionLabel="nombre"
+          optionValue="codigoRol"
+          placeholder="Seleccionar roles">
+        </p-multiSelect>
+      </div>
+
+      <div class="sap-form-row">
+        <label class="sap-label">Objetos:</label>
+        <p-multiSelect
+          formControlName="objetos"
+          [options]="objetos"
+          optionLabel="nombre"
+          optionValue="codigoObjeto"
+          placeholder="Seleccionar objetos">
+        </p-multiSelect>
+      </div>
+
+      <!-- Rango de fechas -->
+      <div class="sap-form-row">
+        <label class="sap-label">Fecha Desde:</label>
+        <p-calendar formControlName="fechaCreacionDesde" dateFormat="dd/mm/yy"></p-calendar>
+      </div>
+
+      <div class="sap-form-row">
+        <label class="sap-label">Fecha Hasta:</label>
+        <p-calendar formControlName="fechaCreacionHasta" dateFormat="dd/mm/yy"></p-calendar>
+      </div>
+    </div>
+
+    <div class="sap-dialog-footer">
+      <button type="button" class="sap-button" (click)="clearAdvancedFilters()">Limpiar</button>
+      <button type="button" class="sap-button" (click)="showAdvancedSearchDialog = false">Cancelar</button>
+      <button type="submit" class="sap-button sap-button-success">Buscar</button>
+    </div>
+  </form>
+</p-dialog>
+
+<!-- DIÁLOGO DE IMPORTACIÓN -->
+<p-dialog
+  header="Importar Usuarios"
+  [(visible)]="showImportDialog"
+  [modal]="true"
+  [closable]="true"
+  [style]="{width: '500px'}"
+  styleClass="sap-dialog">
+
+  <div class="sap-form-container">
+    <p>Seleccione un archivo Excel (.xlsx) para importar usuarios masivamente.</p>
+    <p-fileUpload
+      mode="basic"
+      accept=".xlsx,.xls"
+      [auto]="true"
+      chooseLabel="Seleccionar Archivo"
+      (onUpload)="onFileUpload($event)">
+    </p-fileUpload>
+  </div>
+</p-dialog>
+
+<!-- Toast para notificaciones -->
+<p-toast></p-toast>
+
+<!-- Confirmación de diálogos -->
+<p-confirmDialog></p-confirmDialog>

@@ -1,0 +1,93 @@
+<div class="sap-screen">
+  <!-- Formulario compacto con 3 columnas -->
+  <div class="sap-form-compact">
+    <div class="sap-form-header">
+      <h3 class="sap-form-title">📋 Contabilizar Solicitud de Anticipo</h3>
+    </div>
+
+    <div class="sap-form-content">
+      <!-- Primera columna -->
+      <div class="sap-column">
+        <div class="sap-field-compact">
+          <label class="sap-label-compact">Solicitante</label>
+          <div class="sap-display-compact">{{ item?.solicitante || '-' }}</div>
+        </div>
+        <div class="sap-field-compact">
+          <label class="sap-label-compact">Fecha de Aprobación</label>
+          <div class="sap-display-compact">{{ item?.fecha_aprobacion ? (item.fecha_aprobacion | date:'dd.MM.yyyy') : '-' }}</div>
+        </div>
+        <div class="sap-field-compact">
+          <label class="sap-label-compact required">Fecha de Contabilización</label>
+          <input type="date"
+                 [ngModel]="datosUsuario.fechaContabilizacion"
+                 id="fechaContabilidad"
+                 class="sap-input-compact" [disabled]="disable"
+                 required>
+        </div>
+        <div class="sap-field-compact">
+          <label class="sap-label-compact">Orden de Compra</label>
+          <div class="sap-display-compact">{{ item?.tipo=='Logístico' ? item?.referencia : 'No aplica' }}</div>
+        </div>
+      </div>
+
+      <!-- Segunda columna -->
+      <div class="sap-column">
+        <div class="sap-field-compact">
+          <label class="sap-label-compact required">Clase de Documento</label>
+          <select id="claseDoc" class="sap-input-compact" [(ngModel)]="clase_doc_selected" [ngModelOptions]="{ standalone: true }" required [disabled]="disable">
+            <option value="">-- Seleccionar --</option>
+            @for (item of clase_doc; track item) {
+              <option [value]="item.value">{{item.value}} - {{item.label}}</option>
+            }
+          </select>
+        </div>
+        <div class="sap-field-compact">
+          <label class="sap-label-compact required">Indicador CME</label>
+          <select id="cme" class="sap-input-compact" [(ngModel)]="cme_selected" [ngModelOptions]="{ standalone: true }" required [disabled]="disable">
+            <option value="">-- Seleccionar --</option>
+            @for (item of cme; track item) {
+              <option [value]="item.value">{{item.value}} - {{item.label}}</option>
+            }
+          </select>
+        </div>
+        <div class="sap-field-compact">
+          <label class="sap-label-compact required">Vía de Pago</label>
+          <select id="valorPago" class="sap-input-compact" [(ngModel)]="via_pago_selected" [ngModelOptions]="{ standalone: true }" required [disabled]="disable">
+            <option value="">-- Seleccionar --</option>
+            @for (item of via_pago; track item) {
+              <option [value]="item.value">{{item.value}} - {{item.label}}</option>
+            }
+          </select>
+        </div>
+        <div class="sap-field-compact">
+          <label class="sap-label-compact">Documento de Anticipo</label>
+          <div class="sap-display-compact">{{ item?.anticipo?.nro_doc || 'Pendiente' }}</div>
+        </div>
+      </div>
+
+      <!-- Tercera columna -->
+      <div class="sap-column">
+        <div class="sap-field-compact">
+          <label class="sap-label-compact">Ejercicio Fiscal</label>
+          <div class="sap-display-compact"></div>
+        </div>
+        <div class="sap-field-compact">
+          <label class="sap-label-compact">Documento de Pago</label>
+          <div class="sap-display-compact">Pendiente</div>
+        </div>
+        <div class="sap-field-compact">
+          <label class="sap-label-compact">Ejercicio</label>
+          <div class="sap-display-compact sap-pending">Se asignará automáticamente</div>
+        </div>
+        <div class="sap-field-compact">
+          <button type="button"
+                  class="sap-button-compact sap-button-primary"
+                  (click)="contabilizarAnticipo()"
+                  [disabled]="(!clase_doc_selected || !cme_selected || !via_pago_selected) || disable">
+            ✓ Contabilizar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

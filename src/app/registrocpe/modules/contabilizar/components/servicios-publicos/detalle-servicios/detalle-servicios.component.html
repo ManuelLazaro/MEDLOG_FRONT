@@ -1,0 +1,944 @@
+@if (loading) {
+    <div
+            style="display: flex;width: 100% !important;min-height:700px">
+
+        <as-split
+                direction="horizontal"
+                unit="percent"
+                (dragEnd)="dragEndPercentWithWildcards($event)"
+                #split="asSplit">
+            <as-split-area
+                    [size]="42"
+                    #area1="asSplitArea"
+                    [ngStyle]="{height:'auto'}">
+                <div
+                        style="width: 100%;height:100%;min-height:700px">
+
+
+                    @if (loading) {
+                        <embed
+                                [src]="datapdf"
+                                height="100%"
+                                id="ruta_archivo_pdf"
+                                type="application/pdf"
+                                width="100%">
+                    }
+
+
+                </div>
+            </as-split-area>
+            <as-split-area
+                    [size]="58"
+                    #area2="asSplitArea"
+                    [ngStyle]="{overflowX:'visible'}">
+                <div
+                        [ngClass]="'flex flex-col '"
+                        class="flex-wrap"
+                        style="width: 100%;background: #C9D8E7">
+
+
+                    <div
+                            style="padding: 0px;background: #c9d8e7;">
+
+
+                        <div class="cabecera-contabilizacion h-full w-full">
+
+                              <div class="flex flex-row">
+                                  <div class="datos-1 ">
+                                      <div class="datos-1-child">
+                                          <div class="">
+                                              <div class="">
+                                                  <span>RUC</span>
+                                              </div>
+                                              <div class="">
+
+
+                                                  <input
+                                                          [disabled]="datosUsuario.status"
+                                                          [(ngModel)]="datosUsuario.ruc "
+                                                          id="ruc"
+                                                          name="fecha_emision"
+                                                          style="width: 125px;"
+                                                          type="text">
+                                              </div>
+                                          </div>
+                                          <div class="flex flex-row gap-x-2 cursor-pointer pr-2" >
+
+                                              <button
+                                                      (click)="rechazoManual=!rechazoManual"
+                                                      [disabled]="datosUsuario.status"
+                                                      appPreventDoubleClick
+                                                      class="btn btn-success"
+                                                      id="btn_rechazar"
+                                                      style="background: rgb(125 172 217) !important;padding: 7px;border: 1px solid rgb(125 172 217) !important;font-size: 11px;color: white;border-radius: 5px;width: 121px;height: 30px;margin-top: 3px;text-overflow: clip;overflow: hidden;">
+                                                  Rechazo Manual.
+                                              </button>
+
+                                              <div class="flex flex-row gap-x-2 items-center" [ngStyle]="{visibility:(!rechazoManual? 'hidden' : 'visible')}">
+                                                  <select #rechazo
+
+                                                          class="custom-select my-1 mr-sm-2"
+                                                          style="width: 100px;font-size: 12px;"
+                                                  >
+                                                      <option value="POR_RECIBO">Por Recibo</option>
+                                                      <option value="POR_OC">Por O/C</option>
+                                                  </select>
+                                                  <div class="">
+                                                      <button class="btn btn-success" (click)="rechazar()"
+                                                              style="background: rgb(185,144,40) !important;padding:7px;border: 1px solid #cec12d; font-size: 11px;color: white; border-radius: 5px; width: 80px;height: 30px;margin-top: 3px;">Enviar</button>
+                                                  </div>
+                                              </div>
+                                          </div>
+                                      </div>
+                                      <div class="datos-1-child">
+                                          <div class="">
+                                              <div class="">
+                                                  <span>Fecha Contabilización.</span>
+                                              </div>
+                                              <div class="">
+                                                  <input
+                                                          [(ngModel)]="datosUsuario.fechaContabilizacion"
+                                                          [disabled]="datosUsuario.status"
+                                                          id="fecha_conta"
+                                                          name="fecha_conta"
+                                                          style="width: 125px;"
+                                                          type="date">
+                                              </div>
+                                          </div>
+                                       <!--   <div class="">
+
+                                              <div class="text-no-cabeza">
+                                                  <span>Cond.Pago</span>
+                                              </div>
+                                              <div class="">
+
+                                                  @if(data.detalleSap.length>0){
+                                                      <input
+                                                              [value]="data.detalleSap[0].zterm"
+                                                              disabled=""
+                                                              id="cond_pago_conta"
+                                                              name="cond_pago_conta"
+                                                              style="width: 50px;"
+                                                              type="text">
+                                                  }
+
+
+                                              </div>
+
+
+                                          </div>-->
+                                      </div>
+                                      <div class="datos-1-child">
+                                          <div class="">
+                                              <div class="">
+                                                  <span>Fecha  Vencimiento</span>
+                                              </div>
+                                              <div class="">
+                                                  <input
+                                                          [disabled]="datosUsuario.status"
+
+                                                          [(ngModel)]="datosUsuario.fechaBase "
+                                                          id="fecha_vencimiento"
+                                                          name="fecha_vencimiento"
+                                                          style="width: 125px;"
+                                                          type="date">
+                                              </div>
+                                          </div>
+                                          <div class="">
+                                              <div class="text-no-cabeza">
+                                                  <span>Moneda</span>
+                                              </div>
+                                              <div class="">
+                                                  <input
+                                                          [(ngModel)]="datosUsuario.moneda"
+                                                          [disabled]="datosUsuario.status"
+                                                          id="moneda_conta"
+                                                          name="moneda_conta"
+                                                          style="width: 50px;"
+                                                          type="text">
+                                              </div>
+                                          </div>
+                                      </div>
+
+                                      <div class="datos-1-child">
+                                          <div class="">
+                                              <div class="">
+                                                  <span>Fecha de Emision</span>
+                                              </div>
+                                              <div class="">
+                                                  <input
+                                                          [disabled]="datosUsuario.status"
+
+                                                          [(ngModel)]="datosUsuario.fechaEmision "
+                                                          id="fecha_emision"
+                                                          name="fecha_emision"
+                                                          style="width: 125px;"
+                                                          type="date">
+                                              </div>
+                                          </div>
+                                          <div class="">
+                                              <div class="text-no-cabeza">
+                                                  <span>Sociedad</span>
+                                              </div>
+                                              <div class="">
+                                                  <input
+                                                          [(ngModel)]="datosUsuario.sociedad"
+                                                          [disabled]="datosUsuario.status"
+                                                          id="sociedad"
+                                                          name="moneda_conta"
+                                                          style="width: 50px;"
+                                                          type="text">
+                                              </div>
+                                          </div>
+
+                                      </div>
+
+                                      <div class="datos-1-child">
+                                          <div class="">
+                                              <div class="">
+                                                  <span>N° Comprobante</span>
+                                              </div>
+                                              <div class="">
+                                                  <input
+
+
+                                                          [(ngModel)]="datosUsuario.comprobante"
+                                                          id="comprobante"
+                                                          maxlength="25"
+                                                          name="comprobante"
+                                                          style="width: 125px;"
+
+                                                          type="text">
+                                              </div>
+                                          </div>
+                                          <div class="">
+                                              <div class="text-no-cabeza">
+                                                  <span>Clase. Doc.</span>
+                                              </div>
+                                              <div class="">
+                                                  <select
+
+                                                          [disabled]="datosUsuario.status"
+                                                          class="custom-select my-1 mr-sm-2 "
+                                                          id="clase_doc"
+                                                          [(ngModel)]="datosUsuario.clasedoc"
+                                                          name="indicador_ret"
+                                                          required=""
+                                                          style="width: 170px;font-size: 12px;">
+
+
+                                                      @for (item of data.claseDocumentos; track item) {
+                                                          <option
+                                                                  [value]="item?.blart">
+                                                  <span class="text-center">{{ item?.blart }}
+                                                      - {{ item?.ltext }}</span>
+                                                          </option>
+                                                      }
+                                                  </select>
+                                              </div>
+                                          </div>
+                                      </div>
+
+                                  </div>
+
+                                  <div class="datos-3 flex flex-row gap-x-2 pr-3">
+
+                                      <div class="span-text flex flex-col gap-y-3 w-full">
+                                          <div class="flex flex-row gap-x-0">
+
+
+                                              <span>Importe sin IGV</span>
+                                              <input
+                                                      [(ngModel)]="datosUsuario.importe"
+                                                      [disabled]="datosUsuario.status"
+
+                                                      id="importe"
+                                                      name="proveedor_conta"
+                                                      style="width: 20%;"
+                                                      type="number">
+                                              <div class="ml-3 cursor-pointer" style="width:20px;height: 20px" (click)="cargarDatos()">
+                                                  <svg clip-rule="evenodd" fill-rule="evenodd" stroke-linejoin="round" stroke-miterlimit="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m15.985 17.031c-1.479 1.238-3.384 1.985-5.461 1.985-4.697 0-8.509-3.812-8.509-8.508s3.812-8.508 8.509-8.508c4.695 0 8.508 3.812 8.508 8.508 0 2.078-.747 3.984-1.985 5.461l4.749 4.75c.146.146.219.338.219.531 0 .587-.537.75-.75.75-.192 0-.384-.073-.531-.22zm-5.461-13.53c-3.868 0-7.007 3.14-7.007 7.007s3.139 7.007 7.007 7.007c3.866 0 7.007-3.14 7.007-7.007s-3.141-7.007-7.007-7.007zm.741 8.499h-4.5c-.414 0-.75.336-.75.75s.336.75.75.75h4.5c.414 0 .75-.336.75-.75s-.336-.75-.75-.75zm3-2.5h-7.5c-.414 0-.75.336-.75.75s.336.75.75.75h7.5c.414 0 .75-.336.75-.75s-.336-.75-.75-.75zm0-2.5h-7.5c-.414 0-.75.336-.75.75s.336.75.75.75h7.5c.414 0 .75-.336.75-.75s-.336-.75-.75-.75z" fill-rule="nonzero"/></svg>
+                                              </div>
+                                          </div>
+                                          <div class="flex flex-row gap-x-0">
+                                              <span>IGV</span>
+                                              <input
+                                                      [(ngModel)]="datosUsuario.igv"
+                                                      id="igv"
+                                                      [disabled]="datosUsuario.status"
+                                                      name="proveedor_conta"
+                                                      style="width: 20%;"
+                                                      type="number">
+                                          </div>
+
+                                          <div class="flex flex-row gap-x-0">
+                                              <span>Importe Total</span>
+                                              <input
+                                                      [(ngModel)]="datosUsuario.importeTotal"
+                                                      id="importe_total"
+                                                      [disabled]="datosUsuario.status"
+                                                      name="proveedor_conta"
+                                                      style="width: 20%;"
+                                                      type="number">
+                                          </div>
+
+
+                                          <div class="flex flex-row gap-x-0 items-center">
+                                              <!--<span class="">Retenciones</span>
+                                              <div class="flex flex-col gap-y-0">
+
+                                                &lt;!&ndash;  <select
+                                                      #ret
+                                                      (change)="listaRetenciones(ret.value)"
+                                                      [disabled]="datosUsuario.status"
+                                                      [(ngModel)]="retencion1"
+                                                      class="custom-select my-1 mr-sm-2"
+                                                      id="indicador_tipo_ret"
+                                                      name="indicador_tipo_ret"
+                                                      style="width: 190px;font-size: 12px;">
+
+                                                      @if (!datosUsuario.status) {
+                                                          <option></option>
+                                                      } @else {
+                                                          <option
+                                                                  [value]="retencion"
+                                                                  selected>{{ retencion }}
+                                                          </option>
+                                                      }
+
+                                                      @for (item of data.retenciones; track item) {
+                                                          <option
+
+                                                                  [value]="item?.indicadorRetencion">
+                                                              {{ item?.descripcion }}
+                                                          </option>
+                                                      }
+
+
+                                                  </select>&ndash;&gt;
+
+
+                                                 &lt;!&ndash; <select
+                                                      #indiret
+                                                      [disabled]="datosUsuario.status"
+                                                      class="custom-select my-1 mr-sm-2"
+                                                      id="indicador_ret"
+                                                      [(ngModel)]="retencion2"
+                                                      name="indicador_ret"
+                                                      required=""
+                                                      style="width: 190px;font-size: 12px;">
+                                                      @if (datosUsuario.status) {
+                                                          <option
+                                                          ></option>
+                                                      } @else {
+                                                          <option
+                                                                  [value]="indicadorRetencion"
+                                                                  selected>{{ indicadorRetencion }}
+                                                          </option>
+
+                                                      }
+
+                                                      @for (item of retencionesselected; track item) {
+                                                          <option
+                                                                  [value]="item?.indicador_retencion">
+                                                              {{ item?.indicador_retencion }}
+                                                              - {{ item?.descripcion }}
+                                                          </option>
+                                                      }
+
+
+                                                  </select>&ndash;&gt;
+
+                                              </div>-->
+                                              <div class="" style="width:9%">
+                                                  Doc.
+                                                  SAP
+                                              </div>
+                                              <div class="flex flex-col justify-center items-center">
+                                                  <input
+                                                      #numfactsap
+                                                      [ngModel]="datosUsuario.docSap"
+                                                      disabled=""
+                                                      id="doc_sap_conta"
+                                                      name="doc_sap_conta"
+                                                      style="width: 100px;"
+                                                      type="text">
+                                                  <button
+                                                          (throttledClick)="contabilizar()"
+                                                          [throttleTime]="1000"
+                                                          [disabled]="datosUsuario.status"
+                                                          appPreventDoubleClick
+                                                          class="btn btn-success"
+                                                          id="btn_contabilizar"
+                                                          style="background: rgb(40, 185, 123) !important;padding:7px;border: 1px solid #2dce89; font-size: 11px;color: white; border-radius: 5px; width: 80px;height: 30px;margin-top: 3px;">
+                                                      Contabilizar
+                                                  </button>
+                                              </div>
+                                          </div>
+
+
+                                      </div>
+                                   <!--   <div class="span-data flex flex-col gap-y-3">
+
+
+
+
+                                          <div class="flex flex-row gap-x-2">
+
+                                          </div>
+                                      </div>-->
+
+
+                                  </div>
+                              </div>
+
+                            <div class="datos-2 justify-start mt-2">
+
+                                <div class="datos-1-child col-span-2">
+                                    <div class="w-full col-span-2 flex flex-row gap-x-0">
+                                        <div class="text-cabeza flex flex-row">
+                                            <span>Texto Cabecera</span>
+                                        </div>
+                                        <div class="w-auto ">
+                                            <input
+                                                    [disabled]="datosUsuario.status"
+
+                                                    [(ngModel)]="datosUsuario.cabecera"
+                                                    id="texto_cabecera"
+                                                    maxlength="25"
+                                                    name="texto_cabecera"
+                                                    style="width:400px"
+                                                    type="text">
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+
+
+                          </div>
+
+
+
+
+
+                        <div
+                                class="contenttablaff flex flex-col gap-y-0">
+
+                            <div
+                                    class="navs"
+                                    id="navs"
+                                    style="border-bottom:5px solid #8cb4dc">
+
+                                <ul
+                                        class="nav nav-tabs flex flex-row gap-x-3 px-3 "
+                                        style="
+
+    background: transparent;
+    border-bottom-width: 0px;
+
+    margin-left: 20px;
+">
+                                    <li
+
+                                            [ngClass]="indexvista==1 ? 'activetabs': 'noactivetabs'"
+                                            class="nav-item referencialink">
+                                        <a
+                                                class="nav-link  "
+                                                style="
+    background: transparent;font-weight: normal;padding-left: 40px;font-size: 14px;
+">
+
+                                            {{ data.detalleComprobante[0].escenario == 'L4' ? 'Referencia TM' : 'Referencia a Pedido' }}
+
+                                        </a>
+                                    </li>
+
+
+                                </ul>
+
+                            </div>
+
+                            <div
+                                    [ngClass]="indexvista==1 ? 'activecontent': 'noactivecontent'"
+                                    class="tablareferencia">
+
+
+                                @if (data.detalleComprobante.length>0){
+
+
+                                <table
+                                        class="tabla-detalle"
+                                        id="tabla_detalle responsive-table"
+                                >
+
+                                    <thead>
+                                    <tr
+                                            style="font-weight: bold; background: #c9d8e7;border: 4px solid #a9c6de;border-top-width: 0;">
+                                        <th
+                                                style="border: 0px;">
+                                        </th>
+                                        <th
+                                                class="w-5 "
+                                                style="font-weight: normal !important;">
+                                            HES/MIGO
+                                        </th>
+                                        <th
+                                                class="w-24 "
+                                                style="font-weight: normal !important;">
+                                            {{ data.detalleComprobante[0].escenario == 'L4' ? 'Ord. Porte' : 'GUIA' }}
+                                        </th>
+                                        <th
+                                                class="w-5"
+                                                style="font-weight: normal !important;">
+                                            Ord.
+                                            Compra
+                                        </th>
+                                        <th
+                                                class="w-80 px-2 "
+                                                style="font-weight: normal !important;">
+                                            Material
+                                            /Servicio/
+                                            Act.Fijo
+                                        </th>
+                                        <th
+                                                class="w-5"
+                                                style="font-weight: normal !important;">
+                                            Ind.
+                                            Ret.
+                                        </th>
+
+                                        <th
+                                                class="w-10"
+                                                style="font-weight: normal !important;">
+                                            Cuenta
+                                        </th>
+                                        <th
+                                                class="w-40"
+                                                style="font-weight: normal !important;">
+                                            Descripcion
+                                        </th>
+                                        <th
+                                                class="w-5"
+                                                style="font-weight: normal !important;">
+                                            Cant
+                                        </th>
+                                        <th
+                                                class=" w-32 px-2"
+                                                style="font-weight: normal !important;">
+                                            Importe
+                                        </th>
+                                        <th
+                                                class="w-5"
+                                                style="font-weight: normal !important;">
+                                            Impuesto
+                                        </th>
+
+                                    </tr>
+                                    </thead>
+
+
+                                    <tbody>
+
+                                        @for (item of data.detalleSap; track item) {
+                                            <tr
+                                                    style="background: #c9d8e7;">
+                                                <td (click)="item.open=!item.open"
+                                                    class="xl:w-6 cursor-pointer"
+                                                    style="border: none;">
+                                                    @if (item.posiciones.length > 1) {
+                                                        <i
+
+                                                                [ngClass]="item.open ? 'fas fa-chevron-down' : 'fas fa-chevron-right'"></i>
+                                                    }
+                                                </td>
+                                                <td
+                                                        style="border: solid 2px transparent;">
+                                                    <div
+                                                            class="cnthesmigo flex flex-row gap-x-4">
+                                                        <span>{{ item.posiciones[0].belnr }}</span>
+
+                                                    </div>
+
+                                                </td>
+
+
+                                                <td
+                                                        style="border: solid 2px transparent;">
+                                                    <div
+                                                            class="cnthesmigo flex flex-row gap-x-4">
+                        <span>
+                          {{ data.detalleComprobante[0].escenario == 'L4' ? item.posiciones[0].tor_ID : item.posiciones[0].guia_nro }}</span>
+                                                    </div>
+                                                </td>
+                                                <td
+                                                        class=""
+                                                        style="border: solid 2px transparent;">
+                                                    <div
+                                                            class="cnthesmigo flex flex-row gap-x-4">
+                                                        {{ item.posiciones[0].ebeln }}
+                                                        <!-- <a
+                                                           [href]="'http://192.168.160.40:8080/Dazzle/Contabilizar/descargarorden/'"
+                                                           target="_blank"><i
+                                                           class="fa fa-file"
+                                                           style="font-size: 12px; color: rgb(52, 97, 135);"></i></a>-->
+                                                    </div>
+                                                </td>
+
+                                                @if (item.posiciones.length == 1) {
+
+                                                    <td>
+                                                        <div
+                                                                class="detail-row-item text-left">
+                           <span
+                                   placement="top"
+                                   arrow
+                                   arrowPadding="8"
+
+                                   [ngxTooltip]="item.posiciones[0].n_material + '' +
+                          item.posiciones[0].t_breve_material"
+                                   style="text-overflow: ellipsis">{{ item.posiciones[0].n_material }}
+                               {{ item.posiciones[0].t_breve_material }}
+                       </span>
+                                                        </div>
+
+
+                                                    </td>
+                                                    <td>
+                                                        <div
+                                                                class="detail-row-item">
+
+                                                            {{ item.posiciones[0]?.indicador_retencion }}
+                                                            - {{ item.posiciones[0]?.descripcion_retencion }}
+                                                        </div>
+                                                    </td>
+
+                                                    <td>
+                                                        <div
+                                                                class="detail-row-item">
+                                                            <span> {{ item.posiciones[0]?.n_cuenta_mayor }}</span>
+                                                        </div>
+                                                    </td>
+
+
+                                                    <td>
+                                                        <div
+                                                                class="detail-row-item">
+
+                                                            {{ item.posiciones[0]?.t_n_cuenta_mayor }}
+                                                        </div>
+                                                    </td>
+
+
+                                                    <td>
+                                                        <div
+                                                                class="detail-row-item">
+
+                                                            {{ item.posiciones[0]?.cantidad }}
+                                                        </div>
+                                                    </td>
+                                                } @else {
+                                                    <td>
+
+                                                    </td>
+                                                    <td>
+
+                                                    </td>
+                                                    <td>
+
+                                                    </td>
+                                                    <td></td>
+                                                    <td></td>
+
+                                                }
+                                                <td>
+
+
+                                                    {{ sumarData(item.posiciones) }}&nbsp;
+                                                </td>
+                                                @if (item.posiciones.length == 1) {
+                                                    <td>
+                                                        <div
+                                                                class="detail-row-item">
+                                                            <!--<input
+                                                                    [disabled]="datosUsuario.status"
+                                                              [(ngModel)]="item.posiciones[0].mwskz"
+                                                              [ngModelOptions]="{standalone: true}"
+                                                              type="text"
+                                                              class="w-10 text-center">-->
+                                                            <select
+
+                                                                    [disabled]="datosUsuario.status"
+                                                                    class="custom-select my-1 mr-sm-2"
+                                                                    id="select_iva"
+                                                                    [(ngModel)]="item.posiciones[0].mwskz"
+                                                                    required=""
+                                                                    style="width: 50px;font-size: 12px;padding:0 10px !important;overflow: hidden !important;white-space: nowrap !important;">
+
+
+                                                                @for (item of data.indicadores; track item) {
+                                                                    <option
+                                                                            [value]="item?.indicadorIva">
+                                                                        <span style="text-overflow: ellipsis">{{ item?.indicadorIva }}
+                                                                            - {{ item?.denominacion }}</span>
+                                                                    </option>
+                                                                }
+
+
+                                                            </select>
+                                                        </div>
+
+
+                                                    </td>
+                                                } @else {
+                                                    <td></td>
+                                                }
+
+
+                                            </tr>
+                                            @if (item.open && item.posiciones.length > 1) {
+
+                                                @for (itempos of item.posiciones; track itempos) {
+
+                                                    <tr
+                                                            style="background: #c9d8e7;">
+                                                        <td
+                                                                class="xl:w-6 cursor-pointer"
+                                                                style="border: none;">
+
+                                                        </td>
+                                                        <td
+                                                                style="border: solid 2px transparent;">
+                                                            <div
+                                                                    class="cnthesmigo flex flex-row gap-x-4">
+
+                                                            </div>
+                                                        </td>
+
+                                                        <td
+                                                                style="border: solid 2px transparent;">
+                                                            <div
+                                                                    class="cnthesmigo flex flex-row gap-x-4">
+                                                                <span></span>
+                                                            </div>
+                                                        </td>
+                                                        <td
+                                                                class=""
+                                                                style="border: solid 2px transparent;">
+                                                            <div
+                                                                    class="cnthesmigo flex flex-row gap-x-4">
+
+
+                                                            </div>
+                                                        </td>
+
+
+                                                        <td>
+                                                            <div
+                                                                    class="detail-row-item text-left">
+                       <span
+
+                               style="text-overflow: ellipsis">{{ itempos.n_material }}
+                           {{ itempos.t_breve_material }}
+                       </span>
+                                                            </div>
+                                                        </td>
+                                                        <td>
+                                                            <div
+                                                                    class="detail-row-item text-left">
+
+                                  <span style="text-overflow: ellipsis">
+                                      {{ itempos.indicador_retencion }}
+                                      - {{ itempos.descripcion_retencion }}
+                                  </span>
+                                                            </div>
+                                                        </td>
+
+                                                        <td>
+                                                            <div
+                                                                    class="detail-row-item text-center">
+                                                                <span> {{ itempos.n_cuenta_mayor }}</span>
+                                                            </div>
+                                                        </td>
+
+                                                        <td>
+                                                            <div
+                                                                    class="detail-row-item text-center">
+                                                                {{ itempos.t_n_cuenta_mayor }}
+                                                            </div>
+                                                        </td>
+
+                                                        <td>
+                                                            <div
+                                                                    class="detail-row-item text-center">
+                                                                {{ itempos.cantidad }}
+                                                            </div>
+                                                        </td>
+                                                        <td>
+
+                                                            <div
+                                                                    class="detail-row-item text-center">
+                                                                {{ itempos.valor_neto | number:'1.2-3':'en-US' }}
+                                                            </div>
+                                                        </td>
+                                                        <td>
+                                                            <div
+                                                                    class="detail-row-item text-center">
+                                                                <!-- <input
+                                                                   [(ngModel)]="itempos.mwskz"
+                                                                   [ngModelOptions]="{standalone: true}"
+                                                                   type="text"
+                                                                   class="w-10 text-center">-->
+
+                                                                <select
+
+                                                                        [disabled]="datosUsuario.status"
+                                                                        class="custom-select my-1 mr-sm-2"
+                                                                        id="select_iva_item"
+                                                                        [(ngModel)]="itempos.mwskz"
+                                                                        required=""
+                                                                        style="width: 50px;font-size: 12px;padding:0 10px !important;overflow: hidden !important;white-space: nowrap !important;">
+                                                                    @for (item of data.indicadores; track item) {
+                                                                        <option
+                                                                                [value]="item?.indicadorIva">
+                                                                            {{ item?.indicadorIva }}
+                                                                            - {{ item?.denominacion }}
+                                                                        </option>
+                                                                    }
+
+
+                                                                </select>
+
+                                                            </div>
+
+                                                        </td>
+
+
+                                                    </tr>
+                                                }
+
+
+                                            }
+
+                                        }
+
+
+                                    </tbody>
+
+                                    <tfoot>
+
+                                    <tr
+                                            [style]="{background:'#e5f8dd'}">
+
+
+                                        <td
+                                                [style]="{background:'#e5f8dd'}"></td>
+
+                                        @for (dd of [1, 1, 1, 1, 1, 1, 1, 1]; track dd) {
+                                            <td
+                                                    [style]="{background:'#e5f8dd'}"></td>
+                                        }
+
+
+                                        <td
+                                                [style]="{background:'#e5f8dd'}">{{ calcularTotalPosiciones() | number:'1.2-3':'en-US' }}
+                                        </td>
+                                        <td
+                                                [style]="{background:'#e5f8dd'}"></td>
+
+                                    </tr>
+
+                                    </tfoot>
+                                </table>
+                                }
+                            </div>
+
+                        </div>
+
+
+                        <div
+                                class="wrap-items-file w-full  px-14 flex flex-row flex-wrap">
+
+                            @for (item of documentosOrdenados; track item; let ii = $index) {
+                                <div
+
+                                        class="wrap-file-items flex flex-wrap flex-col   container "
+                                        style="max-width: 150px !important;">
+
+                                    @if (ii <= 21) {
+                                        @for (subitem of item; track subitem) {
+                                            <div
+
+                                                    class="file-items flex flex-wrap flex-row"
+                                                    style=" max-width: 120px;
+                    display: flex;
+                    flex-direction: column;
+                     font-size: 11px;"
+                                            >
+
+                                                <app-file-item
+                                                        [icon]="'fa fa-file'"
+                                                        [link]="Config.API_URL + '/bandeja/archivo/' + subitem?.id"
+                                                        [tag]="subitem?.etiqueta"
+                                                        style="font-size: 12px; color: rgb(52, 97, 135);"
+                                                ></app-file-item>
+                                            </div>
+                                        }
+
+
+                                    }
+
+
+                                </div>
+                            }
+
+
+                        </div>
+
+
+                        <br
+                                clear="all">
+
+                    </div>
+
+
+                </div>
+            </as-split-area>
+        </as-split>
+    </div>
+
+}
+<p-dialog [(visible)]="visible_rechazo" [modal]="true" [style]="{maxHeight:'100%',background:'white',
+width:'500px'
+}" [position]="'top'"
+          [draggable]="false" [resizable]="true" [dismissableMask]="true">
+
+    <ng-template pTemplate="header">
+        <div class="modal-header flex flex-row w-full ">
+
+            <div class="a w-1/2">
+                <h3 class="modal-title py-5" id="exampleModalLabel" style="font-size: 21px;font-family: Rubik, sans-serif;color: rgb(49, 49, 49)">Rechazar Documento</h3>
+            </div>
+
+
+
+        </div>
+    </ng-template>
+
+
+
+
+
+
+    <ng-template pTemplate="footer"  >
+        <div class="xl:flex xl:flex-row   py-2 btn btn-secondary xl:w-full xl:h-10 xl:mb-3 xl:justify-end xl:items-end  "  (click)="this.visible_rechazo=!this.visible_rechazo"  >
+
+
+            <button type="button"  class="" > Cerrar</button>
+        </div>
+    </ng-template>
+</p-dialog>
+
+
+
+

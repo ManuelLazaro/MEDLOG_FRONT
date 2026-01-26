@@ -1,0 +1,395 @@
+@if (loading) {
+  <div class="pt-4">
+    <table>
+      <thead>
+      <tr>
+        <th [style]="{'width':'10px'}" >
+
+        </th>
+        <th>N° Comprobante</th>
+        <th>RUC</th>
+        <th>Proveedor</th>
+        <th>Moneda</th>
+        <th>Fecha Contabilizacion</th>
+        <th>Fecha Base Vencimiento</th>
+        <th>Condicion de Pago</th>
+        <th>Clase de Documento</th>
+
+        <th>Texto de Cabecera</th>
+
+        <th>N° Documento SAP</th>
+        <th>Contabilizar</th>
+      </tr>
+      </thead>
+      <tbody>
+
+
+        @for (item of data.comprobantes; track item.id) {
+
+          <tr>
+
+            <td [ngClass]="item.contabilizado ? 'filacontabilizada':''" [style]="{'width':'50px'}" (click)="togleRow(item)"    >
+
+              <i class="fas fa-chevron-down"></i>
+
+            </td>
+
+            <td [ngClass]="item.contabilizado ? 'filacontabilizada':''">{{ item.comprobante }}</td>
+            <td [ngClass]="item.contabilizado ? 'filacontabilizada':''">{{ item.ruc }}</td>
+            <td [ngClass]="item.contabilizado ? 'filacontabilizada':''">{{ item.razon_social }}</td>
+            <td [ngClass]="item.contabilizado ? 'filacontabilizada':''">{{ item.moneda }}</td>
+            <td [ngClass]="item.contabilizado ? 'filacontabilizada':''">
+              <input
+                [(ngModel)]="item.fecha_contabilizacion"
+                [disabled]="item.status"
+
+                name="fecha_conta"
+                style="width: 125px;"
+                type="date">
+
+            </td>
+            <td [ngClass]="item.contabilizado ? 'filacontabilizada':''">
+
+              <input
+                [(ngModel)]="item.fecha_base"
+                [disabled]="item.status"
+
+                name="fecha_conta"
+                style="width: 125px;"
+                type="date">
+
+            </td>
+            <td [ngClass]="item.contabilizado ? 'filacontabilizada':''">
+
+   <span class="p-input-icon-right ">
+                            <input [disabled]="item.status" type="text" [(ngModel)]="item.condicion_pago"
+                                   [ngModelOptions]="{standalone: true}">
+
+    </span>
+            </td>
+            <td [ngClass]="item.contabilizado ? 'filacontabilizada':''">
+              <select
+
+                [disabled]="item.status"
+                class="custom-select my-1 mr-sm-2 "
+                id="clase_doc"
+                [(ngModel)]="item.clase_doc"
+                name="indicador_ret"
+                required=""
+                style="width: 170px;font-size: 12px;">
+
+
+                @for (item of data.clase_doc; track item) {
+                  <option
+                    [value]="item?.blart">
+                                                <span class="text-center">{{ item?.blart }}
+                                                  - {{ item?.ltext }}</span>
+                  </option>
+                }
+
+
+              </select>
+
+
+            </td>
+
+
+            <td [ngClass]="item.contabilizado ? 'filacontabilizada':''">
+
+                <span class="p-input-icon-right ">
+                            <input [disabled]="item.status" type="text" [(ngModel)]="item.texto_cabecera"
+                                   [ngModelOptions]="{standalone: true}">
+
+    </span>
+
+            </td>
+
+
+
+            <td [ngClass]="item.contabilizado ? 'filacontabilizada':''">{{item.doc_sap}}</td>
+            <td [ngClass]="item.contabilizado ? 'filacontabilizada':''">
+              <button
+                (throttledClick)="contabilizar(item)"
+                [throttleTime]="1000"
+                [disabled]="item.status"
+                appPreventDoubleClick
+                class="btn btn-success"
+                id="btn_contabilizar"
+                style="background: rgb(40, 185, 123) !important;padding:7px;border: 1px solid #2dce89; font-size: 11px;color: white; border-radius: 5px; width: 80px;height: 30px;margin-top: 3px;">
+                Contabilizar
+              </button>
+            </td>
+          </tr>
+
+          <tr>
+            <td colspan="14" class="p-0" style="padding-top:0px !important;">
+
+
+
+
+
+
+
+
+              @if(item.open){
+                <div
+                  class="contenttablaff flex flex-col gap-y-0">
+
+                  <div
+                    class="navs"
+                    id="navs"
+                    style="border-bottom:5px solid #8cb4dc">
+
+                    <ul
+                      class="nav nav-tabs flex flex-row gap-x-3 px-3 "
+                      style="
+
+    background: transparent;
+    border-bottom-width: 0px;
+
+    margin-left: 20px;
+">
+                      <li
+
+                        [ngClass]="indexvista==1 ? 'activetabs': 'noactivetabs'"
+                        class="nav-item referencialink">
+                        <a
+                          class="nav-link  "
+                          style="
+    background: transparent;font-weight: normal;padding-left: 40px;font-size: 14px;
+">
+
+                          Posiciones
+
+                        </a>
+                      </li>
+
+
+                    </ul>
+
+                  </div>
+
+                  <div
+                    [ngClass]="indexvista==1 ? 'activecontent': 'noactivecontent'"
+                    class="tablareferencia">
+                <table
+                  class="tabla-detalle"
+                  id="tabla_detalle responsive-table"
+                >
+
+                  <thead>
+                  <tr
+                    style="font-weight: normal !important; background: #c9d8e7;border: 4px solid #a9c6de;border-top-width: 0;">
+
+                    <th
+                      class="w-5 "
+                      style="font-weight: normal !important;">
+                      Cta.mayor
+                    </th>
+                    <th
+                      class="w-24 "
+                      style="font-weight: normal !important;">
+                      Texto
+                    </th>
+                    <th
+                      class="w-24 "
+                      style="font-weight: normal !important;">
+                      Debe/Haber
+                    </th>
+                    <th
+                      class="w-5"
+                      style="font-weight: normal !important;">
+                      Importe.
+                    </th>
+                    <th
+                      class="w-5 px-2 "
+                      style="font-weight: normal !important;">
+                      CeCo
+                    </th>
+
+
+                    <th
+                      class="w-10"
+                      style="font-weight: normal !important;">
+                      Cuenta
+                    </th>
+
+                    <th
+                      class="w-10"
+                      style="font-weight: normal !important;">
+                      Elemento PEP
+                    </th>
+                    <th
+                      class="w-10"
+                      style="font-weight: normal !important;">
+                      Orden
+                    </th>
+
+                    <th
+                      class="w-10"
+                      style="font-weight: normal !important;">
+                      Impuesto
+                    </th>
+
+                  </tr>
+                  </thead>
+
+
+                  <tbody>
+
+                    @for (item1 of item.posiciones; track item1) {
+                      <tr
+                        style="background: #c9d8e7;">
+
+
+                        <td
+                          style="border: solid 2px transparent;">
+                          <div
+                            class="cnthesmigo flex flex-row gap-x-4">
+    <span class="p-input-icon-right ">
+                            <input [disabled]="item.status" type="text" [(ngModel)]="item1.GL_ACCOUNT" [ngModelOptions]="{standalone: true}">
+                            <i class="pi pi-search cursor-pointer" (click)="cargarTabla('CUENTA DE MAYOR',item,'cuenta_mayor')"  ></i>
+    </span>
+
+                          </div>
+                        </td>
+
+                        <td
+                          style="border: solid 2px transparent;">
+                          <div
+                            class="cnthesmigo flex flex-row gap-x-4">
+
+
+                            <input [disabled]="item.status" type="text" [(ngModel)]="item1.ITEM_TEXT" [ngModelOptions]="{standalone: true}">
+
+                          </div>
+                        </td>
+
+                        <td
+                          style="border: solid 2px transparent;">
+                          <div
+                            class="cnthesmigo flex flex-row gap-x-4">
+                            <select [ngModelOptions]="{standalone: true}"
+
+                                    class="custom-select my-1 mr-sm-2"
+                                    id="select_iva_item"
+                                    [(ngModel)]="item1.BSCHL"
+                                    [disabled]="item.status"
+                                    style="width: 100px;font-size: 12px;padding:0 10px !important;overflow: hidden !important;white-space: nowrap !important;">
+                              <option value="31">Haber</option>
+                              <option value="40">Debe</option>
+
+
+
+
+                            </select>
+
+
+                          </div>
+                        </td>
+                        <td
+                          style="border: solid 2px transparent;">
+                          <input [disabled]="item.status" type="text" [(ngModel)]="item1.AMT_DOCCUR" [ngModelOptions]="{standalone: true}">
+                        </td>
+
+                        <td
+                          style="border: solid 2px transparent;">
+                           <span class="p-input-icon-right ">
+                          <input [disabled]="item.status" type="text" [(ngModel)]="item1.COSTCENTER" [ngModelOptions]="{standalone: true}">
+                          <i class="pi pi-search cursor-pointer" (click)="cargarTabla('CENTRO DE COSTO',item,'centro_coste')"  ></i>
+                           </span>
+                        </td>
+
+
+                        <td
+                          style="border: solid 2px transparent;">
+                          <input [disabled]="item.status" type="text" [(ngModel)]="item1.cuenta_mayor" [ngModelOptions]="{standalone: true}">
+                        </td>
+
+                        <td
+                          style="border: solid 2px transparent;">
+                          <input [disabled]="item.status" type="text" [(ngModel)]="item1.WBS_ELEMENT" [ngModelOptions]="{standalone: true}">
+                        </td>
+
+                        <td
+                          style="border: solid 2px transparent;">
+                          <input [disabled]="item.status" type="text" [(ngModel)]="item1.ORDERID" [ngModelOptions]="{standalone: true}">
+                        </td>
+
+
+                        <td
+                          style="border: solid 2px transparent;">
+
+
+                          <select
+
+                            [disabled]="item.status"
+                            class="custom-select my-1 mr-sm-2"
+
+                            [(ngModel)]="item1.TAX_CODE"
+                            required=""
+                            style="width: 50px;font-size: 12px;padding:0 10px !important;overflow: hidden !important;white-space: nowrap !important;">
+
+
+                            @for (item of data.indicadores_iva; track item) {
+                              <option
+                                [value]="item?.indicadorIva">
+                                                                        <span
+                                                                          style="text-overflow: ellipsis">{{ item?.indicadorIva }}
+                                                                          - {{ item?.denominacion }}</span>
+                              </option>
+                            }
+
+
+                          </select>
+                        </td>
+
+
+                      </tr>
+
+
+                    }
+
+
+                  </tbody>
+
+                  <tfoot>
+
+                  <tr
+                    [style]="{background:'#e5f8dd'}">
+
+
+                    <td
+                      [style]="{background:'#e5f8dd'}"></td>
+
+                    @for (dd of [1, 1, 1, 1, 1, 1, 1, 1,1]; track dd) {
+                      <td
+                        [style]="{background:'#e5f8dd'}"></td>
+                    }
+
+
+
+                    <td
+                      [style]="{background:'#e5f8dd'}"></td>
+
+                  </tr>
+
+                  </tfoot>
+                </table>
+                </div>
+
+                </div>
+              }
+
+              </td>
+          </tr>
+
+
+        }
+
+      </tbody>
+    </table>
+
+  </div>
+
+}

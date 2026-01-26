@@ -1,0 +1,112 @@
+<table
+  class=""
+  style="width: auto !important;">
+  <tbody>
+
+    @for ( sap of datacom;track sap.comprobante){
+      <tr style="background: white;">
+        <td >
+
+          <a class=" "   [href]="Config.API_URL + '/bandeja/archivo/' + sap?.id" target="_blank"><i class="far fa-file-archive fa-lg"> </i></a>
+        </td>
+        <td style="">{{sap?.name}}   {{sap?.comprobante}}<br /></td>
+        <td style="text-align: right">{{Number(sap?.monto).toFixed(2) | number:'1.2-3':'en-US'  }}</td>
+        <td><app-badge [props]="validacionFacturaSap(sap)"></app-badge></td>
+      </tr>
+
+    }
+
+
+    @for (hesmigo of data; track hesmigo) {
+      <tr
+        style="background: white;">
+        <td
+          class="">
+          <input
+            class="hidencheck"
+            type="checkbox"
+            [value]="hesmigo?.numeroDocumento"
+            #check/>
+
+
+
+          <a
+           (click)="openFile(hesmigo?.idFile)"
+            target="_blank"><i
+            class="far fa-file-archive fa-lg" [ngStyle]="{opacity: (hesmigo?.idFile==0 || hesmigo.idFile== null)  ? 0 : 1}"></i></a>
+        </td>
+        <td>
+          <span> {{ hesmigo?.etiqueta }} {{ hesmigo?.numeroDocumento }}</span>
+          <br/>
+        </td>
+        <td
+          style="text-align: right">{{ hesmigo.neto.toFixed(2) | number:'1.2-3':'en-US' }}
+        </td>
+
+
+        @if (datacom.length > 0) {
+
+          @if (datacom[0]?.contabilizadoSap == 0 || datacom[0]?.contabilizadoSap == null; ) {
+            <td>
+
+
+
+              <app-badge
+                [props]="SAP_BADGE(hesmigo,null,fondoContabilizar,mensajeFinal)"></app-badge>
+
+
+            </td>
+          } @else {
+            <td
+              style="font-weight: bold">
+
+              <app-badge
+                [props]="sap_documentoContabilizado"></app-badge>
+            </td>
+          }
+
+
+        } @else {
+          <td
+            style="font-weight: bold">
+
+            <app-badge
+              [props]="sap_documentoContabilizado"></app-badge>
+          </td>
+        }
+
+
+      </tr>
+    }
+
+
+    @if (data.length > 0) {
+      <tr
+      >
+
+        <td
+          colspan="2">
+          TOLERANCIA
+          <span
+            style="padding-left: 25px;">{{ datacom.length > 0 ? datacom[0]?.moneda : '' }}</span>
+        </td>
+
+        <td>
+
+
+          {{ importeFinal }}
+
+        </td>
+        <td>
+          <app-badge
+            [props]="mensajeFinal"></app-badge>
+
+        </td>
+
+
+      </tr>
+    }
+
+
+  </tbody>
+</table>

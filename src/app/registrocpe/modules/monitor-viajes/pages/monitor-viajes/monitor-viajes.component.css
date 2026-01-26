@@ -1,0 +1,610 @@
+.wrap-controls-primary {
+  display: flex;
+  flex-direction: row;
+}
+
+.wraper-controls {
+  background: #f5f5f5;
+}
+
+input {
+  outline: none;
+  border: 1px solid #e4e7ea;
+}
+
+.monitor-viajes-content-table {
+  background: #F5F5F5;
+}
+
+.icon {
+  margin-right: 8px;
+}
+
+.aprobado {
+  color: #63E6BE;
+}
+
+.rechazado {
+  color: red;
+}
+
+.pendiente {
+  color: #FF8C00;
+}
+
+.no-aplica {
+  color: #000000 !important;
+}
+
+/* Estilo específico para el ícono ⊖ (minus-circle) en gris oscuro */
+.fa-minus-circle {
+  color: #FF8C00 !important;
+}
+
+table {
+  background: white;
+  table-layout: inherit;
+  position: relative;
+  width: 100%;
+}
+
+tr th {
+  background: #e2eaf3;
+  font-size: 12px;
+  font-family: "72", "72full", Arial, Helvetica, sans-serif;
+  padding: 4px 10px;
+  height: 40px;
+}
+
+tr td {
+  border: solid 1px #e9ecef;
+  font-size: 13px;
+  font-family: "72", "72full", Arial, Helvetica, sans-serif;
+  text-align: center;
+  background: white;
+  padding-top: 8px;
+  padding-right: 2px;
+  padding-left: 2px;
+  padding-bottom: 8px;
+}
+
+.filacontabilizada {
+  background: #AEEB95 !important;
+}
+
+.filarechazada {
+  background: #f38888 !important;
+}
+
+.ponerver {
+  background: #AEEB95 !important;
+}
+
+.vacio {
+  display: flex !important;
+}
+
+/* Estilos para el ícono de PDF */
+.monitor-viajes-content-table .fas.fa-file-pdf {
+  transition: all 0.2s ease;
+  font-size: 14px;
+}
+
+.monitor-viajes-content-table .fas.fa-file-pdf:hover {
+  transform: scale(1.1);
+  opacity: 0.8;
+}
+
+/* Estilos para el ícono de PDF deshabilitado */
+.monitor-viajes-content-table .fas.fa-file-pdf[style*="color: #ccc"] {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+::ng-deep pagination-controls .ngx-pagination {
+  margin: 0;
+  padding: 0 !important;
+}
+
+::ng-deep pagination-controls .current,
+::ng-deep pagination-controls .pagination-next,
+::ng-deep pagination-controls .pagination-previous,
+::ng-deep pagination-controls a[tabindex="0"] {
+  text-decoration: none !important;
+  padding: 5px 14px !important;
+}
+
+/* ===========================
+   ESTILOS SAP PARA FILTROS
+   =========================== */
+
+/* Variables SAP */
+:host ::ng-deep {
+  --sap-background: #e2eaf3;
+  --sap-surface: #ffffff;
+  --sap-border: #a9c6de;
+  --sap-border-dark: #3b6e99;
+  --sap-text: #000000;
+  --sap-text-secondary: #29347a;
+  --sap-blue: #3b6e99;
+  --sap-blue-hover: #29347a;
+  --sap-medium: #c9d8e7;
+  --sap-light: #e2eaf3;
+  --sap-small: #a9c6de;
+  --sap-shadow: inset -1px -1px 0 #a9c6de, inset 1px 1px 0 #ffffff;
+}
+
+/* Etiquetas de formulario SAP */
+.sap-label {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 11px;
+  font-weight: bold;
+  color: var(--sap-text);
+  margin-bottom: 4px;
+}
+
+/* Campos de formulario */
+.sap-form-field {
+  min-width: 200px;
+}
+
+/* Botón SAP */
+.sap-button {
+  background: linear-gradient(to bottom, var(--sap-surface), var(--sap-light));
+  border: 1px solid var(--sap-border);
+  color: var(--sap-text);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 11px;
+  padding: 6px 12px;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: var(--sap-shadow);
+}
+
+.sap-button:hover {
+  background: var(--sap-small);
+  border-color: var(--sap-border-dark);
+}
+
+.sap-button:active {
+  background: linear-gradient(to bottom, var(--sap-light), var(--sap-surface));
+  box-shadow: inset 1px 1px 0 #a9c6de, inset -1px -1px 0 #ffffff;
+}
+
+/* ===========================
+   ESTILOS PRIMENG DROPDOWN
+   =========================== */
+
+::ng-deep .sap-dropdown {
+  width: 100% !important;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
+  font-size: 11px !important;
+}
+
+::ng-deep .sap-dropdown .p-dropdown {
+  background: var(--sap-surface) !important;
+  border: 1px solid var(--sap-border) !important;
+  border-radius: 2px !important;
+  height: 28px !important;
+  box-shadow: var(--sap-shadow) !important;
+}
+
+::ng-deep .sap-dropdown .p-dropdown:hover {
+  border-color: var(--sap-border-dark) !important;
+}
+
+::ng-deep .sap-dropdown .p-dropdown:focus,
+::ng-deep .sap-dropdown .p-dropdown.p-focus {
+  outline: 2px solid var(--sap-blue) !important;
+  outline-offset: 1px !important;
+  border-color: var(--sap-blue) !important;
+}
+
+::ng-deep .sap-dropdown .p-dropdown-label {
+  font-size: 11px !important;
+  padding: 4px 8px !important;
+  color: var(--sap-text) !important;
+}
+
+::ng-deep .sap-dropdown .p-dropdown-trigger {
+  width: 24px !important;
+  background: linear-gradient(to bottom, var(--sap-surface), var(--sap-light)) !important;
+  border-left: 1px solid var(--sap-border) !important;
+}
+
+::ng-deep .p-dropdown-panel {
+  background: var(--sap-surface) !important;
+  border: 1px solid var(--sap-border-dark) !important;
+  border-radius: 2px !important;
+  box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2) !important;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
+  font-size: 11px !important;
+}
+
+::ng-deep .p-dropdown-panel .p-dropdown-header {
+  background: var(--sap-light) !important;
+  border-bottom: 1px solid var(--sap-border) !important;
+  padding: 4px !important;
+}
+
+::ng-deep .p-dropdown-panel .p-dropdown-filter {
+  font-size: 11px !important;
+  padding: 4px 8px !important;
+  border: 1px solid var(--sap-border) !important;
+  border-radius: 2px !important;
+}
+
+::ng-deep .p-dropdown-panel .p-dropdown-filter:focus {
+  outline: 2px solid var(--sap-blue) !important;
+  outline-offset: 1px !important;
+}
+
+::ng-deep .p-dropdown-panel .p-dropdown-items {
+  padding: 0 !important;
+}
+
+::ng-deep .p-dropdown-panel .p-dropdown-item {
+  padding: 4px 8px !important;
+  font-size: 11px !important;
+  color: var(--sap-text) !important;
+}
+
+::ng-deep .p-dropdown-panel .p-dropdown-item:hover {
+  background: var(--sap-small) !important;
+}
+
+::ng-deep .p-dropdown-panel .p-dropdown-item.p-highlight {
+  background: var(--sap-blue) !important;
+  color: white !important;
+}
+
+/* ===========================
+   ESTILOS PRIMENG CALENDAR
+   =========================== */
+
+::ng-deep .sap-calendar {
+  width: 100% !important;
+}
+
+::ng-deep .sap-calendar .p-calendar {
+  width: 100% !important;
+}
+
+::ng-deep .sap-calendar .p-inputtext {
+  background: var(--sap-surface) !important;
+  border: 1px solid var(--sap-border) !important;
+  border-radius: 2px !important;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
+  font-size: 11px !important;
+  padding: 4px 8px !important;
+  height: 28px !important;
+  box-shadow: var(--sap-shadow) !important;
+}
+
+::ng-deep .sap-calendar .p-inputtext:hover {
+  border-color: var(--sap-border-dark) !important;
+}
+
+::ng-deep .sap-calendar .p-inputtext:focus {
+  outline: 2px solid var(--sap-blue) !important;
+  outline-offset: 1px !important;
+  border-color: var(--sap-blue) !important;
+}
+
+::ng-deep .sap-calendar .p-datepicker-trigger {
+  background: linear-gradient(to bottom, var(--sap-surface), var(--sap-light)) !important;
+  border: 1px solid var(--sap-border) !important;
+  border-left: none !important;
+  color: var(--sap-text) !important;
+  width: 28px !important;
+  height: 28px !important;
+}
+
+::ng-deep .sap-calendar .p-datepicker-trigger:hover {
+  background: var(--sap-small) !important;
+}
+
+::ng-deep .p-datepicker {
+  background: var(--sap-surface) !important;
+  border: 1px solid var(--sap-border-dark) !important;
+  border-radius: 3px !important;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
+  font-size: 11px !important;
+}
+
+::ng-deep .p-datepicker .p-datepicker-header {
+  background: linear-gradient(to bottom, var(--sap-medium), var(--sap-small)) !important;
+  border-bottom: 1px solid var(--sap-border) !important;
+  padding: 8px !important;
+}
+
+::ng-deep .p-datepicker .p-datepicker-title {
+  font-size: 11px !important;
+  font-weight: bold !important;
+  color: var(--sap-text-secondary) !important;
+}
+
+::ng-deep .p-datepicker table td {
+  padding: 2px !important;
+}
+
+::ng-deep .p-datepicker table td > span {
+  width: 28px !important;
+  height: 28px !important;
+  font-size: 11px !important;
+  border-radius: 2px !important;
+}
+
+::ng-deep .p-datepicker table td > span:hover {
+  background: var(--sap-small) !important;
+}
+
+::ng-deep .p-datepicker table td > span.p-highlight {
+  background: var(--sap-blue) !important;
+  color: white !important;
+}
+
+/* ===========================
+   ESTILOS PRIMENG INPUTNUMBER
+   =========================== */
+
+::ng-deep .sap-input-number {
+  width: 100% !important;
+}
+
+::ng-deep .sap-input-number .p-inputnumber {
+  width: 100% !important;
+}
+
+::ng-deep .sap-input-number .p-inputtext {
+  background: var(--sap-surface) !important;
+  border: 1px solid var(--sap-border) !important;
+  border-radius: 2px !important;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
+  font-size: 11px !important;
+  padding: 4px 8px !important;
+  height: 28px !important;
+  box-shadow: var(--sap-shadow) !important;
+  width: 100% !important;
+}
+
+::ng-deep .sap-input-number .p-inputtext:hover {
+  border-color: var(--sap-border-dark) !important;
+}
+
+::ng-deep .sap-input-number .p-inputtext:focus {
+  outline: 2px solid var(--sap-blue) !important;
+  outline-offset: 1px !important;
+  border-color: var(--sap-blue) !important;
+}
+
+/* Toolbar de contabilización masiva */
+.sap-toolbar {
+  background: linear-gradient(to bottom, var(--sap-light), var(--sap-medium));
+  border: 1px solid var(--sap-border);
+  padding: 8px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 11px;
+  margin-bottom: 0;
+}
+
+.sap-contabilizacion-masiva {
+  border-top: 2px solid var(--sap-border-dark);
+  background: linear-gradient(to bottom, var(--sap-medium), var(--sap-small));
+}
+
+.sap-toolbar-left,
+.sap-toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Grupo de checkbox */
+.sap-checkbox-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  background: var(--sap-surface);
+  border: 1px solid var(--sap-border);
+  border-radius: 2px;
+}
+
+.sap-checkbox-group label {
+  font-size: 11px;
+  font-weight: bold;
+  color: var(--sap-text);
+  margin: 0;
+  cursor: pointer;
+}
+
+.sap-checkbox {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  cursor: pointer;
+}
+
+.sap-checkbox:focus {
+  outline: 2px solid var(--sap-blue);
+  outline-offset: 1px;
+}
+
+/* Botones SAP */
+.sap-button {
+  background: linear-gradient(to bottom, var(--sap-surface), var(--sap-light));
+  border: 1px solid var(--sap-border);
+  color: var(--sap-text);
+  padding: 6px 12px;
+  font-size: 11px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  cursor: pointer;
+  border-radius: 2px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 24px;
+  box-sizing: border-box;
+  transition: all 0.2s ease-in-out;
+}
+
+.sap-button:hover:not(:disabled) {
+  background: var(--sap-small);
+  border-color: var(--sap-blue);
+}
+
+.sap-button:active:not(:disabled) {
+  background: linear-gradient(to bottom, var(--sap-light), var(--sap-surface));
+  box-shadow: inset 1px 1px 0 var(--sap-border), inset -1px -1px 0 var(--sap-surface);
+}
+
+.sap-button:disabled {
+  background: var(--sap-gray);
+  color: var(--sap-text-secondary);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.sap-button-create {
+  color: var(--sap-text-secondary);
+  font-weight: bold;
+}
+
+.sap-button-delete {
+  color: #d32f2f;
+}
+
+.sap-button-success {
+  background: var(--sap-green);
+  color: var(--sap-text);
+}
+
+.sap-icon {
+  font-size: 12px;
+  line-height: 1;
+}
+
+/* Badges SAP */
+.sap-badge {
+  display: inline-block;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-size: 9px;
+  font-weight: bold;
+  color: var(--sap-text);
+  border: 1px solid var(--sap-border);
+  white-space: nowrap;
+}
+
+.sap-badge-info {
+  background: var(--sap-small);
+  color: var(--sap-text);
+}
+
+.sap-badge-warning {
+  background: var(--sap-yellow);
+  color: var(--sap-text);
+}
+
+.sap-badge-error {
+  background: var(--sap-red);
+  color: var(--sap-text);
+}
+
+.sap-badge-success {
+  background: var(--sap-green);
+  color: var(--sap-text);
+}
+
+/* Responsive para toolbar */
+@media (max-width: 768px) {
+  .sap-toolbar {
+    flex-direction: column;
+    gap: 8px;
+    align-items: stretch;
+  }
+
+  .sap-toolbar-left,
+  .sap-toolbar-right {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .sap-button {
+    font-size: 10px;
+    padding: 4px 8px;
+  }
+
+  .sap-badge {
+    font-size: 8px;
+    padding: 1px 4px;
+  }
+}
+
+@media (max-width: 480px) {
+  .sap-toolbar-left,
+  .sap-toolbar-right {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .sap-checkbox-group {
+    justify-content: center;
+  }
+}
+
+/* Ajustes específicos para integración con la tabla existente */
+tr .sap-toolbar {
+  margin: 0;
+  border-left: none;
+  border-right: none;
+  border-radius: 0;
+}
+
+.no-padding .sap-toolbar {
+  border-top: 2px solid var(--sap-border-dark);
+}
+
+/* Efectos visuales adicionales */
+.sap-button:hover .sap-icon {
+  transform: scale(1.1);
+}
+
+.sap-badge {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-2px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Validation error message */
+.sap-validation-error {
+  color: #d32f2f;
+  font-size: 11px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin-top: 4px;
+  padding: 4px 8px;
+  background-color: #ffebee;
+  border: 1px solid #ffcdd2;
+  border-radius: 2px;
+  display: block;
+}
+
+/* Calendar error state */
+::ng-deep .sap-calendar-error .p-inputtext {
+  border-color: #d32f2f !important;
+  box-shadow: inset 0 0 0 1px #d32f2f !important;
+}
+
+::ng-deep .sap-calendar-error .p-datepicker-trigger {
+  border-color: #d32f2f !important;
+  border-left-color: #d32f2f !important;
+}

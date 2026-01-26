@@ -1,0 +1,21 @@
+<c-progress-stacked >
+
+    @if (opcion==0){
+        <c-progress [value]="dazzle" color="success" [max]="total"     >
+
+        </c-progress>
+        <c-progress [value]="nodazzle" color="danger"  [max]="total"  >
+
+        </c-progress>
+    } @else if (opcion==1){
+        <c-progress [value]="dazzle" color="success" [max]="total"   />
+    } @else if(opcion==2) {
+        <c-progress [value]="nodazzle" color="danger"  [max]="total"  />
+    }
+
+
+
+
+
+
+</c-progress-stacked>

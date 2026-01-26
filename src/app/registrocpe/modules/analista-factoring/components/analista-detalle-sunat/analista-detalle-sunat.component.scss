@@ -1,0 +1,192 @@
+.accordion {
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  background: white !important;
+}
+
+.accordion-item {
+  border-bottom: 1px solid #ddd;
+
+}
+
+.accordion-header {
+  padding: 15px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  background-color: #f7f7f7;
+}
+
+.accordion-content {
+  display: none;
+  /*padding: 15px;*/
+  transition: all 0.3s ease-in-out;
+}
+
+.accordion-content.active {
+  display: block;
+}
+.wrap-correo-detalle {
+  background: white !important;
+}
+.correo-detalle-header {
+  span {
+    font-size: 11px;
+  }
+  span:first-child {
+    color: #4472C4;
+    font-size: 12px;
+  }
+}
+.wrap-body-detalle {
+  .recepcion-documentos {
+    border: solid 1px lightgrey !important;
+
+
+    font-weight: bold;
+  }
+  .validacion-sunat {
+    border: solid 1px lightgrey !important;
+  }
+
+
+
+
+
+  .validacion-sap {
+    border: solid 1px lightgrey !important;
+  }
+}
+.titlecolumn {
+  padding-bottom: 10px;
+  border-bottom-width: 1px !important;
+  border-bottom-style: solid !important;
+  border-bottom-color: lightgrey !important;
+}
+.topsunat {
+  border-right-width: 1px !important;
+  border-right-style: solid !important;
+  border-right-color: lightgrey !important;
+  border-left-width: 1px !important;
+  border-left-style: solid !important;
+  border-left-color: lightgrey !important;
+  border-bottom-width: 1px !important;
+  border-bottom-style: solid !important;
+  border-bottom-color: lightgrey !important;
+}
+.midsunat {
+  border-bottom-width: 1px !important;
+  border-bottom-style: solid !important;
+  border-bottom-color: lightgrey !important;
+}
+
+\:host ::ng-deep .p-accordion .p-accordion-tab .p-accordion-content {
+  padding: 0;
+}
+th,
+td {
+  border: 1px solid #dee2e6;
+  padding: 8px 10px !important;
+  vertical-align: top !important;
+  line-height: 16px;
+}
+table {
+  height: auto !important;
+}
+div {
+  border: solid 0px blue;
+}
+.title {
+  min-width: 120px !important;
+  min-height: 15px !important;
+}
+.contentitle {
+  min-width: 120px !important;
+  min-height: 15px !important;
+}
+
+.tbody-table {
+  font-size: 11px;
+}
+.popup-datos-correo {
+  background-color: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  color: #212529;
+  padding: 8px 12px;
+
+  position: absolute;
+  top: 50%;
+  left: 240%;
+  transform: translate(calc( -100% - 20px ), -50%);
+}
+.popup-datos-correo:before {
+  border-bottom: 7px solid transparent;
+  border-left: 10px solid rgba(0, 0, 0, 0.25);
+  border-top: 7px solid transparent;
+  content: '';
+  height: 0;
+  width: 0;
+
+  position: absolute;
+  top: 50%;
+  right: 100%;
+  transform: translate(10px, -50%);
+}
+.popup-datos-correo:after {
+  border-bottom: 7px solid transparent;
+  border-left: 10px solid #fff;
+  border-top: 7px solid transparent;
+  content: '';
+  height: 0;
+  width: 0;
+
+  position: absolute;
+  top: 50%;
+  right: 100%;
+  transform: translate(8px, -50%);
+}
+.popup-datos-correo__body {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  margin-bottom: 16px;
+}
+.popup-datos-correo__body p {
+  border: 1px solid #dee2e6;
+  padding: 12px;
+}
+.popup-datos-correo__body__correo {
+  color: #3b6e99;
+  text-decoration: none;
+  transition: all 0.3s;
+}
+.espera:not(:checked) {
+  background-color: #ffbb44;
+  color: white;
+}
+.conformidad:not(:checked) {
+  background-color: green;
+  color: white;
+}
+.disconformidad:not(:checked) {
+  background-color: red;
+  color: white;
+}
+\:host ::ng-deep .p-dialog .p-dialog-content {
+  padding-left: 2rem;
+  padding-right: 2rem;
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+}
+
+\:host ::ng-deep .p-accordion .p-accordion-tab .p-accordion-content {
+  padding: 0;
+  background: white !important;
+}
+\:host ::ng-deep .p-accordion .p-accordion-tab .p-accordion-header-link {
+  background: white !important;
+}
+
+.dynamic-cell-detail {
+  border: solid 0px red !important;
+}

@@ -1,0 +1,85 @@
+<app-default-configuration
+        [body]="cuerpo"
+        [props]="propiedades"></app-default-configuration>
+
+<ng-template
+    #cuerpo>
+
+
+    <div>
+        <div class="container">
+            <div class="custom-form-container">
+                <div class="custom-form">
+                    <div class="form-group">
+                        <label for="templateType">Seleccionar
+                                                  Plantilla</label>
+                        <select #select
+                                (change)="onTemplateChange($event)"
+                                class="custom-select"
+                                id="templateType">
+                            <option value=""></option>
+                            @for (item of data; track item) {
+                                <option [value]="item.tipo">{{ item.tipo }}</option>
+                            }
+                        </select>
+                    </div>
+
+
+                    @for (item of data; track item) {
+
+                        @if (select.value == item.tipo) {
+
+
+                         <div class="flex flex-col gap-y-2">
+                             <div class="flex flex-row gap-x-2 w-full h-full" style="height: 500px">
+                                 <div class="form-group w-1/2 h-full">
+                                     <label for="message">Mensaje</label>
+                                     <ngx-monaco-editor [options]="editorOptions" [ngStyle]="{height:'500px'}"  [(ngModel)]="item.cuerpo"></ngx-monaco-editor>
+                                 </div>
+                                 <div
+                                         class="preview-container w-1/2 " style="overflow: overlay">
+                                     <h3>
+                                         Previsualización:</h3>
+                                     <div [innerHTML]="item.cuerpo | safeHtmlPipe"
+                                          class="preview-content"></div>
+
+
+                                 </div>
+                             </div>
+
+
+                             <div class="pt-2">
+                                 <div class="form-group checkbox-group">
+                                     <input type="checkbox"
+                                            id="sendEmail"
+                                            [(ngModel)]="item.active"/>
+                                     <label for="sendEmail">Enviar
+                                                            Correos</label>
+                                 </div>
+                                 <div class="flex flex-row gap-x-2">
+
+                                     <button type="button"
+                                             (click)="guardarPlantilla()"
+                                             class="custom-button">
+                                         <i class="fa fa-save"></i>
+                                         Guardar
+                                     </button>
+                                 </div>
+                             </div>
+                         </div>
+
+                        }
+
+
+                    }
+
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</ng-template>

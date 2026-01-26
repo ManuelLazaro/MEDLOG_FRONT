@@ -1,0 +1,214 @@
+@if (!loading){
+    <div
+            class="wraper-conta py-4 px-2 xl:w-full  lg:w-full  w-full mt-14 h-full ">
+        <div class="w-full  px-2 py-2"
+             style="background-color: #F3F3F3 !important;">
+            <div
+                    class="container-conta  xl:flex-col lg:flex-col sm:flex-col flex-col xl:w-full lg:w-full sm:w-full"
+                    style="background: white;">
+
+                <div
+                        class="header">
+
+                    <div
+                            class="analista-header">
+
+                        <div
+                                class="header-analista w-full xl:w-full lg:w-full  sm:w-full ">
+
+                            <div
+                                    class="title-analista xl:w-1/2 lg:w-1/2 sm:w-1/2 w-full xl:text-dazzle-strong lg:text-dazzle-strong sm:text-dazzle-strong text-dazzle-strong">
+
+                                <h3
+                                        class="box-title flex flex-row gap-x-2 py-2"
+                                        style="color: #346187 !important;font-size: 18px;font-weight: 400;text-shadow: 0 0 0.125rem #ffffff;padding-left: 15px;margin-top: -5px;margin-bottom: 2px;">
+                                    <i
+                                            class="fas fa-cogs"></i>
+                                    <a
+                                            href="#"><span
+                                            style="font-size: 26px;"></span>Configuración
+                                                                            Factoring SUNAT</a>
+                                </h3>
+
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+                <div class="flex flex-row gap-x-2"
+                     style="border:1px solid rgba(0, 0, 0, 0.2)">
+                    <!--configuracion no parametros sunat-->
+                    <div class="wraper-entrenamiento   pt-5 px-7 pb-10 bg-white h-full  ">
+
+                        <div class="wraper-data-table   h-full flex flex-row gap-x-2 ">
+                            <div  class="grid gap-x-4 gap-y-2">
+                                <div class="form-group">
+                                    <label>Asunto Correo Conformidad</label>
+                                    <input
+
+                                            nz-input
+                                            type="text"
+                                            [(ngModel)]="formDataDatos.asunto_conformidad"
+                                            [ngModelOptions]="{ standalone: true }"
+                                    />
+
+                                </div>
+                                <div class="form-group">
+                                    <label>Asunto Correo Disconformidad</label>
+                                    <input
+
+                                            nz-input
+                                            type="text"
+                                            [(ngModel)]="formDataDatos.asunto_disconformidad"
+                                            [ngModelOptions]="{ standalone: true }"
+                                    />
+
+                                </div>
+                                <div class="form-group">
+                                    <label>Ruta Carpeta Archivos Enviados</label>
+                                    <input
+
+                                            nz-input
+                                            type="text"
+                                            [(ngModel)]="formDataDatos.ruta_carpeta_archivos_enviados"
+                                            [ngModelOptions]="{ standalone: true }"
+                                    />
+
+                                </div>
+
+
+
+                                <div class="flex flex-col gap-y-2 form-group">
+                                    <div class="flex flex-row gap-x-2 w-full h-full" style="height: 500px">
+                                        <div class="form-group w-1/2 h-full" #editord>
+                                            <label for="message">Cuerpo Correo Envio Responsables Disconformidad</label>
+                                            <ngx-monaco-editor [options]="editorOptions" [ngStyle]="{height:'500px'}"  [(ngModel)]="formDataDatos.cuerpo_correo_disconformidad"></ngx-monaco-editor>
+                                        </div>
+                                        <div
+                                                class="preview-container w-1/2 " style="overflow: overlay">
+                                            <h3>
+                                                Previsualización:</h3>
+                                            <div
+                                                    class="preview-content" [ngStyle]="{height:editord.offsetHeight+'px'}" >
+
+                                                <iframe [srcdoc]="formDataDatos.cuerpo_correo_disconformidad | safeHtmlPipe" style="width: 100%; height: 100%; border: none;"></iframe>
+
+                                            </div>
+
+
+                                        </div>
+                                    </div>
+
+                                </div>
+
+
+
+
+                                <div class="flex flex-col gap-y-2 form-group">
+                                    <div class="flex flex-row gap-x-2 w-full h-full" style="height: 500px">
+                                        <div class="form-group w-1/2 h-full" #editorc>
+                                            <label for="message">Cuerpo Correo Envio Responsables Conformidad</label>
+                                            <ngx-monaco-editor  [options]="editorOptions" [ngStyle]="{height:'500px'}"  [(ngModel)]="formDataDatos.cuerpo_correo_conformidad"></ngx-monaco-editor>
+                                        </div>
+                                        <div
+                                                class="preview-container w-1/2 " style="overflow: overlay">
+                                            <h3>
+                                                Previsualización:</h3>
+
+
+                                            <div
+                                                    class="preview-content" [ngStyle]="{height:editorc.offsetHeight+'px'}" >
+
+                                                <iframe  [srcdoc]="formDataDatos.cuerpo_correo_conformidad | safeHtmlPipe" style="width: 100%; height: 100%; border: none;"></iframe>
+
+                                            </div>
+
+
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Cuerpo Correo Envio Responsables Disconformidad</label>
+                                    <textarea
+                                            class="textarea"
+                                            nz-input
+                                            rows="1.1"
+                                            [(ngModel)]="formDataDatos.cuerpo_correo_disconformidad"
+                                            [ngModelOptions]="{ standalone: true }"
+                                    >
+                                </textarea>
+
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Motivo Disconformidad</label>
+                                    <nz-select    [(ngModel)]="formDataDatos.motivo_disconformidad"
+                                                  [ngModelOptions]="{ standalone: true }">
+                                        <nz-option [nzValue]="1" nzLabel="Plazo de pago acordado"></nz-option>
+                                        <nz-option [nzValue]="2" nzLabel="Monto neto pendiente de pago"></nz-option>
+                                        <nz-option [nzValue]="3" nzLabel="Reclamo respecto de bienes adquiridos o servicios prestados"></nz-option>
+                                    </nz-select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Lista Blanca : </label>
+                                    <p-chips     [(ngModel)]="formDataDatos.lista_blanca"
+                                                 [ngModelOptions]="{ standalone: true }"
+
+
+                                                 [style]="{width:'auto'}"
+                                    ></p-chips>
+                                </div>
+                                <div class="form-group">
+                                    <label>Para Conformidad Correo : </label>
+                                    <p-chips     [(ngModel)]="formDataDatos.para_factoring"
+                                                 [ngModelOptions]="{ standalone: true }"
+
+
+                                                 [style]="{width:'auto'}"
+                                    ></p-chips>
+                                </div>
+
+                            </div>
+                        </div>
+                        <div class="col-span-1 flex gap-2 " >
+                            <button class="btn btn-primary" nz-popconfirm nzPopconfirmTitle="Estas seguro de guardar los cambios?" nzPopconfirmPlacement="bottom" (nzOnConfirm)="guardar()" >Guardar</button>
+                        </div>
+                    </div>
+                    <!--configuracion parametros sunat-->
+                    <div class="wraper-entrenamiento  pt-5 px-7 pb-10 bg-white h-full  ">
+
+                        <div class="wraper-data-table  h-full flex flex-row gap-x-2 ">
+                            <app-default-table-configuration
+                                    [data]="dtageneral"
+                                    [configuracion]="config"
+                                    [resource]="keyselected"
+                                    [showHeader]="true"
+                            />
+                        </div>
+
+                        <div class="wraper-data-table  h-full flex flex-row gap-x-2 ">
+                            <app-respuesta-automatica [resource]="mensajes_resource"   [data]="data_mensajes" [factoring]="true"  />
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+} @else {
+    <div class="flex justify-center items-center h-full">
+        <nz-spin [nzSize]="'large'"></nz-spin>
+    </div>
+}

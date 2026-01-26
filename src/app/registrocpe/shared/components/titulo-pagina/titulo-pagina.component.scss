@@ -1,0 +1,43 @@
+.analista-header {
+  background: #c9d8e7 !important;
+  margin-top: 0.3px;
+}
+.header-analista {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+
+.title-analista {
+  font-family: Rubik, sans-serif;
+  font-size: 18px;
+  font-weight: bold;
+  display: flex;
+  flex-direction: row;
+  column-gap: 10px;
+  align-content: center;
+  align-items: center;
+  h3 {
+    align-items: center;
+    color: #346187 !important;
+    font-size: 16px;
+    font-weight: bold;
+    text-shadow: 0 0 0.125rem #ffffff;
+    padding-left: 15px;
+    margin-right: 5px;
+  }
+}
+.e {
+  color: #346187 !important;
+  font-weight: bolder;
+  font-size: 25px;
+}
+a {
+  text-decoration: none;
+  color: #346187;
+}
+
+\:host ::ng-deep .p-dialog-content {
+  border: solid 2px lightgrey;
+  border-radius: 5%;
+}

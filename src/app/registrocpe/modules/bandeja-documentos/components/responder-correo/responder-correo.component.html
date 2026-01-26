@@ -1,0 +1,58 @@
+<div class="modal-content container relative " >
+
+    <div class="modal-body">
+
+        <form id="formulario_correo" class=" flex flex-col gap-y-3" [formGroup]="grupo">
+
+            <div class="form-group flex flex-col w-full gap-y-3" style="width:100%;">
+                <label for="destinatario"> Para : </label>
+                <!--<input  type="text" id="destinatario" class="form-control" formControlName="destinatario"   >-->
+
+                <p-chips class="form-control w-full" id="correos_copiapara" [(ngModel)]="chipsPara" formControlName="destinatario"
+
+                         [style]="{width:'100%'}"
+                ></p-chips>
+
+            </div>
+
+            <div class="form-group flex flex-col w-full gap-y-3" style="width:100%;">
+                <label for="correos_copia"> CC : </label>
+
+
+                <p-chips class="form-control w-full" id="correos_copia" [(ngModel)]="chipsvalue" formControlName="correos_copia"
+
+                         [style]="{width:'100%'}"
+                ></p-chips>
+                <small>Presione el boton de  enter para agregar un correo más</small>
+            </div>
+
+            <div class="form-group flex flex-col w-full gap-y-3 mb-5" style="width:100%;">
+                <label for="asunto_correo"> Asunto : </label>
+                <input type="text" id="asunto_correo" class="form-control" formControlName="asunto_correo" >
+            </div>
+
+            <div class="form-group flex flex-col w-full ">
+                <label >Ingrese texto:</label>
+                <br>
+
+
+                <ngx-editor-menu [editor]="editor" [toolbar]="toolbar">
+                </ngx-editor-menu>
+                <ngx-editor [editor]="editor"   formControlName="cuerpoOculto"  [disabled]="false" ></ngx-editor>
+
+
+            </div>
+            <br>
+
+        </form>
+        <div class="boton flex flex-row gap-x-3 px-3 py-2 btn btn-info"  (click)="enviar()" >
+
+            <i class="fas fa-paper-plane" style="font-size:14px"></i>
+            <button type="button"  class="" > Enviar</button>
+        </div>
+        <br>
+
+    </div>
+
+</div>
+<p-toast position="top-right" key="test" [style]="{zIndex:'999999999999999999999999999999999999999999999999999999999999999'}"></p-toast>

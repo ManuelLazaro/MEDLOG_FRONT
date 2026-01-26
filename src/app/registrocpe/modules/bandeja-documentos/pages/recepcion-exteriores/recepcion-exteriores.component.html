@@ -1,0 +1,246 @@
+<div class="wraper-correos   xl:px-10 sm:px-10 lg:px-10  xl:w-full  lg:w-full  w-full ">
+
+    <div
+            class="container-correos pb-7   xl:m-auto lg:m-auto xl:flex-col lg:flex-col sm:flex-col flex-col xl:w-full lg:w-full sm:w-full   ">
+
+
+        <div class="wraper-header-correos xl:w-full lg:w-full sm:w-full xl:mt-5 ">
+
+            <div class="header-correo w-full xl:w-full lg:w-full  sm:w-full ">
+
+                <div
+                        class="title-correo xl:w-1/2 lg:w-1/2 sm:w-1/2 w-full xl:text-dazzle-strong lg:text-dazzle-strong sm:text-dazzle-strong text-dazzle-strong">
+
+                    <i class="fas fa-cogs"></i><a href="#">
+                    <h2 class="subtitulo" style="color: rgb(0, 64, 128)"><strong>e</strong>- Recepcion: Recepcion Documentos</h2></a>
+
+                </div>
+
+                <div class="buscador-correo xl:flex lg:flex sm:flex xl:flex-row xl:w-1/2 lg:w-1/2 sm:w-1/2 w-full  ">
+
+
+                    <form class="wraper-buscador-correo flex flex-row gap-x-5" [formGroup]="grupo" (submit)="search()">
+                        <div class="control">
+                            <div class="fecha-inic xl:h-10">
+
+                                <div class="wrap-fecha-ini xl:h-full w-auto">
+
+
+                                    <select #valor  formControlName="cuenta_correo" class="form-control xl:h-full pl-2 outline-none " (change)="aplicarFiltro(valor.value)" style="min-width:150px">
+                                        <option value="">Seleccionar</option>
+                                        @for (item of emailFiltros;track item){
+                                            <option  value="{{item}}">{{item}}</option>
+                                        }
+
+                                    </select>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="control">
+                            <div class="fecha-inic xl:h-10">
+
+                                <div class="wrap-fecha-ini xl:h-full">
+                                    <input
+                                            type="text"
+                                            formControlName="correo"
+                                            placeholder="Buscar"
+                                            (input)="reloadData($event)"
+                                            class="form-control xl:h-full pl-2"
+                                    >
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="control">
+                            <div class="fecha-inic xl:h-10">
+
+                                <div class="wrap-fecha-ini xl:h-full">
+                                    <input class="form-control xl:h-full pl-2 " id="fecha_ini" name="fecha_ini"
+                                           onblur="(this.type='text')" onfocus="(this.type='date')" placeholder="Desde" type="text" #ini
+                                           formControlName="fecha_ini">
+
+                                </div>
+
+                            </div>
+
+                        </div>
+                        <div class="control">
+                            <div class="fecha-finc xl:h-10">
+                                <div class="wrap-fecha-finc xl:h-full">
+                                    <input class="form-control xl:h-full pl-2" id="fecha_fin" name="fecha_ini" onblur="(this.type='text')" #fin
+                                           onfocus="(this.type='date')" placeholder="Hasta" type="text" formControlName="fecha_fin">
+                                </div>
+                            </div>
+
+
+                        </div>
+                        <div class="control">
+
+                            <div class="fecha-finc xl:h-10">
+                                <div class="wrap-fecha-finc xl:h-full">
+                                    <input class="form-control xl:h-full px-2 bg-dazzle-strong text-white" placeholder="Hasta" (click)="buscarDataPorFecha(ini,fin)"
+                                           type="submit" value="Buscar" style="color: #f5f5f5;" #controlbuscar>
+                                </div>
+                            </div>
+                        </div>
+
+
+                    </form>
+
+
+                </div>
+
+
+
+            </div>
+
+
+        </div>
+
+
+
+        <div class="data-correos pb-5  " style="padding-top: 18px">
+
+
+            <div class="wraper-correo-info xl:w-1/2 lg:w-1/2 sm:w-1/2 w-1/2 h-full ">
+
+
+
+                <div class="header-info-correos">
+
+                    <div class="wraper-header-info-correos pt-3 pb-1">
+
+
+                        <div class="filters-correo">
+
+
+                            <button (click)="loadData()" class="py-1 px-3" style="overflow: hidden"><i class="fas fa-sync"
+                                                                                                       style="color: #346187;width: 100%;height: auto;font-size: 14px"></i></button>
+
+
+
+                        </div>
+
+
+                        <div class="size-correo">
+
+              <span class="label label-info" id="total-correos"
+                    style="background: rgb(65, 179, 249);color: white;border-radius:60px ">{{correos.length}}</span>
+
+                        </div>
+
+
+
+                    </div>
+
+
+
+                </div>
+
+
+                <div class="data-info-correos ">
+
+
+                    <div class="wraper-data-info-correos">
+
+
+                        <div class="correo estilo-scroll " style="overflow-y:scroll;height: 27.5rem"
+
+                             #scroll
+                        >
+
+
+                            <cdk-virtual-scroll-viewport itemSize="50" class="example-viewport" >
+                                <table
+                                    #dt
+                                    class="table table-inbox table-hover w-full xl:w-full lg:w-full w-full"
+                                    id="tabla-bandeja">
+
+                                    <thead>
+
+                                    </thead>
+
+
+                                    <tbody
+
+                                            style="width: 100%">
+
+
+                                    <tr *cdkVirtualFor="let item of correos;" style="border-bottom: solid 1px lightgrey" class="cursor-pointer" (click)="cargarDetalle(item)" [ngClass]="this.changeDetalle()==item.id ? 'selected' : ''" >
+                                        <app-correo-item  [trigger]="changeDetalle"   [data]="item"></app-correo-item>
+
+                                    </tr>
+
+
+
+
+
+
+                                    </tbody>
+                                </table>
+
+                            </cdk-virtual-scroll-viewport>
+
+
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+            </div>
+
+
+            <div class="detalles-correo xl:w-1/2 lg:w-1/2 sm:w-1/2 w-1/2 h-full">
+
+                <div class="wraper-detalles-correo xl:w-full lg:w-full sm:w-full ">
+
+
+                    @if (changeDetalle()==0){
+                        <div
+                                class=""
+                                id="sin-seleccion"
+                                style="font-size: 24px;line-height: 36px;font-weight: 300;font-family: Rubik, sans-serif;vertical-align:middle;margin: 0px auto; text-align:center;background: #f5f5f5 !important">
+                            <img
+                                    src="assets/email.png"
+                                    style="width: 50%;margin: auto;display:block;vertical-align:middle;">
+                            <h2>
+                                Seleccione
+                                un
+                                correo</h2>
+                        </div>
+                    } @else {
+
+
+                        <app-detalle-correo [trigger]="changeDetalle" />
+
+
+                    }
+
+
+
+
+
+
+                </div>
+
+
+            </div>
+
+
+
+        </div>
+
+    </div>
+
+
+</div>

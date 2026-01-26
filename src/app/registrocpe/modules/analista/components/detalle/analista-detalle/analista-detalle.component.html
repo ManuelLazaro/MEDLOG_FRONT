@@ -1,0 +1,37 @@
+
+
+
+<div class="accordion flex flex-col gap-x-2" >
+  @for (item of model.detalles; track item) {
+  <div class="accordion-item flex flex-row items-center h-10 px-5 gap-x-4 cursor-pointer " (click)="toggleItem(item)">
+    @if (!item.active){
+      <i class="fas fa-chevron-right" style="color: #495057"></i>
+    } @else {
+      <i class="fas fa-chevron-down"  style="color: #495057"></i>
+
+    }
+      <div
+        class="header-correo flex flex-col">
+        <div
+          class="correo-detalle-header flex flex-row gap-x-3">
+          <span>Correo Fecha / Hora: {{ item.fechaEnvio | fechaHoraFormat:'YYYY-MM-DDTHH:mm':'DD/MM/YYYY HH:mm'  }}</span>
+          <div
+            class="flex flex-row align-center items-center">
+        <span
+          style="color:black"
+          class="pr-1">Enviado por: </span>
+            <span
+              style="color: #3b6e99"> {{ item.correo }} </span>
+          </div>
+          <span>Id Correo: {{ item.idEmail }}</span>
+        </div>
+      </div>
+
+  </div>
+    <div class="accordion-content" [ngClass]="{'active': item.active}">
+      <app-contenido-detalle-analista [data]="item" />
+    </div>
+  }
+</div>
+
+

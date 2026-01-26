@@ -1,0 +1,960 @@
+@if (loading) {
+  <div
+    style="display: flex;width: 100% !important;min-height:700px">
+
+    <as-split
+      direction="horizontal"
+      unit="percent"
+      (dragEnd)="dragEndPercentWithWildcards($event)"
+      #split="asSplit">
+      <as-split-area
+        [size]="30"
+        #area1="asSplitArea"
+        [ngStyle]="{height:'auto'}">
+        <div
+          style="width: 100%;height:100%;min-height:700px">
+
+
+          @if (loading) {
+            <embed
+              [src]="datapdf"
+              height="100%"
+              id="ruta_archivo_pdf"
+              type="application/pdf"
+              width="100%">
+          }
+
+
+        </div>
+      </as-split-area>
+      <as-split-area
+        [size]="70"
+        #area2="asSplitArea"
+        [ngStyle]="{overflowX:'visible'}">
+        <div
+          [ngClass]="'flex flex-col '"
+          class="flex-wrap"
+          style="width: 100%;background: #C9D8E7">
+
+
+          <div
+            style="padding: 0px;background: #c9d8e7;">
+
+
+            <table
+              class="tabla-normal"
+              style="width: 100%; background: #c9d8e7;border:4px solid #a9c6de;">
+
+              <tbody>
+              <tr
+                id="tabla_input1"
+                style="background: #c9d8e7;">
+                <td>
+                  RUC
+                  <span
+                    style="color: transparent">hContab.</span>
+                </td>
+                <td
+                  colspan="1"
+                  style="width:2%;padding: 0px;vertical-align:middle;">
+                  <p
+                    id="ruc"
+                    style="width:125px;text-align: left">{{ item.ruc }}</p>
+
+                </td>
+
+
+                @if (data.detalleComprobante[0]?.liq_porte != '') {
+
+
+                  <td
+                    style="width: 2%;padding: 0;vertical-align:middle;">
+
+                  </td>
+                } @else {
+                  <td
+
+                    style="width: 2%;padding: 0px;vertical-align:middle;">
+
+                    }
+
+                @if (dataanticipos.length > 0) {
+                  <div>
+
+                    <td
+                      colspan="2"
+                      style="width: 1%;padding: 0;vertical-align:middle;">
+
+
+                      <div
+                        class="boton flex flex-row gap-x-3 px-3 py-1 btn btn-info cursor-pointer w-28"
+>
+
+                        <svg
+                          style="fill: white"
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="19"
+                          height="19"
+                          viewBox="0 0 24 24">
+                          <path
+                            d="M16.143 2l5.857 5.858v8.284l-5.857 5.858h-8.286l-5.857-5.858v-8.284l5.857-5.858h8.286zm.828-2h-9.942l-7.029 7.029v9.941l7.029 7.03h9.941l7.03-7.029v-9.942l-7.029-7.029zm.932 11.667c-.127.328-1.695 3.888-2.096 4.786-.42.941-1.239 1.881-2.751 1.881h-2.627c-1.592 0-2.43-.945-2.43-2.596v-7.208c0-.956 1.316-.908 1.316-.044v3.16c0 .26.478.259.478 0v-5.079c0-.982 1.472-.957 1.472 0v4.795c0 .264.443.252.443-.005v-5.628c0-.957 1.457-.984 1.457 0l.001 5.692c0 .254.459.261.459 0v-4.78c0-.905 1.596-.933 1.596 0v5.417c0 .331.327.384.45.131.118-.24.605-1.315.613-1.327.49-1.029 2.128-.404 1.619.805z"/>
+                        </svg>
+                        <span>Anticipos</span>
+                      </div>
+
+                    </td>
+
+                  </div>
+                }
+
+
+
+
+
+                <td>
+                  Proveedor<span
+                  style="color:transparent">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+                </td>
+
+                <td
+                  colspan="3"
+                  style="width: 2%;padding: 0;vertical-align:middle;">
+                  <input
+                    [value]="data.detalleComprobante[0].company_name"
+                    disabled=""
+                    id="proveedor_conta"
+                    name="proveedor_conta"
+                    style="width: 100%;"
+                    type="text">
+                </td>
+              </tr>
+
+              <tr
+                id="tabla_input2"
+                style="background: #c9d8e7;">
+                <td
+                  style="vertical-align:middle;">
+                  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                  Fecha
+                  Contabilización.
+                </td>
+                <td
+
+                  style="width: 2%;padding: 0px;vertical-align:middle;">
+
+                  <input
+                    [(ngModel)]="datosUsuario.fechaContabilizacion"
+                    [disabled]="datosUsuario.status"
+                    id="fecha_conta"
+                    name="fecha_conta"
+                    style="width: 125px;"
+                    type="date">
+                </td>
+
+                <td
+                  style="vertical-align:middle;">
+                  Cond.Pago
+                </td>
+                <td
+                  style="width: 2%;padding: 0;vertical-align:middle;">
+
+
+                  <input
+                    [(ngModel)]="datosUsuario.condicionPago"
+
+                    id="cond_pago_conta"
+                    name="cond_pago_conta"
+                    style="width: 50px;"
+                    type="text">
+
+
+                </td>
+
+                <div
+                  class="flex flex-col gap-y-1  "
+                  style="text-align: center">
+
+                  <div
+                    style="min-height: 15px !important">
+                    Formas
+                    de
+                    Pago
+                  </div>
+                  @if (this.data.detalleComprobante[0]?.payment_method == 'Credito') {
+                    <div
+                      style="min-height: 15px !important">
+                      Monto
+                      pendiente
+                    </div>
+                  }
+
+
+                </div>
+                <td
+                  class="flex flex-col gap-y-2"
+                  style="vertical-align:middle;">
+                  <div
+                    class="">
+                    Padrones<span
+                    style="color:transparent">111111</span>
+                  </div>
+
+                </td>
+                <td
+                  class=""
+                  colspan="6"
+                  style="text-align: left;padding-top:0px !important;">
+                  <div
+                    class=" flex flex-col ">
+                    <div
+                      class="flex flex-row gap-y-1 gap-x-3">
+
+
+                      <div
+                        class="contentdiv flex flex-col gap-x-2 gap-y-1"
+                        style="min-height: 15px !important">
+
+                        <div>
+                          {{ this.data.detalleComprobante[0]?.payment_method }}
+                        </div>
+                        @if (this.data.detalleComprobante[0]?.payment_method == 'Credito') {
+                          <div>
+                            {{ this.data.detalleComprobante[0]?.payment_method_amount | number }}
+                          </div>
+                        }
+                      </div>
+
+                      <div
+                        class="">
+                        @if (data.detalleComprobante[0]?.payment_method == 'Credito' && data.detalleComprobante[0].quotas.length > 0) {
+                          <table
+                            class="w-full tabla-normal"
+                            style="margin-left:30px">
+
+                            <tr
+                              style="border:solid 2px #a8a6a6 !important">
+                              <th
+                                style="font-weight: normal !important;padding: 5px 0 !important;text-align: center !important;border:solid 2px #a8a6a6 !important">
+                                N°
+                                Cuota
+                              </th>
+                              <th
+                                style="font-weight: normal !important;padding: 5px 0 !important;text-align: center !important;border:solid 2px #a8a6a6 !important">
+                                Fec.Venc.
+                              </th>
+                              <th
+                                style="font-weight: normal !important;padding: 5px 0 !important;text-align: center !important;border:solid 2px #a8a6a6 !important">
+                                Monto
+                              </th>
+
+                            </tr>
+
+                            @for (item of data.detalleComprobante[0].quotas; track item) {
+                              <tr
+                                style="border:solid 2px #a8a6a6">
+                                <td
+                                  style="font-weight: normal !important;padding: 5px 0 !important;text-align: center !important;border:solid 2px #a8a6a6 !important">{{ item.nombrecuota }}
+                                </td>
+                                <td
+                                  style="font-weight: normal !important;padding: 5px 0 !important;text-align: center !important;border:solid 2px #a8a6a6 !important">{{ item.fecha |  date: 'dd/MM/yyyy' }}
+                                </td>
+                                <td
+                                  style="font-weight: normal !important;padding: 5px 0 !important;text-align: center !important;border:solid 2px #a8a6a6 !important">{{ item.monto | number }}
+                                </td>
+
+                              </tr>
+
+                            }
+
+
+                          </table>
+                        }
+
+
+                      </div>
+
+                    </div>
+                    <div
+                      class="">
+                      @for (item of data.padrones; track item) {
+                        <span>{{ item.texto }}</span>
+                        <span> desde </span>
+                        <span
+                          id="agente_ret">-{{ item.apartir_del }}</span>
+                      }
+
+                    </div>
+
+                  </div>
+
+
+                </td>
+              </tr>
+
+              <tr
+                style="background: #c9d8e7;">
+                <td>
+                  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                  Fecha
+                  Base
+                  Vencimiento
+                </td>
+                <td
+                  style="width: 2%;padding: 0px;vertical-align:middle;">
+                  <input
+                    [disabled]="datosUsuario.status"
+
+                    [(ngModel)]="datosUsuario.fechaBase "
+                    id="fecha_vencimiento"
+                    name="fecha_vencimiento"
+                    style="width: 125px;"
+                    type="date">
+                </td>
+                <td
+                  style="vertical-align:middle;">
+                  Moneda
+                </td>
+                <td
+                  style="width: 2%;padding: 0;vertical-align:middle;">
+
+                  @if (data.detalleComprobante.length > 0) {
+                    <input
+                      [value]="data.detalleComprobante[0]?.currency"
+                      disabled=""
+                      id="moneda_conta"
+                      name="moneda_conta"
+                      style="width: 50px;"
+                      type="text">
+                  }
+
+
+                </td>
+
+
+                <td
+                  rowspan="2"
+                  style="vertical-align:middle;">
+                  Retenciones
+                </td>
+                <td
+                  rowspan="2"
+                  style="width: 2%;padding: 0px;vertical-align:middle;">
+                  <select
+                    #ret
+                    (change)="listaRetenciones(ret.value)"
+                    [disabled]="datosUsuario.status"
+                    [(ngModel)]="retencion1"
+                    class="custom-select my-1 mr-sm-2"
+                    id="indicador_tipo_ret"
+                    name="indicador_tipo_ret"
+                    style="width: 190px;font-size: 12px;">
+
+                    @if (!datosUsuario.status) {
+                      <option></option>
+                    } @else {
+                      <option
+                        [value]="retencion"
+                        selected>{{ retencion }}
+                      </option>
+                    }
+
+                    @for (item of data.retenciones; track item) {
+                      <option
+
+                        [value]="item?.indicadorRetencion">
+                        {{ item?.descripcion }}
+                      </option>
+                    }
+
+
+                  </select>
+
+
+                  <select
+                    #indiret
+                    [disabled]="datosUsuario.status"
+                    class="custom-select my-1 mr-sm-2"
+                    id="indicador_ret"
+                    [(ngModel)]="retencion2"
+                    name="indicador_ret"
+                    required=""
+                    style="width: 190px;font-size: 12px;">
+                    @if (datosUsuario.status) {
+                      <option
+                      ></option>
+                    } @else {
+                      <option
+                        [value]="indicadorRetencion"
+                        selected>{{ indicadorRetencion }}
+                      </option>
+
+                    }
+
+                    @for (item of retencionesselected; track item) {
+                      <option
+                        [value]="item?.indicador_retencion">
+                        {{ item?.indicador_retencion }}
+                        - {{ item?.descripcion }}
+                      </option>
+                    }
+
+
+                  </select>
+
+
+                </td>
+                <td
+                  rowspan="2"
+                  style="vertical-align:middle;width: 2%;">
+                  Doc.
+                  SAP
+                </td>
+                <td
+                  rowspan="2"
+                  style="width: 2%;padding: 0px;vertical-align:middle;">
+                  <input
+                    #numfactsap
+                    [ngModel]="datosUsuario.docSap"
+                    disabled=""
+                    id="doc_sap_conta"
+                    name="doc_sap_conta"
+                    style="width: 100px;"
+                    type="text">
+                  <button
+                    (throttledClick)="contabilizar()"
+                    [throttleTime]="1000"
+                    [disabled]="datosUsuario.status"
+                    appPreventDoubleClick
+                    class="btn btn-success"
+                    id="btn_contabilizar"
+                    style="background: rgb(40, 185, 123) !important;padding:7px;border: 1px solid #2dce89; font-size: 11px;color: white; border-radius: 5px; width: 80px;height: 30px;margin-top: 3px;">
+                    Contabilizar
+                  </button>
+
+                </td>
+
+              </tr>
+
+
+              <tr
+                style="background: #c9d8e7;">
+
+                <td
+                  style="vertical-align:middle;">
+                  N°
+                  Comprobante
+                </td>
+                <td
+                  style="vertical-align:middle;">{{ data.detalleComprobante[0].comprobante }}
+                </td>
+                <td>
+                  Clase.
+                  Doc.
+                </td>
+                <td
+                  style="width: 2%;padding: 0;vertical-align:middle;">
+
+                  <select
+
+                    [disabled]="datosUsuario.status"
+                    class="custom-select my-1 mr-sm-2 "
+                    id="clase_doc"
+                    [(ngModel)]="datosUsuario.clasedoc"
+                    name="indicador_ret"
+                    required=""
+                    style="width: 170px;font-size: 12px;">
+
+
+                    @for (item of data.claseDocumentos; track item) {
+                      <option
+                        [value]="item?.blart">
+                                                <span class="text-center">{{ item?.blart }}
+                                                  - {{ item?.ltext }}</span>
+                      </option>
+                    }
+
+
+                  </select>
+
+                </td>
+              </tr>
+
+              <tr
+                style="background: #c9d8e7;">
+
+                <td>
+                  Texto
+                  Cabecera
+                </td>
+                <td
+                  colspan="3"
+                  style="width: 2%;padding: 0px;vertical-align:middle;">
+                  <input
+                    [disabled]="datosUsuario.status"
+
+                    [(ngModel)]="datosUsuario.cabecera"
+                    id="texto_cabecera"
+                    maxlength="25"
+                    name="texto_cabecera"
+                    style="width: 100%;"
+
+                    type="text">
+                </td>
+
+                @for (item of data.detalleComprobante[0].retencion; track item) {
+
+                  <td>
+                    Inform.
+                    Retención
+                  </td>
+                  <td
+                    class=""
+                    colspan="3"
+                    style="text-align: left;padding-top:0px !important;">
+                    <div
+                      class="flex flex-col gap-y-1">
+
+                      <div
+                        class="flex flex-row gap-x-2"
+                        style="width: auto;padding: 0px;vertical-align:middle;">
+                <span
+                  class="w-52">Base imponible de la Retención</span>
+                        <div
+                          class="">
+                      <span
+
+                        style="width: 100%;">
+                     {{ item.baseAmount | number:'1.2-3':'en-US' }}
+
+              </span>
+                        </div>
+                      </div>
+                      <div
+                        class="flex flex-row gap-x-2"
+                        style="width: auto;padding: 0;vertical-align:middle;">
+                <span
+                  class="w-52">Porcentaje de la Retención</span>
+                        <div
+                          class="">
+                      <span
+
+                        style="width: 100%;">
+                     {{ (item.multiplierFactorNumeric) * 100 }}
+                        %
+
+              </span>
+                        </div>
+                      </div>
+                      <div
+                        class="flex flex-row gap-x-2"
+                        style="width: auto;padding: 0px;vertical-align:middle;">
+                <span
+                  class="w-52">Monto de la Retención</span>
+                        <div
+                          class="">
+                      <span
+
+                        style="width: 100%;">
+                     {{ item.amount | number:'1.2-3':'en-US' }}
+              </span>
+                        </div>
+                      </div>
+                    </div>
+
+                  </td>
+
+
+                }
+
+
+
+              </tr>
+
+
+
+              </tbody>
+            </table>
+
+
+            <!--aca termina la seccion de la cabecera-->
+
+
+            <div
+              class="contenttablaff flex flex-col gap-y-0">
+
+              <div
+                class="navs"
+                id="navs"
+                style="border-bottom:5px solid #8cb4dc">
+
+                <ul
+                  class="nav nav-tabs flex flex-row gap-x-3 px-3 "
+                  style="
+
+    background: transparent;
+    border-bottom-width: 0px;
+
+    margin-left: 20px;
+">
+                  <li
+
+                    [ngClass]="indexvista==1 ? 'activetabs': 'noactivetabs'"
+                    class="nav-item referencialink">
+                    <a
+                      class="nav-link  "
+                      style="
+    background: transparent;font-weight: normal;padding-left: 40px;font-size: 14px;
+">
+
+                     Posiciones
+
+                    </a>
+                  </li>
+
+
+
+
+                </ul>
+
+              </div>
+
+              <div
+
+                class="tablareferencia">
+
+                <div class="modelo-row px-10 py-1">
+
+                  <div class="rowdata flex flex-row gap-x-4 px-2 py-2 align-center items-center ">
+                    <span>Modelo de Imputación</span>
+                    <div class="">
+                  <span class="p-input-icon-right">
+        <i class="pi pi-search cursor-pointer"  #iconmodelos (click)="abrirModalModelos('MODELOS',null,'cuenta_mayor')"></i>
+    <input type="text" class="outline-none py-1 " #modeloname [disabled]="true">
+  </span>
+                    </div>
+
+
+
+
+
+
+
+                    <div class="boton flex flex-row gap-x-3 px-3 py-1 btn btn-info cusor-pointer "  (click)="guardarModelo(modeloname.value)" >
+
+                      <svg style="fill:white" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24"><path d="M15.004 3h2.996v5h-2.996v-5zm8.996 1v20h-24v-24h20l4 4zm-19 5h14v-7h-14v7zm16 4h-18v9h18v-9zm-2 2h-14v1h14v-1zm0 2h-14v1h14v-1zm0 2h-14v1h14v-1z"/></svg>
+                      <button  >Grabar modelo</button>
+                    </div>
+
+
+                  </div>
+
+
+
+                </div>
+                <table
+                  class="tabla-detalle tables"
+                  id="tabla_detalle responsive-table"
+                >
+
+                  <thead>
+                  <tr
+                    style="font-weight: normal !important; background: #c9d8e7;border: 4px solid #a9c6de;">
+                    <th
+                      style="border: 0px;font-weight: normal !important;">
+                      Posición
+                    </th>
+                    <th
+                      class="w-5 "
+                      style="font-weight: normal !important;">
+                      Cta.mayor
+                    </th>
+                    <th
+                      class="w-24 "
+                      style="font-weight: normal !important;">
+                      Texto
+                    </th>
+                    <th
+                      class="w-24 "
+                      style="font-weight: normal !important;">
+                      Debe/Haber
+                    </th>
+                    <th
+                      class="w-5"
+                      style="font-weight: normal !important;">
+                      Importe.
+                    </th>
+                    <th
+                      class="w-80 px-2 "
+                      style="font-weight: normal !important;">
+                      Centro Coste
+                    </th>
+
+
+                    <th
+                      class="w-10"
+                      style="font-weight: normal !important;">
+                      Cuenta
+                    </th>
+
+                    <th
+                      class="w-10"
+                      style="font-weight: normal !important;">
+                      Elemento PEP
+                    </th>
+                    <th
+                      class="w-10"
+                      style="font-weight: normal !important;">
+                      Orden
+                    </th>
+
+                    <th
+                      class="w-5"
+                      style="font-weight: normal !important;">
+                      Impuesto
+                    </th>
+
+                  </tr>
+                  </thead>
+
+
+                  <tbody>
+
+                    @for (item of detalle_sap; track item) {
+                      <tr
+                        style="background: #c9d8e7;">
+
+
+                        <td
+                          style="border: solid 2px transparent;">
+                          <div
+                            class="cnthesmigo flex flex-row gap-x-4">
+                            <span>{{ item.posicion }}</span>
+
+
+                          </div>
+                        </td>
+                        <td
+                          style="border: solid 2px transparent;">
+                          <div
+                            class="cnthesmigo flex flex-row gap-x-4">
+    <span class="p-input-icon-right ">
+                            <input [disabled]="datosUsuario.status" type="text" [(ngModel)]="item.cuenta_mayor" [ngModelOptions]="{standalone: true}">
+                            <i class="pi pi-search cursor-pointer" (click)="cargarTabla('CUENTA DE MAYOR',item,'cuenta_mayor')"  ></i>
+    </span>
+
+                          </div>
+                        </td>
+
+                        <td
+                          style="border: solid 2px transparent;">
+                          <div
+                            class="cnthesmigo flex flex-row gap-x-4">
+
+
+                            <input [disabled]="datosUsuario.status" type="text" [(ngModel)]="item.texto" [ngModelOptions]="{standalone: true}">
+
+                          </div>
+                        </td>
+
+                        <td
+                          style="border: solid 2px transparent;">
+                          <div
+                            class="cnthesmigo flex flex-row gap-x-4">
+                            <select [ngModelOptions]="{standalone: true}"
+
+                                    class="custom-select my-1 mr-sm-2"
+                                    id="select_iva_item"
+                                    [(ngModel)]="item.debehaber"
+                                    [disabled]="datosUsuario.status"
+                                    style="width: 50px;font-size: 12px;padding:0 10px !important;overflow: hidden !important;white-space: nowrap !important;">
+                              <option value="31">Haber</option>
+                              <option value="40">Debe</option>
+
+
+
+
+                            </select>
+
+
+                          </div>
+                        </td>
+                        <td
+                          style="border: solid 2px transparent;">
+                          <input [disabled]="datosUsuario.status" type="text" [(ngModel)]="item.importe" [ngModelOptions]="{standalone: true}">
+                        </td>
+
+                        <td
+                          style="border: solid 2px transparent;">
+                           <span class="p-input-icon-right ">
+                          <input [disabled]="datosUsuario.status" type="text" [(ngModel)]="item.centro_coste" [ngModelOptions]="{standalone: true}">
+                          <i class="pi pi-search cursor-pointer" (click)="cargarTabla('CENTRO DE COSTO',item,'centro_coste')"  ></i>
+                           </span>
+                        </td>
+
+
+                        <td
+                          style="border: solid 2px transparent;">
+                          <input [disabled]="datosUsuario.status" type="text" [(ngModel)]="item.cuenta" [ngModelOptions]="{standalone: true}">
+                        </td>
+
+                        <td
+                          style="border: solid 2px transparent;">
+                          <input [disabled]="datosUsuario.status" type="text" [(ngModel)]="item.pep" [ngModelOptions]="{standalone: true}">
+                        </td>
+
+                        <td
+                          style="border: solid 2px transparent;">
+                          <input [disabled]="datosUsuario.status" type="text" [(ngModel)]="item.orden" [ngModelOptions]="{standalone: true}">
+                        </td>
+
+
+                        <td
+                          style="border: solid 2px transparent;">
+
+
+                          <select
+
+                            [disabled]="datosUsuario.status"
+                            class="custom-select my-1 mr-sm-2"
+                            id="select_iva"
+                            [(ngModel)]="item.impuesto"
+                            required=""
+                            style="width: 50px;font-size: 12px;padding:0 10px !important;overflow: hidden !important;white-space: nowrap !important;">
+
+
+                            @for (item of data.indicadores; track item) {
+                              <option
+                                [value]="item?.indicadorIva">
+                                                                        <span
+                                                                          style="text-overflow: ellipsis">{{ item?.indicadorIva }}
+                                                                          - {{ item?.denominacion }}</span>
+                              </option>
+                            }
+
+
+                          </select>
+                        </td>
+
+
+                      </tr>
+
+
+                    }
+
+
+                  </tbody>
+
+                  <tfoot>
+
+                  <tr
+                    [style]="{background:'#e5f8dd'}">
+
+
+                    <td
+                      [style]="{background:'#e5f8dd'}"></td>
+
+                    @for (dd of [1, 1, 1, 1, 1, 1, 1, 1,1]; track dd) {
+                      <td
+                        [style]="{background:'#e5f8dd'}"></td>
+                    }
+
+
+
+                    <td
+                      [style]="{background:'#e5f8dd'}"></td>
+
+                  </tr>
+
+                  </tfoot>
+                </table>
+              </div>
+
+            </div>
+
+
+            <div
+              class="wrap-items-file w-full  px-14 flex flex-row flex-wrap">
+
+              @if(item.manual==''){
+                @for (item of documentosOrdenados; track item; let ii = $index) {
+                  <div
+
+                    class="wrap-file-items flex flex-wrap flex-col   container "
+                    style="max-width: 150px !important;">
+
+                    @if (ii <= 21) {
+                      @for (subitem of item; track subitem) {
+                        <div
+
+                          class="file-items flex flex-wrap flex-row"
+                          style=" max-width: 120px;
+                    display: flex;
+                    flex-direction: column;
+                     font-size: 11px;"
+                        >
+
+                          <app-file-item
+                            [icon]="'fa fa-file'"
+                            [link]="Config.API_URL + '/bandeja/archivo/' + subitem?.id"
+                            [tag]="subitem?.etiqueta"
+                            style="font-size: 12px; color: rgb(52, 97, 135);"
+                          ></app-file-item>
+                        </div>
+                      }
+
+
+                    }
+
+
+                  </div>
+                }
+
+              }
+
+
+            </div>
+
+
+            <br
+              clear="all">
+
+          </div>
+
+
+        </div>
+      </as-split-area>
+    </as-split>
+  </div>
+
+}
+<p-dialog [(visible)]="visible_rechazo" [dismissableMask]="true" [draggable]="false" [modal]="true"
+          [position]="'top'" [resizable]="true" [style]="{maxHeight:'100%',background:'white',
+width:'500px'
+}">
+
+  <ng-template pTemplate="header">
+    <div class="modal-header flex flex-row w-full ">
+
+      <div class="a w-1/2">
+        <h3 class="modal-title py-5" id="exampleModalLabel"
+            style="font-size: 21px;font-family: Rubik, sans-serif;color: rgb(49, 49, 49)">Rechazar Documento</h3>
+      </div>
+
+
+    </div>
+  </ng-template>
+
+
+  <ng-template pTemplate="footer">
+    <div (click)="this.visible_rechazo=!this.visible_rechazo"
+         class="xl:flex xl:flex-row   py-2 btn btn-secondary xl:w-full xl:h-10 xl:mb-3 xl:justify-end xl:items-end  ">
+
+
+      <button class="" type="button"> Cerrar</button>
+    </div>
+  </ng-template>
+</p-dialog>
+
+
+
+

@@ -1,0 +1,256 @@
+
+
+<div class="wraper-conta xl:px-2 xl:py-2 sm:px-5 lg:px-5  xl:w-full xl:h-screen lg:w-full lg:h-screen w-full h-screen">
+  <div class="container-conta xl:mt-14 xl:m-auto lg:m-auto xl:flex-col lg:flex-col sm:flex-col flex-col xl:w-full lg:w-full sm:w-full">
+
+
+    <div class="first-header">
+
+      <app-titulo-pagina [properties]="tituloContaFac"></app-titulo-pagina>
+
+      <div class="wraper-controls px-20 py-7 " >
+
+        <div class="controls-primary m-auto  w-full xl:w-full lg:w-full  sm:w-full  " >
+
+          <div class="wrap-controls-primary gap-x-8 w-full xl:w-full lg:w-full  sm:w-full      ">
+
+            <div class="load   xl:h-8 " >
+
+              <button class="form-control btn xl:h-full  " id="buscar" (click)="loadData()"
+                      name="buscar" style="border-radius: 30%; width: 35px;background: #427cac;" title="Buscar"
+                      type="button" value="Buscar"><i class="fas fa-sync-alt" style="color: white;font-size: 14px"> </i></button>
+
+            </div>
+
+            <div class="buscador xl:h-8">
+              <div class="input-group flex flex-row h-full ">
+                <input class="form-control w-96"  id="factura" name="factura" placeholder="" (keyup.enter)="filterGlobal(input.value, 'contains')"
+                       type="text" #input>
+                <div class="input-group-append xl:h-full">
+                  <button class="btn btn-outline-secondary btn_buscarsocial xl:h-8" (click)="filterGlobal(input.value, 'contains')"  style="background: #427cac;"
+                          type="button"><i class="fa fa-search px-3" style="color: white;font-size: 14px" ></i></button>
+                </div>
+
+
+              </div>
+
+            </div>
+              <div class="control-secunadary flex flex-row gap-y-1 gap-x-2 w-72" >
+
+
+
+                  <select #select34 (change)="cambiar(select34.value)" #ss class="block appearance-none w-1/4   px-4 pr-8 xl:h-full  rounded leading-tight focus:outline-none focus:bg-white focus:border-gray-500">
+                      <option value="10">10</option>
+                      @for (item of [15,20,25,50,100,200,300,500];track item){
+                          <option [value]="item">{{item}}</option>
+                      }
+                  </select>
+
+                  <select #select35 (change)="cambiarScenario(select35.value)" #ss class="block appearance-none w-1/4   px-4 pr-8 xl:h-full  rounded leading-tight focus:outline-none focus:bg-white focus:border-gray-500">
+                        <option value="">Todos</option>
+                      @for (item of escenariosData;track item){
+                          <option [value]="item">{{item}}</option>
+                      }
+                  </select>
+
+
+              </div>
+
+
+
+
+          </div>
+
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+
+    <div class="contabilizar-content-table w-full pb-10  ">
+
+      <table
+      >
+
+
+
+
+        <thead >
+          <tr>
+            <th [style]="{'width':'10px'}" >
+
+            </th>
+            <th >Tipo</th>
+              <th>Escenario</th>
+            <th >Sociedad</th>
+            <th >RUC</th>
+              <th>Ind.</th>
+              <th>Glosa</th>
+            <th>Razón Social</th>
+            <th >CPE</th>
+            <th >N° Comprobante</th>
+            <th >Fecha Emisión</th>
+            <th >Moneda</th>
+            <th  >Importe Base</th>
+            <th  >IGV</th>
+            <th >Importe Total</th>
+
+
+
+          </tr>
+        </thead>
+        <tbody >
+          @for (item of data  | paginate
+            : {
+              currentPage: currentPage,
+                itemsPerPage: sizeLimit,
+              totalItems: data.length,
+              id:'parent',
+            }; ; track item){
+            <tr #rowElement >
+              <td [style]="{'width':'50px'}" (click)="togleRow(item,rowElement)"   [ngClass]="!item.contabilizado ? ((item.rechazada) ? 'filarechazada':'') :  'filacontabilizada'" >
+
+                <i class="fas fa-chevron-down"></i>
+
+              </td>
+
+              <td [ngClass]="!item.contabilizado ? ((item.rechazada) ? 'filarechazada':'') :  'filacontabilizada'" >{{item.tipoDocumento}}
+              </td>
+                <td [ngClass]="!item.contabilizado ? ((item.rechazada) ? 'filarechazada':'') :  'filacontabilizada'"  >{{item.escenario}}</td>
+              <td [ngClass]="!item.contabilizado ? ((item.rechazada) ? 'filarechazada':'') :  'filacontabilizada'"  >{{item.abbreviation}}</td>
+              <td [ngClass]="!item.contabilizado ? ((item.rechazada) ? 'filarechazada':'') :  'filacontabilizada'"  >{{item.ruc}}</td>
+                <td [ngClass]="!item.contabilizado ? ((item.rechazada) ? 'filarechazada':'') :  'filacontabilizada'"  >{{item.indiret}}</td>
+                <td [style]="{'width':'270px'}"  style="text-align: left;padding-left:10px" [ngClass]="!item.contabilizado ? ((item.rechazada) ? 'filarechazada':'') :  'filacontabilizada'"  >{{item.descret}}</td>
+
+
+                <td style="text-align:left !important;" class="" [ngClass]="!item.contabilizado ? ((item.rechazada) ? 'filarechazada':'') :  'filacontabilizada'"  >
+
+                    <span class="text-left w-full">{{item.razonSocial | slice:0:28}}</span>
+
+                </td>
+              <td  style="width:auto"
+                   [ngClass]="!item.contabilizado ? ((item.rechazada) ? 'filarechazada':'') :  'filacontabilizada'"  >{{item.tipoXml}}</td>
+              <td [ngClass]="!item.contabilizado ? ((item.rechazada) ? 'filarechazada':'') :  'filacontabilizada'" >{{item.comprobante}}</td>
+              <td [ngClass]="!item.contabilizado ? ((item.rechazada) ? 'filarechazada':'') :  'filacontabilizada'" >{{item.emisionDate | fechaHoraFormat :'YYYY-MM-DDTHH:mm':'DD/MM/YYYY' }}</td>
+              <td [style]="{'width':'80px'}" [ngClass]="!item.contabilizado ? ((item.rechazada) ? 'filarechazada':'') :  'filacontabilizada'" >{{item.currency}}</td>
+              <td [ngClass]="!item.contabilizado ? ((item.rechazada) ? 'filarechazada':'') :  'filacontabilizada'" >{{item.amountWthIgv | number:'1.2-3':'en-US'}}</td>
+              <td [ngClass]="!item.contabilizado ? ((item.rechazada) ? 'filarechazada':'') :  'filacontabilizada'" >{{item.igv | number:'1.2-3':'en-US'}}</td>
+              <td [ngClass]="!item.contabilizado ? ((item.rechazada) ? 'filarechazada':'') :  'filacontabilizada'"  >{{item.amount |  number:'1.2-3':'en-US'}}</td>
+
+
+
+
+            </tr>
+
+
+            @if (item.open){
+              <tr class="no-padding" style="padding: 0;" >
+                <td class="no-padding" colspan="16" style="padding: 0;">
+
+                  <app-detalle-factura [item]="item" />
+
+                </td>
+              </tr>
+            }
+
+
+          }
+
+
+        <tr>
+
+
+
+
+
+
+
+          @if (data.length ==0){
+            <tr>
+              <td [attr.colspan]="16">
+                Sin registros
+              </td>
+            </tr>
+          }
+
+        </tbody>
+
+
+
+       <!-- <ng-template pTemplate="rowexpansion" let-detalles>
+
+
+
+          <tr class="no-padding" style="padding: 0px;">
+            <td class="no-padding" colspan="13" style="padding: 0px;" *ngIf="detalles.par==false;else nc">
+
+
+
+              <app-detalle-nc-pdf  *ngIf="detalles?.tipo_xml=='N_CREDITO';else elseparno" [rowRef]="currentRow"  [tableReference]="dt" [rowReference]="detalles" [factura]="detalles.NumFact" [ruc]="detalles.ruc" [idemail]="detalles.idEmail" ></app-detalle-nc-pdf>
+
+
+              <ng-template #elseparno>
+
+                <app-detalle-factura-pdf  [rowRef]="currentRow"  [tableReference]="dt" [rowReference]="detalles" [factura]="detalles.NumFact" [ruc]="detalles.ruc" [idemail]="detalles.idEmail" [par]="false" [moneda]="detalles.clave_moneda" [sociedad]="detalles.sociedad"></app-detalle-factura-pdf>
+
+              </ng-template>
+
+            </td>
+
+            <ng-template #nc>
+              <td class="no-padding" colspan="13" style="padding: 0px;" >
+
+                &lt;!&ndash;<app-detalle-nc-pdf [rowRef]="currentRow"  [tableReference]="dt" [rowReference]="detalles" [factura]="detalles.NumFact" [ruc]="detalles.ruc" [idemail]="detalles.idEmail"></app-detalle-nc-pdf>&ndash;&gt;
+
+                <app-detalle-contabilizacion-comprobante [rowRef]="currentRow"  [tableReference]="dt" [rowReference]="detalles" [doc_referencia_nota]="detalles.doc_referencia_nota" [factura]="detalles.NumFact" [tipoxml]="detalles.tipo_xml" [ruc]="detalles.ruc" [idemail]="detalles.idEmail"></app-detalle-contabilizacion-comprobante>
+
+
+
+
+              </td>
+            </ng-template>
+
+          </tr>
+
+        </ng-template>-->
+
+
+
+
+      </table>
+
+
+
+
+
+
+      <div class="w-full flex flex-row justify-center items-center py-2  bg-white">
+        <pagination-template
+          [id]="'parent'"
+        >
+          <span style="color:#6C757D;font-weight: 400;">Mostrando registros del {{currentPage == 1 ? currentPage : (currentPage*10)-9  }} al {{ ((currentPage) * 10) <=  data.length  ? (currentPage) * 10 :   data.length}} de un total de {{data.length}} registros</span>
+
+        </pagination-template>
+        <pagination-controls
+          (pageChange)="currentPage = $event"
+          [autoHide]="true"
+          [id]="'parent'"
+          [responsive]="true"
+          nextLabel=""
+          previousLabel=""
+
+
+        ></pagination-controls>
+      </div>
+
+    </div>
+
+
+
+  </div>
+
+
+</div>

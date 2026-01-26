@@ -1,0 +1,607 @@
+// ========== ULTRA-COMPACT ERP STYLE FOR EXPENSE MANAGEMENT ==========
+
+:host {
+  // SAP Fiori Modern Color Palette
+  --sapBrandColor: #0a6ed1;
+  --sapHighlightColor: #0a6ed1;
+  --sapPositiveColor: #107e3e;
+  --sapNegativeColor: #b00;
+  --sapCriticalColor: #e9730c;
+  --sapInformationColor: #0a6ed1;
+
+  // SAP GUI Classic Elements (Heritage)
+  --sapGUI_Background: #e2eaf3;
+  --sapGUI_Medium: #c9d8e7;
+  --sapGUI_Small: #a9c6de;
+  --sapGUI_Strong: #3b6e99;
+  --sapGUI_Sidebar: #29347a;
+
+  // Fiori Content Colors
+  --sapContent_LabelColor: #32363a;
+  --sapContent_ForegroundColor: #32363a;
+  --sapContent_ForegroundBorderColor: #89919a;
+  --sapContent_NonInteractiveIconColor: #6a6d70;
+  --sapField_Background: #ffffff;
+  --sapField_BorderColor: #89919a;
+  --sapField_Focus_BorderColor: #0a6ed1;
+
+  // Modern Shadows (Fiori)
+  --sapContent_Shadow1: 0 2px 8px 0 rgba(34, 38, 42, 0.15);
+  --sapContent_Shadow2: 0 4px 16px 0 rgba(34, 38, 42, 0.15);
+
+  // Interaction States
+  --sapContent_Interaction_Hover: rgba(10, 110, 209, 0.05);
+  --sapContent_Selected_Background: rgba(10, 110, 209, 0.1);
+}
+
+.cargos-config-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  padding: 0.5rem;
+  background: var(--sapGUI_Background);
+  border: 1px solid var(--sapGUI_Small);
+  border-radius: 0.25rem;
+  min-height: 300px;
+  position: relative;
+  font-family: "72", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 0.6875rem;
+  box-shadow: var(--sapContent_Shadow0);
+}
+
+// ========== ULTRA-COMPACT TABS ==========
+
+.config-tabs {
+  display: flex;
+  gap: 0.0625rem;
+  border-bottom: none;
+  padding: 0;
+  background: transparent;
+  margin-bottom: 0.375rem;
+}
+
+.tab-button {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.375rem 0.5rem;
+  background: linear-gradient(to bottom, var(--sapGUI_Background) 0%, var(--sapGUI_Medium) 100%);
+  border: 1px outset var(--sapGUI_Small);
+  border-bottom: none;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 0.6875rem;
+  color: var(--sapContent_ForegroundColor);
+  border-radius: 0.1875rem 0.1875rem 0 0;
+  position: relative;
+  transition: all 150ms ease;
+
+  i {
+    font-size: 0.75rem;
+    color: var(--sapContent_NonInteractiveIconColor);
+  }
+
+  &:hover:not(.active) {
+    background: linear-gradient(to bottom, #ffffff 0%, var(--sapGUI_Background) 100%);
+  }
+
+  &:active {
+    border: 1px inset var(--sapGUI_Small);
+  }
+
+  &.active {
+    background: var(--sapField_Background);
+    border: 1px solid var(--sapGUI_Strong);
+    border-bottom: 1px solid var(--sapField_Background);
+    color: var(--sapBrandColor);
+    font-weight: 600;
+    z-index: 1;
+
+    i {
+      color: var(--sapBrandColor);
+    }
+  }
+}
+
+// ========== ULTRA-COMPACT CONTENT ==========
+
+.config-content {
+  background: var(--sapField_Background);
+  border: 1px solid var(--sapGUI_Strong);
+  border-radius: 0 0.1875rem 0.1875rem 0.1875rem;
+  padding: 0.5rem;
+  flex: 1;
+  position: relative;
+}
+
+// ========== ULTRA-COMPACT HEADERS ==========
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+  padding: 0.375rem 0.5rem;
+  border-bottom: 1px solid var(--sapBrandColor);
+  background: linear-gradient(90deg, rgba(10, 110, 209, 0.02) 0%, transparent 100%);
+  border-radius: 0.1875rem;
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 0.125rem;
+    background: var(--sapBrandColor);
+    border-radius: 0.125rem 0 0 0.125rem;
+  }
+
+  h4 {
+    margin: 0;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--sapContent_LabelColor);
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+
+    i {
+      font-size: 0.875rem;
+      color: var(--sapBrandColor);
+    }
+  }
+
+  .header-actions {
+    display: flex;
+    gap: 0.25rem;
+    flex-wrap: wrap;
+  }
+}
+
+// ========== ULTRA-COMPACT BUTTONS ==========
+
+.btn-primary {
+  background: var(--sapBrandColor);
+  color: white;
+  border: 1px solid var(--sapBrandColor);
+  border-radius: 0.1875rem;
+  padding: 0.25rem 0.5rem;
+  cursor: pointer;
+  font-size: 0.6875rem;
+  font-family: inherit;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 0.1875rem;
+  transition: all 150ms ease;
+  min-height: 1.5rem;
+
+  &:hover:not(:disabled) {
+    background: #085caf;
+  }
+
+  &:disabled {
+    background: var(--sapGUI_Small);
+    color: var(--sapContent_NonInteractiveIconColor);
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+
+  i {
+    font-size: 0.75rem;
+  }
+}
+
+.btn-success {
+  background: var(--sapPositiveColor);
+  color: white;
+  border: 1px solid var(--sapPositiveColor);
+  border-radius: 0.1875rem;
+  padding: 0.25rem 0.5rem;
+  cursor: pointer;
+  font-size: 0.6875rem;
+  font-family: inherit;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.1875rem;
+  transition: all 150ms ease;
+  min-height: 1.5rem;
+
+  &:hover:not(:disabled) {
+    background: #0e6d32;
+  }
+
+  &:disabled {
+    background: var(--sapGUI_Small);
+    color: var(--sapContent_NonInteractiveIconColor);
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+
+  i {
+    font-size: 0.75rem;
+  }
+}
+
+.btn-danger {
+  background: var(--sapField_Background);
+  color: var(--sapNegativeColor);
+  border: 1px solid var(--sapNegativeColor);
+  border-radius: 0.1875rem;
+  padding: 0.1875rem;
+  cursor: pointer;
+  font-size: 0.625rem;
+  font-family: inherit;
+  transition: all 150ms ease;
+  min-height: 1.25rem;
+  min-width: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &:hover {
+    background: rgba(187, 0, 0, 0.05);
+  }
+
+  &.btn-small {
+    padding: 0.125rem;
+    min-height: 1rem;
+    min-width: 1rem;
+    font-size: 0.5625rem;
+  }
+
+  i {
+    font-size: 0.625rem;
+  }
+}
+
+// ========== ULTRA-COMPACT TABLE ==========
+
+.table-container {
+  border: 1px solid var(--sapGUI_Small);
+  border-radius: 0.1875rem;
+  overflow: hidden;
+  background: var(--sapField_Background);
+}
+
+.config-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.6875rem;
+  background: var(--sapField_Background);
+
+  thead {
+    background: linear-gradient(to bottom, var(--sapGUI_Medium) 0%, var(--sapGUI_Small) 100%);
+    border-bottom: 1px solid var(--sapGUI_Small);
+
+    th {
+      padding: 0.375rem 0.5rem;
+      text-align: left;
+      font-weight: 600;
+      color: var(--sapGUI_Sidebar);
+      border-right: 1px solid var(--sapGUI_Strong);
+      font-size: 0.6875rem;
+      line-height: 1.2;
+
+      &:last-child {
+        border-right: none;
+      }
+    }
+  }
+
+  tbody {
+    tr {
+      border-bottom: 1px solid var(--sapContent_ForegroundBorderColor);
+      transition: all 150ms ease;
+
+      &:hover {
+        background: var(--sapContent_Interaction_Hover);
+      }
+
+      &.invalid {
+        background: rgba(187, 0, 0, 0.02);
+        border-left: 0.125rem solid var(--sapNegativeColor);
+      }
+
+      &:last-child {
+        border-bottom: none;
+      }
+    }
+
+    td {
+      padding: 0.375rem 0.5rem;
+      border-right: 1px solid var(--sapContent_ForegroundBorderColor);
+      vertical-align: middle;
+      line-height: 1.2;
+
+      &:last-child {
+        border-right: none;
+      }
+    }
+  }
+}
+
+// ========== ULTRA-COMPACT FORM CONTROLS ==========
+
+.form-input,
+.form-select {
+  width: 100%;
+  padding: 0.25rem 0.375rem;
+  border: 1px solid var(--sapField_BorderColor);
+  border-radius: 0.1875rem;
+  font-size: 0.6875rem;
+  font-family: inherit;
+  background: var(--sapField_Background);
+  color: var(--sapContent_ForegroundColor);
+  transition: all 150ms ease;
+  line-height: 1.2;
+
+  &:focus {
+    outline: none;
+    border: 1px solid var(--sapField_Focus_BorderColor);
+    box-shadow: 0 0 0 0.0625rem rgba(10, 110, 209, 0.2);
+  }
+
+  &:hover:not(:focus) {
+    border: 1px solid var(--sapBrandColor);
+    background: rgba(10, 110, 209, 0.02);
+  }
+
+  &.error {
+    border: 1px solid var(--sapNegativeColor);
+    background: rgba(187, 0, 0, 0.02);
+  }
+
+  &:disabled {
+    background: var(--sapGUI_Background);
+    color: var(--sapContent_NonInteractiveIconColor);
+    cursor: not-allowed;
+  }
+}
+
+// ========== ULTRA-COMPACT TOGGLES ==========
+
+.toggle-container {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.toggle-switch {
+  position: relative;
+  display: inline-block;
+  width: 2rem;
+  height: 1rem;
+
+  input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+
+    &:checked + .toggle-slider {
+      background: var(--sapPositiveColor);
+
+      &:before {
+        transform: translateX(1rem);
+      }
+    }
+
+    &:disabled + .toggle-slider {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+}
+
+.toggle-slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--sapGUI_Small);
+  border-radius: 1rem;
+  transition: all 150ms ease;
+
+  &:before {
+    position: absolute;
+    content: "";
+    height: 0.75rem;
+    width: 0.75rem;
+    left: 0.125rem;
+    bottom: 0.125rem;
+    background: white;
+    border-radius: 50%;
+    transition: all 150ms ease;
+  }
+}
+
+.status-active {
+  color: var(--sapPositiveColor);
+  font-weight: 500;
+  font-size: 0.625rem;
+}
+
+.status-inactive {
+  color: var(--sapContent_NonInteractiveIconColor);
+  font-size: 0.625rem;
+}
+
+// ========== ULTRA-COMPACT EMPTY STATES ==========
+
+.empty-state {
+  text-align: center;
+  padding: 1rem 0.75rem;
+  color: var(--sapContent_NonInteractiveIconColor);
+  background: var(--sapField_Background);
+  border: 1px dashed var(--sapContent_ForegroundBorderColor);
+  border-radius: 0.1875rem;
+
+  .empty-icon {
+    font-size: 1.5rem;
+    color: var(--sapContent_NonInteractiveIconColor);
+    margin-bottom: 0.5rem;
+    opacity: 0.5;
+  }
+
+  h3 {
+    margin: 0 0 0.375rem 0;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--sapContent_LabelColor);
+  }
+
+  p {
+    margin: 0 0 0.75rem 0;
+    font-size: 0.6875rem;
+    line-height: 1.3;
+  }
+}
+
+// ========== ULTRA-COMPACT INFO BANNERS ==========
+
+.info-banner {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.375rem 0.5rem;
+  background: linear-gradient(90deg, rgba(10, 110, 209, 0.04) 0%, transparent 100%);
+  border: 1px solid rgba(10, 110, 209, 0.15);
+  border-left: 0.125rem solid var(--sapInformationColor);
+  border-radius: 0.1875rem;
+  margin-bottom: 0.5rem;
+  font-size: 0.6875rem;
+  color: var(--sapContent_ForegroundColor);
+
+  i {
+    color: var(--sapInformationColor);
+    font-size: 0.75rem;
+  }
+}
+
+// ========== ULTRA-COMPACT SUMMARY ==========
+
+.areas-summary {
+  margin-top: 0.75rem;
+  padding: 0.5rem;
+  background: linear-gradient(135deg, var(--sapGUI_Background) 0%, var(--sapField_Background) 100%);
+  border: 1px solid var(--sapGUI_Small);
+  border-radius: 0.1875rem;
+
+  h5 {
+    margin: 0 0 0.5rem 0;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--sapContent_LabelColor);
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+
+    i {
+      color: var(--sapBrandColor);
+      font-size: 0.75rem;
+    }
+  }
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 0.375rem;
+}
+
+.area-card {
+  background: var(--sapField_Background);
+  border: 1px solid var(--sapGUI_Small);
+  border-radius: 0.1875rem;
+  overflow: hidden;
+  transition: all 150ms ease;
+
+  &:hover {
+    box-shadow: var(--sapContent_Shadow0);
+  }
+
+  .area-header {
+    padding: 0.375rem;
+    background: linear-gradient(to bottom, var(--sapGUI_Medium) 0%, var(--sapGUI_Small) 100%);
+    border-bottom: 1px solid var(--sapGUI_Strong);
+
+    h6 {
+      margin: 0;
+      font-size: 0.6875rem;
+      font-weight: 600;
+      color: var(--sapGUI_Sidebar);
+    }
+  }
+
+  .area-content {
+    padding: 0.375rem;
+    font-size: 0.625rem;
+  }
+}
+
+.action-buttons {
+  display: flex;
+  gap: 0.1875rem;
+  justify-content: center;
+}
+
+// ========== ULTRA-COMPACT RESPONSIVE ==========
+
+@media (max-width: 768px) {
+  .cargos-config-container {
+    padding: 0.375rem;
+    font-size: 0.625rem;
+  }
+
+  .config-content {
+    padding: 0.375rem;
+  }
+
+  .section-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.375rem;
+    padding: 0.25rem 0.375rem;
+
+    h4 {
+      font-size: 0.75rem;
+    }
+
+    .header-actions {
+      justify-content: flex-start;
+    }
+  }
+
+  .config-table {
+    font-size: 0.625rem;
+
+    th,
+    td {
+      padding: 0.25rem 0.1875rem;
+    }
+  }
+
+  .summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .config-tabs {
+    flex-wrap: wrap;
+  }
+
+  .tab-button {
+    flex: 1;
+    min-width: 80px;
+    font-size: 0.625rem;
+  }
+
+  .form-input,
+  .form-select {
+    font-size: 0.625rem;
+  }
+}

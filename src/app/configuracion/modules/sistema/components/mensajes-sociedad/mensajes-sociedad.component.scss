@@ -1,0 +1,119 @@
+@import "ng-zorro-antd/ng-zorro-antd.min.css";
+
+input{
+  @apply outline-none
+}
+
+.grid {
+  display: grid;
+}
+
+.grid-cols-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.gap-x-4 {
+  column-gap: 16px;
+}
+tr {
+
+  th {
+    background: #e2eaf3;
+    font-size: 12px;
+    font-family: "72", "72full", Arial, Helvetica, sans-serif;
+    padding: 4px 10px;
+    height: 40px;
+  }
+  td {
+    border: solid 1px #e9ecef;
+    font-size: 13px;
+    font-family: "72", "72full", Arial, Helvetica, sans-serif;
+    text-align: center;
+    background: white;
+    padding: 8px 10px;
+  }
+}
+.gap-y-2 {
+  row-gap: 8px;
+}
+
+.col-span-2 {
+  grid-column: span 2;
+}
+
+/* Form styles */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  font-weight: bold;
+  margin-bottom: 5px;
+  color: #555;
+}
+
+.form-group input {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 14px;
+  background-color: #f9f9f9;
+  transition: border-color 0.3s ease;
+}
+
+.form-group input:focus {
+  border-color: #3b6e99;
+  outline: none;
+}
+.ant-btn-primary{
+  background: #3b6e99 !important;
+  border-color: #3b6e99 !important;
+}
+a:hover{
+  color: #3b6e99 !important;
+
+}
+
+.btn {
+  padding: 5px 20px;
+  border: none;
+  border-radius: 4px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.btn-primary {
+  background-color: #3b6e99;
+  color: white;
+}
+
+.btn-primary:hover {
+  background-color: #345c82;
+}
+
+.btn-danger {
+  background-color: #dc3545;
+  color: white;
+}
+
+.btn-danger:hover {
+  background-color: #c82333;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .grid-cols-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .col-span-2 {
+    grid-column: span 1;
+  }
+}
+
+nz-select {
+  width: 100%;
+}
