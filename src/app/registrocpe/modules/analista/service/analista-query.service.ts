@@ -32,15 +32,33 @@ export class AnalistaQueryService {
   constructor(private httpClient: HttpClient) {
   }
 
+  /**
+   * Converts date from DD/MM/YYYY to YYYY-MM-DD for SQL Server compatibility
+   */
+  private convertToSQLFormat(date: string): string {
+    // Check if already in YYYY-MM-DD format
+    if (/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+      return date;
+    }
+    // Convert DD/MM/YYYY to YYYY-MM-DD
+    if (/^\d{2}\/\d{2}\/\d{4}$/.test(date)) {
+      const [day, month, year] = date.split('/');
+      return `${year}-${month}-${day}`;
+    }
+    // Return as-is if format is unexpected
+    return date;
+  }
+
   getAnalista(desde: string, hasta: string, ruc: string[]): Observable<ResponseModel<AnalistaModel[]>> {
 
-
-
-    return this.httpClient.post<ResponseModel<AnalistaModel[]>>(`${this.apiUrl}/analista`, {
-      ini: desde,
-      fin: hasta,
+    const payload = {
+      ini: this.convertToSQLFormat(desde),
+      fin: this.convertToSQLFormat(hasta),
       ruc: ruc
-    }).pipe(map(value => {
+    };
+    console.log('=== Sending to /analista ===', payload);
+
+    return this.httpClient.post<ResponseModel<AnalistaModel[]>>(`${this.apiUrl}/analista`, payload).pipe(map(value => {
       value.data.forEach(value1 => {
 
         if (value1.prefix == null) {
@@ -76,8 +94,8 @@ export class AnalistaQueryService {
 
 
     return this.httpClient.post<ResponseModel<AnalistaNCNDModel[]>>(`${this.apiUrl}/analista/ncnd`, {
-      ini: desde,
-      fin: hasta,
+      ini: desde,  // Keep DD/MM/YYYY format
+      fin: hasta,  // Keep DD/MM/YYYY format
       ruc: ruc
     }).pipe(map(value => {
       value.data.forEach(value1 => {

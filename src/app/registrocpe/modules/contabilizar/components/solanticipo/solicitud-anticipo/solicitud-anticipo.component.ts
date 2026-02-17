@@ -1,4 +1,4 @@
-import {AfterViewInit, Component, ElementRef, Input, ViewChild} from '@angular/core';
+import {AfterViewInit, Component, ElementRef, Input, OnDestroy, ViewChild} from '@angular/core';
 import {AngularSplitModule} from "angular-split";
 import {DatePipe, DecimalPipe, JsonPipe, NgClass, NgForOf, NgStyle, NgIf} from "@angular/common";
 import {DialogModule} from "primeng/dialog";
@@ -8,6 +8,7 @@ import {
 import {PaginatorModule} from "primeng/paginator";
 import {PreventDoubleClickDirective} from "@root/registrocpe/shared/directives/prevent-double-click.directive";
 import {SharedModule} from "primeng/api";
+import {Subscription} from "rxjs";
 import {
   ReporteContaFacturasModel,
   ReporteSolAnticipoModel
@@ -41,7 +42,7 @@ import {SafePdfPipe} from "@root/registrocpe/shared/pipes/safe-pdf.pipe";
   templateUrl: './solicitud-anticipo.component.html',
   styleUrl: './solicitud-anticipo.component.scss'
 })
-export class SolicitudAnticipoComponent implements AfterViewInit{
+export class SolicitudAnticipoComponent implements AfterViewInit, OnDestroy{
   @Input() item!: ReporteSolAnticipoModel;
   data!: DetalleSolAnticipoModel;
 
@@ -103,10 +104,22 @@ export class SolicitudAnticipoComponent implements AfterViewInit{
   visible_rechazo: boolean = false;
   protected readonly Config = Config;
 
+  // Suscripción a actualizaciones automáticas
+  private actualizacionSubscription!: Subscription;
+
   constructor(private service: ContabilizacionService, private loadingService: LoadingService, private sanitizer: DomSanitizer, private dialog: DialogService) {
   }
 
   ngOnInit(): void {
+    // Suscribirse a actualizaciones automáticas
+    this.actualizacionSubscription = this.service.onActualizarDatos$.subscribe(evento => {
+      if (evento.tipo === 'solanticipo' && evento.datos.id === this.item.id) {
+        console.log('Actualización automática recibida:', evento);
+        // Aquí puedes actualizar los datos locales o recargar la información
+        this.actualizarDatosLocales(evento.datos);
+      }
+    });
+
     if (this.item != undefined) {
       if (this.item.tempdata != null) {
         this.data = this.item.tempdata.temp;
@@ -115,20 +128,36 @@ export class SolicitudAnticipoComponent implements AfterViewInit{
         this.loading = true;
       }
     }
-
   }
 
   ngOnDestroy(): void {
+    // Limpiar suscripción a actualizaciones automáticas
+    if (this.actualizacionSubscription) {
+      this.actualizacionSubscription.unsubscribe();
+    }
+    
     if (this.datapdf) {
       URL.revokeObjectURL(this.datapdf as string);
     }
   }
 
-  dragEndPercentWithWildcards({sizes}: any) {
-    console.log(sizes)
-    this.sizes.percentWithWildcards.area1 = sizes[0]
-    this.sizes.percentWithWildcards.area2 = sizes[1]
-
+  // Método para manejar actualizaciones automáticas de datos
+  private actualizarDatosLocales(datos: any): void {
+    // Actualizar el estado de contabilización si viene en la respuesta
+    if (datos.resultado && datos.resultado.length > 0) {
+      this.item.contabilizado = true;
+      this.datosUsuario.status = true;
+      this.datosUsuario.docSap = datos.resultado[0].ebelnr || '';
+      
+      // Mostrar notificación al usuario
+      console.log('Datos actualizados automáticamente:', datos.resultado);
+    }
+    
+    // Opcional: Recargar los datos completos si es necesario
+    if (datos.payload && this.data) {
+      // Actualizar datos locales con la información del payload
+      Object.assign(this.data, datos.payload);
+    }
   }
 
   ngAfterViewInit(): void {

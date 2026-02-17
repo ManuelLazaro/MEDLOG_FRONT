@@ -9,7 +9,8 @@ import {
 } from "@angular/common/http";
 import {
   map,
-  Observable
+  Observable,
+  Subject
 } from "rxjs";
 import {
   ResponseModel
@@ -40,8 +41,51 @@ import {
 })
 export class ContabilizacionService {
   private readonly apiUrl: string = Config.API_URL;
+  
+  // Subject para notificar actualizaciones automáticas
+  private actualizarDatos$ = new Subject<{ tipo: string; datos: any }>();
+  
+  // Observable público para que los componentes se suscriban
+  public onActualizarDatos$ = this.actualizarDatos$.asObservable();
 
   constructor(private httpClient: HttpClient) {
+  }
+
+  // Método privado para emitir notificaciones de actualización
+  private notificarActualizacion(tipo: string, datos: any) {
+    this.actualizarDatos$.next({ tipo, datos });
+  }
+
+  // Método PUT genérico para actualizar datos
+  actualizarDatos(tipo: string, id: number, payload: any): Observable<ResponseModel<any>> {
+    let url: string;
+    
+    switch(tipo) {
+      case 'factura':
+        url = `${this.apiUrl}/contabilizacion/facturas/${id}`;
+        break;
+      case 'solanticipo':
+        url = `${this.apiUrl}/contabilizacion/solanticipo/${id}`;
+        break;
+      case 'consignacion':
+        url = `${this.apiUrl}/contabilizacion/consignacion/${id}`;
+        break;
+      case 'servicios-publicos':
+        url = `${this.apiUrl}/contabilizacion/servicios-publicos/${id}`;
+        break;
+      default:
+        url = `${this.apiUrl}/contabilizacion/${tipo}/${id}`;
+    }
+    
+    return this.httpClient.put<ResponseModel<any>>(url, payload).pipe(
+      map(response => {
+        if (response.success) {
+          // Emitir notificación de actualización automática
+          this.notificarActualizacion(tipo, { id, payload, resultado: response.data });
+        }
+        return response;
+      })
+    );
   }
 
   getReporteFacturasConta(): Observable<ResponseModel<ReporteContaFacturasModel[]>> {
@@ -283,7 +327,15 @@ export class ContabilizacionService {
 
   contabilizar(payload:any):Observable<ResponseModel<ContabilizarModel[]>>{
     const url = `${this.apiUrl}/contabilizacion/contabilizar/facturas`;
-    return this.httpClient.post<ResponseModel<ContabilizarModel[]>>(url,payload);
+    return this.httpClient.post<ResponseModel<ContabilizarModel[]>>(url,payload).pipe(
+      map(response => {
+        if (response.success) {
+          // Emitir notificación de actualización automática
+          this.notificarActualizacion('factura', { payload, resultado: response.data });
+        }
+        return response;
+      })
+    );
   }
   contabilizarFB60(payload:any):Observable<ResponseModel<ContabilizarFB60Model[]>>{
     const url = `${this.apiUrl}/contabilizacion/contabilizar/facturasfb60`;
@@ -306,7 +358,15 @@ export class ContabilizacionService {
 
   contabilizarSolAnticipo(payload:any):Observable<ResponseModel<ContabilizarFB60Model[]>>{
     const url = `${this.apiUrl}/api/rg/contabilizar/solanticipo`;
-    return this.httpClient.post<ResponseModel<ContabilizarFB60Model[]>>(url,payload);
+    return this.httpClient.post<ResponseModel<ContabilizarFB60Model[]>>(url,payload).pipe(
+      map(response => {
+        if (response.success) {
+          // Emitir notificación de actualización automática
+          this.notificarActualizacion('solanticipo', { payload, resultado: response.data });
+        }
+        return response;
+      })
+    );
   }
 
   contabilizarConsignacion(payload:any):Observable<ResponseModel<ContabilizarModel[]>>{
