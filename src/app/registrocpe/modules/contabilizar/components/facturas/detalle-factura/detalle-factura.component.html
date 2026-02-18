@@ -460,79 +460,7 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div class="flex flex-row  gap-x-8">
-                                    <div class="flex flex-row gap-y-2 items-center gap-x-8">
-                                        <div class="dato-legend">
-                                            <span>Retenciones</span>
-                                        </div>
-                                        <div class="flex flex-col gap-y-2">
-
-                                            <select
-                                                #ret
-                                                (change)="listaRetenciones(ret.value)"
-                                                [disabled]="datosUsuario.status"
-                                                [(ngModel)]="retencion1"
-                                                class="custom-select my-1 mr-sm-2"
-                                                id="indicador_tipo_ret"
-                                                name="indicador_tipo_ret"
-                                                style="width: 190px;font-size: 12px;">
-
-                                                @if (!datosUsuario.status) {
-                                                    <option></option>
-                                                } @else {
-                                                    <option
-                                                            [value]="retencion"
-                                                            selected>{{ retencion }}
-                                                    </option>
-                                                }
-
-                                                @for (item of data.retenciones; track item) {
-                                                    <option
-
-                                                            [value]="item?.indicadorRetencion">
-                                                        {{ item?.descripcion }}
-                                                    </option>
-                                                }
-
-
-                                            </select>
-
-
-                                            <select
-                                                #indiret
-                                                [disabled]="datosUsuario.status"
-                                                class="custom-select my-1 mr-sm-2"
-                                                id="indicador_ret"
-                                                [(ngModel)]="retencion2"
-                                                name="indicador_ret"
-                                                required=""
-                                                style="width: 190px;font-size: 12px;">
-                                                @if (datosUsuario.status) {
-                                                    <option
-                                                    ></option>
-                                                } @else {
-                                                    <option
-                                                            [value]="indicadorRetencion"
-                                                            selected>{{ indicadorRetencion }}
-                                                    </option>
-
-                                                }
-
-                                                @for (item of retencionesselected; track item) {
-                                                    <option
-                                                            [value]="item?.indicador_retencion">
-                                                        {{ item?.indicador_retencion }}
-                                                        - {{ item?.descripcion }}
-                                                    </option>
-                                                }
-
-
-                                            </select>
-
-                                        </div>
-                                    </div>
-                                </div>
-
+                                
 
 
 
@@ -901,79 +829,7 @@
                                         style="vertical-align:middle;">
                                     Moneda
                                 </td>
-                              <td
-                                rowspan="2"
-                                style="vertical-align:middle;">
-                                Retenciones
-                              </td>
-                              <td
-                                rowspan="2"
-                                style="width: 2%;padding: 0px;vertical-align:middle;">
-                                <select
-                                  #ret
-                                  (change)="listaRetenciones(ret.value)"
-                                  [disabled]="datosUsuario.status"
-                                  [(ngModel)]="retencion1"
-                                  class="custom-select my-1 mr-sm-2"
-                                  id="indicador_tipo_ret"
-                                  name="indicador_tipo_ret"
-                                  style="width: 190px;font-size: 12px;">
-
-                                  @if (!datosUsuario.status) {
-                                    <option></option>
-                                  } @else {
-                                    <option
-                                      [value]="retencion"
-                                      selected>{{ retencion }}
-                                    </option>
-                                  }
-
-                                  @for (item of data.retenciones; track item) {
-                                    <option
-
-                                      [value]="item?.indicadorRetencion">
-                                      {{ item?.descripcion }}
-                                    </option>
-                                  }
-
-
-                                </select>
-
-
-                                <select
-                                  #indiret
-                                  [disabled]="datosUsuario.status"
-                                  class="custom-select my-1 mr-sm-2"
-                                  id="indicador_ret"
-                                  [(ngModel)]="retencion2"
-                                  name="indicador_ret"
-                                  required=""
-                                  style="width: 190px;font-size: 12px;">
-                                  @if (datosUsuario.status) {
-                                    <option
-                                    ></option>
-                                  } @else {
-                                    <option
-                                      [value]="indicadorRetencion"
-                                      selected>{{ indicadorRetencion }}
-                                    </option>
-
-                                  }
-
-                                  @for (item of retencionesselected; track item) {
-                                    <option
-                                      [value]="item?.indicador_retencion">
-                                      {{ item?.indicador_retencion }}
-                                      - {{ item?.descripcion }}
-                                    </option>
-                                  }
-
-
-                                </select>
-
-
-                              </td>
-
+                              
                                 <td
                                         style="width: 2%;padding: 0;vertical-align:middle;">
 
@@ -1063,7 +919,7 @@
 
 
                                 </td>
-                                <td
+                                                                <td
                                         rowspan="2"
                                         style="vertical-align:middle;width: 2%;">
                                     Doc.
