@@ -662,18 +662,19 @@ export class ReporteAnalistaComponent implements OnInit {
                 process: item => this.simulateServerAsyncCall(item),
                 panelRows: 15,
                 parent: this,
-
+                cssClass: 'row-detail-toggle',
+                collapsedClass: 'fas fa-plus-circle',
+                expandedClass: 'fas fa-minus-circle',
                 preloadComponent: ContainerLoaderComponent,
                 viewComponent: AnalistaDetalleComponent,
 
-                onBeforeRowDetailToggle: (e, args) => {
-
+                onBeforeRowDetailToggle: (e: any, args: any) => {
+                    console.log('Toggling row detail:', args.item);
                     if (args.item.__collapsed) {
                         this.loadingService.show();
                     } else {
                         this.loadingService.hide();
                     }
-
                 },
                 singleRowExpand: false
             },
@@ -685,11 +686,15 @@ export class ReporteAnalistaComponent implements OnInit {
 
 
     simulateServerAsyncCall(item: any) {
-        return from(this.analistaService.getDetalleAnalista(item.comprobante, item.ruc, item.codComprobante, item.id, item).toPromise())
-            .pipe(finalize(() => {
-                this.loadingService.hide();
-            }));
-
+        return this.analistaService.getDetalleAnalista(
+            item.comprobante,
+            item.ruc,
+            item.codComprobante,
+            item.id,
+            item
+        ).toPromise().finally(() => {
+            this.loadingService.hide();
+        });
     }
 
 

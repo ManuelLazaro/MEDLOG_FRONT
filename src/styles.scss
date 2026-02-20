@@ -86,3 +86,45 @@ nz-range-picker {
 .fc-toolbar-chunk{
   display:none;
 }
+
+/* --- SLICKGRID ROW DETAIL ICONS FIX --- */
+.slick-cell.row-detail-toggle, 
+.row-detail-toggle {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  cursor: pointer !important;
+}
+
+/* Forzar visibilidad de la clase .collapse de Slickgrid (Estado Expandido) */
+.row-detail-toggle .collapse {
+  display: inline-block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* Colores y Tamaños de Iconos Standard FA */
+.row-detail-toggle .fa-plus-circle, 
+.row-detail-toggle .expand,
+.row-detail-toggle .fa-plus {
+  color: #4472C4 !important; /* Azul */
+  font-size: 16px !important;
+}
+
+.row-detail-toggle .fa-minus-circle, 
+.row-detail-toggle .collapse,
+.row-detail-toggle .fa-minus {
+  color: #4472C4 !important; /* Azul (unificado con el +) */
+  font-size: 16px !important;
+}
+
+/* Asegurar renderizado de Font Awesome 5 */
+.row-detail-toggle i.fas, 
+.row-detail-toggle i.fa,
+.row-detail-toggle span.fas {
+  display: inline-block !important;
+  font-family: "Font Awesome 5 Free" !important;
+  font-weight: 900 !important;
+}
