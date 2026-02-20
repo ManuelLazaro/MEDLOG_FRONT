@@ -211,6 +211,17 @@ export class AnalistaQueryService {
           if (value1.prefix == null || value1.prefix == "") {
             value1.prefix = 'INC';
           }
+
+          // Sincronizar datosXml.prefijo <- prefix raíz (el backend a veces no actualiza datosXml.prefijo)
+          if (value1.prefix && value1.prefix !== 'INC' && value1.detalles) {
+            value1.detalles.forEach((d: DetalleAnalistaModel) => {
+              if (d.datosXml && (!d.datosXml.prefijo || d.datosXml.prefijo === '')) {
+                d.datosXml.prefijo = value1.prefix;
+                console.log(`[Sync-Prefijo] ${value1.comprobante}: datosXml.prefijo set to ${value1.prefix}`);
+              }
+            });
+          }
+
           if (value1.referencia) {
             value1.referencia = value1.referencia.trim()
           }

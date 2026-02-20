@@ -149,10 +149,10 @@ export class ReporteAnalistaNcndComponent {
                             // 4. Actualizar el DataView con el ID real del grid
                             this.dataView.updateItem(gridItemId, itemById);
 
-                            // 5. Refrescar el row detail visual
+                            // 5. Refrescar el row detail visual (true = destruir y recrear con datos frescos)
                             if (rowDetailInstance) {
-                                rowDetailInstance.collapseDetailView(itemById, false);
-                                rowDetailInstance.expandDetailView(itemById);
+                                rowDetailInstance.collapseDetailView(itemById, true);
+                                setTimeout(() => rowDetailInstance.expandDetailView(itemById), 50);
                             }
                             console.log('[Reporte NCND] ✅ DataView update OK. Grid ID:', gridItemId, 'Prefix now:', (itemById as any).prefix);
                         } else {
