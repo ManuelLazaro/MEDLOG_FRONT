@@ -14,10 +14,13 @@ import {
     TituloPaginaComponent
 } from "@root/registrocpe/shared/components/titulo-pagina/titulo-pagina.component";
 import {
-  AnalistaModel, AnalistaNCNDModel,
-  EmpresasAnalistaModel,
-  MensajeAnalistaModel
+    AnalistaModel, AnalistaNCNDModel,
+    EmpresasAnalistaModel,
+    MensajeAnalistaModel
 } from "@root/registrocpe/modules/analista/models/AnalistaModel";
+import {
+    StateAnalistaService
+} from "@root/registrocpe/modules/analista/service/state-analista.service";
 import {
     AnalistaQueryService
 } from "@root/registrocpe/modules/analista/service/analista-query.service";
@@ -54,7 +57,7 @@ export class AnalistancndComponent {
         ruc: string[];
 
     }>;
-//this.temp = [...datamap];
+    //this.temp = [...datamap];
     dataSignal: WritableSignal<AnalistaNCNDModel[]> = signal([]);
     tempSignal: WritableSignal<AnalistaNCNDModel[]> = signal([]);
     filterSignal: WritableSignal<boolean> = signal(true);
@@ -78,7 +81,7 @@ export class AnalistancndComponent {
     };
 
 
-    constructor(private analistaService: AnalistaQueryService, private loadingService: LoadingService) {
+    constructor(private analistaService: AnalistaQueryService, private loadingService: LoadingService, private stateAnalistaService: StateAnalistaService) {
         this.analistaService.getEmpresasAnalista().subscribe(value => {
             this.sociedadesEmpresa = value.data;
         })
@@ -86,7 +89,7 @@ export class AnalistancndComponent {
             this.mensajes = value.data;
         })
         let date = new Date();
-        date.setFullYear(date.getFullYear() - 2);
+        date.setMonth(date.getMonth() - 6);
         const today = new Date().toISOString().split('T')[0];
         const ini = date.toISOString().split('T')[0]
         this.fecha = signal({
@@ -134,7 +137,7 @@ export class AnalistancndComponent {
                 comp01.tiponuevo = relacionados[0].codComprobante;
                 comp01.umbral = Math.abs(comp01.importeSinIgv - relacionados[0].importeSinIgv).toFixed(2);
                 comp01.par = true;
-                comp01.parestado=relacionados[0].statusFinal;
+                comp01.parestado = relacionados[0].statusFinal;
                 relacionados.forEach((rel) => {
                     rel.par = true;
                     rel.umbral = Math.abs(comp01.importeSinIgv - rel.importeSinIgv).toFixed(2)
@@ -155,9 +158,10 @@ export class AnalistancndComponent {
     cargarInformacion() {
         this.loadingService.show();
         this.analistaService.getAnalistaNCND(this.fecha().desde, this.fecha().hasta, this.fecha().ruc).subscribe(value => {
-            value.data = this.ordenarComprobantes(value.data)
-            this.dataSignal.set(this.ordenarComprobantes(value.data))
-            this.tempSignal.set([...this.ordenarComprobantes(value.data)])
+            const sortedData = this.ordenarComprobantes(value.data);
+            value.data = sortedData;
+            this.dataSignal.set(sortedData);
+            this.tempSignal.set([...sortedData]);
 
             if (value.data.length == 0) {
                 this.mensajetable = `Mostrando registros del 0 al ${this.dataSignal().filter(b => b.codComprobante != '01').length} de un total de  ${this.dataSignal().filter(b => b.codComprobante != '01').length} Registros`
@@ -184,21 +188,13 @@ export class AnalistancndComponent {
                 }
             })
 
-            this.escenarios = [...new Set(value.data.map(value1 => {
-                if (value1.prefix == "") {
-                    return null;
-                }
-                if (value1.prefix == null) {
-                    return null;
-                }
-                return value1.prefix
-            }))].filter(a => a != null).sort();
+            this.escenarios = [...new Set(value.data.map(value1 => value1.prefix))].filter(a => a != null && a !== '').sort();
 
             this.formas_pago = [...new Set(value.data.map(value1 => {
                 return value1.metodoPago
             }))];
 
-            this.umbral = [...new Set(this.ordenarComprobantes(value.data).filter(b=>Number(b.umbral)>0).map(value1 => {
+            this.umbral = [...new Set(sortedData.filter(b => Number(b.umbral) > 0).map(value1 => {
                 if (value1.prefix == "L13") {
                     return Number(value1.umbral).toFixed(2)
 
@@ -223,7 +219,8 @@ export class AnalistancndComponent {
             this.loadingService.hide();
         }, () => {
             this.loadingService.hide();
-        })
+        });
     }
+
 
 }

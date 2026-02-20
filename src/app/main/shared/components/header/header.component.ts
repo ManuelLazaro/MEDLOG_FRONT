@@ -1,6 +1,6 @@
-import {Component, OnInit, Renderer2} from '@angular/core';
+import { Component, OnInit, Renderer2 } from '@angular/core';
 
-import {Router} from "@angular/router";
+import { Router } from "@angular/router";
 
 import {
   JsonPipe,
@@ -28,22 +28,22 @@ import {
     JsonPipe,
     UpperCasePipe
   ],
-  providers:[AuthService],
+  providers: [AuthService],
   templateUrl: './header.component.html',
   styleUrl: './header.component.scss'
 })
-export class HeaderComponent implements OnInit{
+export class HeaderComponent implements OnInit {
 
-  active:boolean=false;
+  active: boolean = false;
 
 
 
-  activeout=false;
+  activeout = false;
 
-  constructor(private authService:AuthService,private readonly render:Renderer2,public sidebarService:SideBarService,private router:Router ,private readonly utilService: UtilService
+  constructor(private authService: AuthService, private readonly render: Renderer2, public sidebarService: SideBarService, private router: Router, private readonly utilService: UtilService
   ) {
 
-    this.user=this.utilService.currentUser.userInfo
+    this.user = this.utilService.currentUser.userInfo
 
 
   }
@@ -63,7 +63,7 @@ export class HeaderComponent implements OnInit{
 
   dropdown() {
 
-    this.activeout=!this.activeout;
+    this.activeout = !this.activeout;
 
   }
 
@@ -73,7 +73,7 @@ export class HeaderComponent implements OnInit{
       localStorage.clear();
       sessionStorage.clear();
       this.router.navigate(['']);
-    },error => {
+    }, error => {
       localStorage.clear();
       sessionStorage.clear();
       this.router.navigate(['']);

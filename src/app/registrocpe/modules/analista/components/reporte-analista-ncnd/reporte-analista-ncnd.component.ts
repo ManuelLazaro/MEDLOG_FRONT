@@ -18,7 +18,7 @@ import {
     SlickRowDetailView
 } from "angular-slickgrid";
 import {
-  AnalistaModel, AnalistaNCNDModel
+    AnalistaModel, AnalistaNCNDModel
 } from "@root/registrocpe/modules/analista/models/AnalistaModel";
 import {
     AnalistaQueryService
@@ -54,7 +54,8 @@ import {
 } from "@root/registrocpe/modules/analista/components/detalle/analista-detalle/analista-detalle.component";
 import {
     finalize,
-    from
+    from,
+    of
 } from "rxjs";
 import {
     DetalleCorreoComponent
@@ -72,13 +73,13 @@ import {
     CambiarEstadoFinalComponent
 } from "@root/registrocpe/modules/analista/shared/components/cambiar-estado-final/cambiar-estado-final.component";
 @Component({
-  selector: 'app-reporte-analista-ncnd',
-  standalone: true,
+    selector: 'app-reporte-analista-ncnd',
+    standalone: true,
     imports: [
         AngularSlickgridModule
     ],
-  templateUrl: './reporte-analista-ncnd.component.html',
-  styleUrl: './reporte-analista-ncnd.component.scss',
+    templateUrl: './reporte-analista-ncnd.component.html',
+    styleUrl: './reporte-analista-ncnd.component.scss',
     providers: [AnalistaQueryService, DialogService, EnviarCorreoCommandService, LoadingService],
     encapsulation: ViewEncapsulation.None
 })
@@ -112,38 +113,24 @@ export class ReporteAnalistaNcndComponent {
     }
 
     ngOnInit(): void {
-
         this.stateAnalistaService.analistaStateObservable.subscribe(value1 => {
             if (value1.comprobante != '') {
                 this.analistaService.loadByItem(value1.comprobante, value1.ruc, value1.codcompra).subscribe(value22 => {
-                    const rowDetailInstance = this.angularGrid.extensionService.getExtensionInstanceByName(ExtensionName.rowDetailView);
                     value22.data.forEach(itemFounded => {
-                        console.log(itemFounded)
-                        const itemById = this.dataView.getItemById(itemFounded.id);
-                        this.grid.autosizeColumns();
-                        let keys = Object.keys(itemFounded);
-                        keys.forEach(value2 => {
-                            if (!value2.startsWith("__") && value2 != "fechaEmision") {
-                                // @ts-ignore
-                                itemById[value2] = itemFounded[value2]
-                            }
-                        })
-                        let data = this.dataView.getItemById(itemById.id);
-                        this.dataView.updateItem(itemFounded.id, data);
-                        rowDetailInstance.collapseDetailView(data, false);
-                        rowDetailInstance.expandDetailView(data);
-                        rowDetailInstance.saveDetailView(data);
-                    })
+                        // Usar el GridService para asegurar que la cabecera se actualice visualmente
+                        this.angularGrid.gridService.updateItemById(itemFounded.id, itemFounded, {
+                            highlightRow: false,
+                            triggerEvent: true
+                        });
+                    });
                     this.loadingService.hide()
-
                 }, error => {
                     this.loadingService.hide()
                 }, () => {
                     this.loadingService.hide()
                 })
             }
-
-        })
+        });
     }
 
     tooltipFormatter(row: number, cell: number, value: any, column: Column, dataContext: any, grid: SlickGrid) {
@@ -175,7 +162,8 @@ export class ReporteAnalistaNcndComponent {
                 minWidth: 200,
                 formatter: (row: any, cell: any, value: any, columnDef: any, dataContext: any, grid: any) => {
                     const data = dataContext;
-                    return `<div class="flex flex-row align-top"><span class="spantexto" style="width:100%; text-align:left">${data.razonSocial}</span></div>`;
+                    const rsocial = data.razonSocial || '';
+                    return `<div class="flex flex-row align-top"><span class="spantexto" style="width:100%; text-align:left">${rsocial}</span></div>`;
                 },
                 cssClass: "sintop",
             }, {
@@ -195,7 +183,7 @@ export class ReporteAnalistaNcndComponent {
                 maxWidth: 40,
                 formatter: (row: any, cell: any, value: any, columnDef: any, dataContext: any, grid: any) => {
 
-                    return dataContext.codComprobante;
+                    return dataContext.codComprobante || '';
 
 
                 }
@@ -207,7 +195,7 @@ export class ReporteAnalistaNcndComponent {
                 headerCssClass: "xl:w-24",
                 minWidth: 100,
                 formatter: (row: any, cell: any, value: any, columnDef: any, dataContext: any, grid: any) => {
-                    return dataContext.comprobante;
+                    return dataContext.comprobante || '';
 
 
                 },
@@ -221,15 +209,8 @@ export class ReporteAnalistaNcndComponent {
                 maxWidth: 35,
                 formatter: (row: any, cell: any, value: any, columnDef: any, dataContext: any, grid: any) => {
                     const data = dataContext;
-
-                    if (data.prefix == null) {
-                        return 'INC';
-                    }
-                    if(data.prefix == ''){
-                        return 'INC';
-                    }
-
-                    return data.prefix == '' ? 'INC' : data.prefix;
+                    if (!data.ruc && !data.razonSocial) return '';
+                    return data.prefix || 'INC';
                 }
             }, {
                 id: 'fechacompro',
@@ -239,9 +220,10 @@ export class ReporteAnalistaNcndComponent {
                 headerCssClass: "xl:w-24",
                 minWidth: 45,
                 formatter: (row, cell, value, columnDef, dataContext) => {
-
                     const data = dataContext;
-                    return moment(data.fechaEmision, 'DD/MM/YYYY').format('DD/MM/YYYY');
+                    if (!data.fechaEmision) return '';
+                    const m = moment(data.fechaEmision, ['DD/MM/YYYY', 'YYYY-MM-DD'], true);
+                    return m.isValid() ? m.format('DD/MM/YYYY') : data.fechaEmision;
                 }
             }, {
                 id: 'Importe',
@@ -250,7 +232,7 @@ export class ReporteAnalistaNcndComponent {
                 sortable: true,
                 headerCssClass: "xl:w-24",
                 minWidth: 50,
-                formatter:(row, cell, value, columnDef, dataContext) => {
+                formatter: (row, cell, value, columnDef, dataContext) => {
 
                     try {
 
@@ -258,7 +240,7 @@ export class ReporteAnalistaNcndComponent {
                         return new DecimalPipe('en-US').transform(value, '1.2-3');
 
 
-                    }catch (e){
+                    } catch (e) {
 
                         return value;
 
@@ -267,19 +249,19 @@ export class ReporteAnalistaNcndComponent {
 
                 }
             },
-          {
-            id: 'fechacompro',
-            name: 'Moneda',
-            field: 'moneda',
-            sortable: true,
-            headerCssClass: "xl:w-24",
-            minWidth: 45,
-            formatter: (row, cell, value, columnDef, dataContext) => {
+            {
+                id: 'fechacompro',
+                name: 'Moneda',
+                field: 'moneda',
+                sortable: true,
+                headerCssClass: "xl:w-24",
+                minWidth: 45,
+                formatter: (row, cell, value, columnDef, dataContext) => {
 
-              const data = dataContext;
-              return data.moneda
+                    const data = dataContext;
+                    return data.moneda
+                }
             }
-          }
             ,
 
             {
@@ -294,7 +276,7 @@ export class ReporteAnalistaNcndComponent {
 
 
                     const data = dataContext;
-
+                    if (!data.ruc && !data.razonSocial) return '';
                     if (data.statusRecepcion == "OK") {
                         return `<i class="fas fa-circle" style="color: ${colorEstado.ok.color};font-size:13px"></i>`;
                     } else {
@@ -310,17 +292,18 @@ export class ReporteAnalistaNcndComponent {
                 disableTooltip: true,
                 sortable: true,
                 formatter: (row: any, cell: any, value: any, columnDef: any, dataContext: any, grid: any) => {
-                    const {statusSunat} = dataContext;
-                    const ignorado=statusSunat=='IGNORADO';
+                    const { statusSunat, ruc, razonSocial } = dataContext;
+                    if (!ruc && !razonSocial) return '';
+                    const ignorado = statusSunat == 'IGNORADO';
                     if (statusSunat == "OK") {
 
                         return `<i class="fas fa-circle" style="color: ${colorEstado.ok.color};font-size:13px"></i>`;
                     } else {
 
 
-                        if(ignorado){
+                        if (ignorado) {
                             return `<i class="fas fa-circle" style="color: white;font-size:13px"></i>`;
-                        }else{
+                        } else {
                             return `<i class="fas fa-circle" style="color: ${colorEstado.error.color};font-size:13px"></i>`;
                         }
 
@@ -329,20 +312,20 @@ export class ReporteAnalistaNcndComponent {
                     }
                 },
             },
-          {
-            id: 'estadosunat',
-            name: '-',
-            field: 'sunat',
-            sortable: true,
-            headerCssClass: "xl:w-24",
-            minWidth: 30,
-            formatter: (row, cell, value, columnDef, dataContext) => {
+            {
+                id: 'estadosunat',
+                name: '-',
+                field: 'sunat',
+                sortable: true,
+                headerCssClass: "xl:w-24",
+                minWidth: 30,
+                formatter: (row, cell, value, columnDef, dataContext) => {
 
-              const data = dataContext;
-              return data.sunat
-            }
-          },
-          {
+                    const data = dataContext;
+                    return data.sunat
+                }
+            },
+            {
                 id: 'sap',
                 headerCssClass: "xl:w-40",
                 name: 'SAP',
@@ -351,9 +334,9 @@ export class ReporteAnalistaNcndComponent {
                 disableTooltip: true,
                 sortable: true,
                 formatter: (row: any, cell: any, value: any, columnDef: any, dataContext: any, grid: any) => {
-                    const {statusSap} = dataContext;
-
-                    const ignorado=statusSap=='IGNORADO';
+                    const { statusSap, ruc, razonSocial } = dataContext;
+                    if (!ruc && !razonSocial) return '';
+                    const ignorado = statusSap == 'IGNORADO';
 
                     const estadoFacturaExistOrIsEqualTwo = statusSap == "OK";
                     const {
@@ -361,9 +344,9 @@ export class ReporteAnalistaNcndComponent {
                         fontColor,
                         mensaje
                     } = {
-                        background: estadoFacturaExistOrIsEqualTwo ? colorEstado.ok.color : ignorado ? 'TRANSPARENT':colorEstado.error.color,
-                        fontColor: estadoFacturaExistOrIsEqualTwo ? colorEstado.ok.fontColor : ignorado ? 'TRANSPARENT': colorEstado.error.fontColor,
-                        mensaje: estadoFacturaExistOrIsEqualTwo ? colorEstado.ok.mensaje : ignorado ? 'TRANSPARENT': colorEstado.error.mensaje,
+                        background: estadoFacturaExistOrIsEqualTwo ? colorEstado.ok.color : ignorado ? 'TRANSPARENT' : colorEstado.error.color,
+                        fontColor: estadoFacturaExistOrIsEqualTwo ? colorEstado.ok.fontColor : ignorado ? 'TRANSPARENT' : colorEstado.error.fontColor,
+                        mensaje: estadoFacturaExistOrIsEqualTwo ? colorEstado.ok.mensaje : ignorado ? 'TRANSPARENT' : colorEstado.error.mensaje,
                     }
 
                     return `<i class="fas fa-circle" style="color: ${background};font-size:13px"></i>`;
@@ -390,7 +373,7 @@ export class ReporteAnalistaNcndComponent {
 
 
                     const data = dataContext;
-
+                    if (!data.ruc && !data.razonSocial) return '';
                     if (data.statusFinal == "POR_CONTABILIZAR") {
 
                         return `<i class="fas fa-circle" style="color: ${colorEstado.porContabilizar.color};font-size:13px"></i>`
@@ -400,9 +383,7 @@ export class ReporteAnalistaNcndComponent {
                     } else if (data.statusFinal == "ERROR") {
                         return `<i class="fas fa-circle" style="color: ${colorEstado.error.color};font-size:13px"></i>`
                     } else if (data.statusFinal == "ANULADO") {
-
-
-                        return `<div class="flex flex-row items-center w-full justify-center" style="border:solid 0px blue"><svg xmlns="http://www.w3.org/2000/svg" viewBox="34.805 -34.805 500 500" width="25" height="25">
+                        return `<div class="flex flex-row items-center w-full justify-center"><svg xmlns="http://www.w3.org/2000/svg" viewBox="34.805 -34.805 500 500" width="25" height="25">
   <path d="M 482.789 221.137 C 482.789 253.292 476.872 284.023 466.205 311.985 C 455.537 339.952 440.116 365.145 421.115 386.22 C 402.104 407.295 379.354 424.404 354.106 436.249 C 328.855 448.089 301.099 454.661 272.072 454.661 C 243.045 454.661 215.291 448.089 190.042 436.249 C 164.79 424.408 142.04 407.298 123.028 386.22 C 104.024 365.139 88.605 339.946 77.939 311.985 C 67.272 284.023 61.357 253.288 61.357 221.137 C 61.357 188.983 67.272 158.252 77.939 130.289 C 88.609 102.323 104.024 77.13 123.028 56.057 C 142.04 34.982 164.79 17.871 190.038 6.025 C 215.291 -5.814 243.045 -12.384 272.072 -12.384 C 301.099 -12.384 328.855 -5.814 354.102 6.025 C 379.354 17.871 402.104 34.982 421.115 56.057 C 440.119 77.136 455.541 102.329 466.205 130.289 C 476.872 158.252 482.789 188.987 482.789 221.137 Z M 418.082 59.075 C 399.333 38.286 377.123 21.518 352.452 9.951 C 327.784 -1.621 300.657 -7.989 272.072 -7.989 C 243.491 -7.989 216.36 -1.612 191.688 9.96 C 167.013 21.533 144.804 38.299 126.05 59.089 C 107.296 79.881 92.162 104.534 81.718 131.917 C 71.275 159.303 65.522 189.418 65.522 221.137 C 65.522 252.862 71.279 282.977 81.727 310.363 C 92.173 337.753 107.308 362.406 126.062 383.2 C 144.815 403.989 167.027 420.756 191.696 432.324 C 216.364 443.892 243.491 450.266 272.072 450.266 C 300.657 450.266 327.784 443.888 352.456 432.315 C 377.13 420.743 399.346 403.976 418.096 383.187 C 436.85 362.393 451.982 337.74 462.426 310.36 C 472.87 282.974 478.622 252.858 478.622 221.137 C 478.622 189.413 472.865 159.297 462.419 131.911 C 451.97 104.525 436.836 79.869 418.082 59.075 Z" style="fill: rgb(254, 0, 0);"/>
   <text style="fill: rgb(245, 2, 2); font-family: Arial, sans-serif; font-size: 23.8px; stroke-opacity: 0.22; stroke-width: 1.339px; white-space: pre;" transform="matrix(16.811239, 0, 0, 13.98359, -2418.769775, -1308.240112)" x="152.801" y="117.148">A</text>
 </svg></div>`
@@ -412,17 +393,17 @@ export class ReporteAnalistaNcndComponent {
                         return `<i class="fas fa-circle" style="color: RED;font-size:13px;border:solid 1px lightgrey;border-radius: 50%"></i>`
                     }
                     else if (data.statusFinal == 'POR_REVISAR') {
-                      return `<i class="fas fa-circle" style="color: RED;font-size:13px;border:solid 1px lightgrey;border-radius: 50%"></i>`
+                        return `<i class="fas fa-circle" style="color: RED;font-size:13px;border:solid 1px lightgrey;border-radius: 50%"></i>`
                     } else {
                         return `<i class="fas fa-circle" style="color: ${colorEstado.por_revisar.color};font-size:13px"></i>`
                     }
                 },
-                onCellClick:(e, args) => {
-                    let {statusFinal,codComprobante,tiponuevo,par} = args.dataContext;
-                    if((tiponuevo=="07" || tiponuevo=="08") && statusFinal!='CONTABILIZADO' && statusFinal!='PENDIENTE'  && (codComprobante=="07" || codComprobante=="08") ){
+                onCellClick: (e, args) => {
+                    let { statusFinal, codComprobante, tiponuevo, par } = args.dataContext;
+                    if ((tiponuevo == "07" || tiponuevo == "08") && statusFinal != 'CONTABILIZADO' && statusFinal != 'PENDIENTE' && (codComprobante == "07" || codComprobante == "08")) {
                         let dynamicDialogRef = this.dialog.open(CambiarEstadoFinalComponent, {
 
-                            data:args,
+                            data: args,
                             style: {
                                 maxHeight: '100%',
                                 background: 'white',
@@ -457,9 +438,9 @@ export class ReporteAnalistaNcndComponent {
                 customTooltip: {
                     // 1- loading formatter
                     formatter: (row, cell, value, columnDef, dataContext, grid1) => {
-                        let data=this.mensajes.filter(value1 => value1.codigo==value).map(b=>b.mensaje);
-                        if(data.length>0){
-                            return value+" - "+data[0];
+                        let data = this.mensajes.filter(value1 => value1.codigo == value).map(b => b.mensaje);
+                        if (data.length > 0) {
+                            return value + " - " + data[0];
                         }
                         return value;
 
@@ -470,15 +451,13 @@ export class ReporteAnalistaNcndComponent {
 
 
                 formatter: (row: any, cell: any, value: any, columnDef: any, dataContext: any, grid: any) => {
-
                     const data = dataContext;
-
-
-                    const stringdata = data.mensaje == null ? '' : data.mensaje;
-                    if(String(stringdata).includes("-")){
+                    if (!data.mensaje) return '';
+                    const stringdata = data.mensaje;
+                    if (String(stringdata).includes("-")) {
                         return `<span class="" pTooltip="${stringdata.split("-")[1]}"=>${stringdata.split("-")[0]}</span>`
                     }
-                    return `<span class="" pTooltip="${stringdata}"=>${data.mensaje}</span>`
+                    return `<span class="" pTooltip="${stringdata}"=>${stringdata}</span>`
                 },
                 onCellClick: (e, args) => {
                     const data = args.dataContext;
@@ -539,7 +518,7 @@ export class ReporteAnalistaNcndComponent {
                             tooltipElm.style.top = `${cellPosition.top - tooltipElm.clientHeight + 70}px`;
                             // @ts-ignore
                             tooltipElm.style.left = `${cellPosition.left - tooltipElm.offsetWidth}px`;
-                            if(value.data.length>0){
+                            if (value.data.length > 0) {
                                 const divgrande = document.createElement('div');
 
                                 value.data.forEach((values: CorreosAnalistaModel) => {
@@ -549,7 +528,7 @@ export class ReporteAnalistaNcndComponent {
 
                                     htmlinner.innerHTML = `<div class="popup-datos-correo__body flex flex-row  w-full" style="font-size:11px !important;">
 <div class="flex flex-row  w-1/2 first">
-                          <p  ><a  class="popup-datos-correo__body__correo"   data-toggle="modal">${values.para.replaceAll("[","").replaceAll("]","").replaceAll("\"","")}</a></p>
+                          <p  ><a  class="popup-datos-correo__body__correo"   data-toggle="modal">${values.para.replaceAll("[", "").replaceAll("]", "").replaceAll("\"", "")}</a></p>
                           </div>
                           <div class="flex flex-row gap-x-1 w-1/2 first">
                           <p style="width:100% !important;">${values.fecha_envio}</p>
@@ -558,7 +537,7 @@ export class ReporteAnalistaNcndComponent {
                             </div>`;
 
                                     htmlinner.addEventListener('click', (e) => {
-                                        this.openModalDetalle(values.para, values.copia, values.body,values.asunto);
+                                        this.openModalDetalle(values.para, values.copia, values.body, values.asunto);
                                     });
 
                                     divgrande.appendChild(htmlinner);
@@ -596,7 +575,7 @@ export class ReporteAnalistaNcndComponent {
                 },
                 onCellClick: (e: any, args: any) => {
                 },
-            },{
+            }, {
                 id: 'codigoNota',
                 headerCssClass: "xl:w-40",
                 name: 'Tipo NC/ND',
@@ -611,7 +590,7 @@ export class ReporteAnalistaNcndComponent {
                     // 1- loading formatter
                     formatter: (row, cell, value, columnDef, dataContext, grid1) => {
 
-                        if(value!=null){
+                        if (value != null) {
                             return dataContext.descripcionNota;
                         }
                         return "";
@@ -626,10 +605,10 @@ export class ReporteAnalistaNcndComponent {
 
 
                     const data = dataContext;
-                    if(value==null){
+                    if (value == null) {
                         return "";
                     }
-                    return `<span class="" >${data.codigoNota.replaceAll("ND","").replaceAll("NC","")}</span>`
+                    return `<span class="" >${data.codigoNota.replaceAll("ND", "").replaceAll("NC", "")}</span>`
 
 
 
@@ -732,9 +711,9 @@ export class ReporteAnalistaNcndComponent {
 
                 onBeforeRowDetailToggle: (e, args) => {
 
-                    if(args.item.__collapsed){
+                    if (args.item.__collapsed) {
                         this.loadingService.show();
-                    }else{
+                    } else {
                         this.loadingService.hide();
                     }
 
@@ -749,7 +728,7 @@ export class ReporteAnalistaNcndComponent {
 
 
     simulateServerAsyncCall(item: any) {
-        return  from(this.analistaService.getDetalleAnalista(item.comprobante, item.ruc, item.codComprobante, item.id, item).toPromise())
+        return from(this.analistaService.getDetalleAnalista(item.comprobante, item.ruc, item.codComprobante, item.id, item).toPromise())
             .pipe(finalize(() => {
                 this.loadingService.hide();
             }));
@@ -765,14 +744,14 @@ export class ReporteAnalistaNcndComponent {
 
 
     }
-    openModalDetalle(para:string,copia:string,body:string,asunto:string){
+    openModalDetalle(para: string, copia: string, body: string, asunto: string) {
         let dynamicDialogRef = this.dialog.open(DetalleCorreoComponent, {
 
-            data:{
-                para:para,
-                copia:copia,
-                body:body,
-                asunto:asunto
+            data: {
+                para: para,
+                copia: copia,
+                body: body,
+                asunto: asunto
             },
             style: {
                 maxHeight: '100%',

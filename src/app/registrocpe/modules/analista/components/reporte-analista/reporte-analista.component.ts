@@ -56,7 +56,8 @@ import {
 } from "@root/main/shared/services/loading/loading.service";
 import {
     finalize,
-    from
+    from,
+    of
 } from "rxjs";
 import {
     CorreosAnalistaModel
@@ -107,38 +108,25 @@ export class ReporteAnalistaComponent implements OnInit {
     }
 
     ngOnInit(): void {
-
         this.stateAnalistaService.analistaStateObservable.subscribe(value1 => {
             if (value1.comprobante != '') {
                 this.analistaService.loadByItem(value1.comprobante, value1.ruc, value1.codcompra).subscribe(value22 => {
-                    const rowDetailInstance = this.angularGrid.extensionService.getExtensionInstanceByName(ExtensionName.rowDetailView);
                     value22.data.forEach(itemFounded => {
-                        console.log(itemFounded)
-                        const itemById = this.dataView.getItemById(itemFounded.id);
-                        this.grid.autosizeColumns();
-                        let keys = Object.keys(itemFounded);
-                        keys.forEach(value2 => {
-                            if (!value2.startsWith("__") && value2 != "fechaEmision") {
-                                // @ts-ignore
-                                itemById[value2] = itemFounded[value2]
-                            }
-                        })
-                        let data = this.dataView.getItemById(itemById.id);
-                        this.dataView.updateItem(itemFounded.id, data);
-                        rowDetailInstance.collapseDetailView(data, false);
-                        rowDetailInstance.expandDetailView(data);
-                        rowDetailInstance.saveDetailView(data);
-                    })
+                        // Usar el GridService de angular-slickgrid para una actualización más fiable
+                        // Esto maneja automáticamente el DataView y la invalidación de la fila
+                        this.angularGrid.gridService.updateItemById(itemFounded.id, itemFounded, {
+                            highlightRow: false, // No queremos que cambie de color forzosamente
+                            triggerEvent: true
+                        });
+                    });
                     this.loadingService.hide()
-
                 }, error => {
                     this.loadingService.hide()
                 }, () => {
                     this.loadingService.hide()
                 })
             }
-
-        })
+        });
     }
 
     tooltipFormatter(row: number, cell: number, value: any, column: Column, dataContext: any, grid: SlickGrid) {
@@ -170,7 +158,8 @@ export class ReporteAnalistaComponent implements OnInit {
                 minWidth: 200,
                 formatter: (row: any, cell: any, value: any, columnDef: any, dataContext: any, grid: any) => {
                     const data = dataContext;
-                    return `<div class="flex flex-row align-top"><span class="spantexto" style="width:100%; text-align:left">${data.razonSocial}</span></div>`;
+                    const rsocial = data.razonSocial || '';
+                    return `<div class="flex flex-row align-top"><span class="spantexto" style="width:100%; text-align:left">${rsocial}</span></div>`;
                 },
                 cssClass: "sintop",
             }, {
@@ -190,7 +179,7 @@ export class ReporteAnalistaComponent implements OnInit {
                 maxWidth: 40,
                 formatter: (row: any, cell: any, value: any, columnDef: any, dataContext: any, grid: any) => {
 
-                    return dataContext.codComprobante;
+                    return dataContext.codComprobante || '';
 
 
                 }
@@ -202,7 +191,7 @@ export class ReporteAnalistaComponent implements OnInit {
                 headerCssClass: "xl:w-24",
                 minWidth: 100,
                 formatter: (row: any, cell: any, value: any, columnDef: any, dataContext: any, grid: any) => {
-                    return dataContext.comprobante;
+                    return dataContext.comprobante || '';
 
 
                 },
@@ -216,15 +205,8 @@ export class ReporteAnalistaComponent implements OnInit {
                 maxWidth: 35,
                 formatter: (row: any, cell: any, value: any, columnDef: any, dataContext: any, grid: any) => {
                     const data = dataContext;
-
-                    if (data.prefix == null) {
-                        return 'INC';
-                    }
-                    if(data.prefix == ''){
-                        return 'INC';
-                    }
-
-                    return data.prefix == '' ? 'INC' : data.prefix;
+                    if (!data.ruc && !data.razonSocial) return '';
+                    return data.prefix || 'INC';
                 }
             }, {
                 id: 'fechacompro',
@@ -234,9 +216,10 @@ export class ReporteAnalistaComponent implements OnInit {
                 headerCssClass: "xl:w-24",
                 minWidth: 45,
                 formatter: (row, cell, value, columnDef, dataContext) => {
-
                     const data = dataContext;
-                    return moment(data.fechaEmision, 'DD/MM/YYYY').format('DD/MM/YYYY');
+                    if (!data.fechaEmision) return '';
+                    const m = moment(data.fechaEmision, ['DD/MM/YYYY', 'YYYY-MM-DD'], true);
+                    return m.isValid() ? m.format('DD/MM/YYYY') : data.fechaEmision;
                 }
             }, {
                 id: 'forma_pago',
@@ -290,7 +273,7 @@ export class ReporteAnalistaComponent implements OnInit {
 
 
                     const data = dataContext;
-
+                    if (!data.ruc && !data.razonSocial) return '';
                     if (data.statusRecepcion == "OK") {
                         return `<i class="fas fa-circle" style="color: ${colorEstado.ok.color};font-size:13px"></i>`;
                     } else {
@@ -306,17 +289,18 @@ export class ReporteAnalistaComponent implements OnInit {
                 disableTooltip: true,
                 sortable: true,
                 formatter: (row: any, cell: any, value: any, columnDef: any, dataContext: any, grid: any) => {
-                    const {statusSunat} = dataContext;
-                    const ignorado=statusSunat=='IGNORADO';
+                    const { statusSunat, ruc, razonSocial } = dataContext;
+                    if (!ruc && !razonSocial) return '';
+                    const ignorado = statusSunat == 'IGNORADO';
                     if (statusSunat == "OK") {
 
                         return `<i class="fas fa-circle" style="color: ${colorEstado.ok.color};font-size:13px"></i>`;
                     } else {
 
 
-                        if(ignorado){
+                        if (ignorado) {
                             return `<i class="fas fa-circle" style="color: white;font-size:13px"></i>`;
-                        }else{
+                        } else {
                             return `<i class="fas fa-circle" style="color: ${colorEstado.error.color};font-size:13px"></i>`;
                         }
 
@@ -333,9 +317,9 @@ export class ReporteAnalistaComponent implements OnInit {
                 disableTooltip: true,
                 sortable: true,
                 formatter: (row: any, cell: any, value: any, columnDef: any, dataContext: any, grid: any) => {
-                    const {statusSap} = dataContext;
-
-                    const ignorado=statusSap=='IGNORADO';
+                    const { statusSap, ruc, razonSocial } = dataContext;
+                    if (!ruc && !razonSocial) return '';
+                    const ignorado = statusSap == 'IGNORADO';
 
                     const estadoFacturaExistOrIsEqualTwo = statusSap == "OK";
                     const {
@@ -343,9 +327,9 @@ export class ReporteAnalistaComponent implements OnInit {
                         fontColor,
                         mensaje
                     } = {
-                        background: estadoFacturaExistOrIsEqualTwo ? colorEstado.ok.color : ignorado ? 'TRANSPARENT':colorEstado.error.color,
-                        fontColor: estadoFacturaExistOrIsEqualTwo ? colorEstado.ok.fontColor : ignorado ? 'TRANSPARENT': colorEstado.error.fontColor,
-                        mensaje: estadoFacturaExistOrIsEqualTwo ? colorEstado.ok.mensaje : ignorado ? 'TRANSPARENT': colorEstado.error.mensaje,
+                        background: estadoFacturaExistOrIsEqualTwo ? colorEstado.ok.color : ignorado ? 'TRANSPARENT' : colorEstado.error.color,
+                        fontColor: estadoFacturaExistOrIsEqualTwo ? colorEstado.ok.fontColor : ignorado ? 'TRANSPARENT' : colorEstado.error.fontColor,
+                        mensaje: estadoFacturaExistOrIsEqualTwo ? colorEstado.ok.mensaje : ignorado ? 'TRANSPARENT' : colorEstado.error.mensaje,
                     }
 
                     return `<i class="fas fa-circle" style="color: ${background};font-size:13px"></i>`;
@@ -369,10 +353,8 @@ export class ReporteAnalistaComponent implements OnInit {
                 minWidth: 30,
                 sortable: true,
                 formatter: (row: any, cell: any, value: any, columnDef: any, dataContext: any, grid: any) => {
-
-
                     const data = dataContext;
-
+                    if (!data.ruc && !data.razonSocial) return '';
                     if (data.statusFinal == "POR_CONTABILIZAR") {
 
                         return `<i class="fas fa-circle" style="color: ${colorEstado.porContabilizar.color};font-size:13px"></i>`
@@ -390,10 +372,10 @@ export class ReporteAnalistaComponent implements OnInit {
 </svg></div>`
 
 
-                    } else if (data.statusFinal == 'PENDIENTE') {
+                    } else if (data.statusFinal == 'PENDIENTE' || data.statusFinal == 'POR_REVISAR') {
                         return `<i class="fas fa-circle" style="color: RED;font-size:13px;border:solid 1px lightgrey;border-radius: 50%"></i>`
                     } else {
-                        return `<i class="fas fa-circle" style="color: ${colorEstado.error.color};font-size:13px"></i>`
+                        return `<i class="fas fa-circle" style="color: ${colorEstado.por_revisar.color};font-size:13px"></i>`
                     }
                 }
             },
@@ -410,9 +392,9 @@ export class ReporteAnalistaComponent implements OnInit {
                 customTooltip: {
                     // 1- loading formatter
                     formatter: (row, cell, value, columnDef, dataContext, grid1) => {
-                        let data=this.mensajes.filter(value1 => value1.codigo==value).map(b=>b.mensaje);
-                        if(data.length>0){
-                            return value+" - "+data[0];
+                        let data = this.mensajes.filter(value1 => value1.codigo == value).map(b => b.mensaje);
+                        if (data.length > 0) {
+                            return value + " - " + data[0];
                         }
                         return value;
 
@@ -423,15 +405,13 @@ export class ReporteAnalistaComponent implements OnInit {
 
 
                 formatter: (row: any, cell: any, value: any, columnDef: any, dataContext: any, grid: any) => {
-
                     const data = dataContext;
-
-
-                    const stringdata = data.mensaje == null ? '' : data.mensaje;
-                    if(String(stringdata).includes("-")){
+                    if (!data.mensaje) return '';
+                    const stringdata = data.mensaje;
+                    if (String(stringdata).includes("-")) {
                         return `<span class="" pTooltip="${stringdata.split("-")[1]}"=>${stringdata.split("-")[0]}</span>`
                     }
-                    return `<span class="" pTooltip="${stringdata}"=>${data.mensaje}</span>`
+                    return `<span class="" pTooltip="${stringdata}"=>${stringdata}</span>`
                 },
                 onCellClick: (e, args) => {
                     const data = args.dataContext;
@@ -495,7 +475,7 @@ export class ReporteAnalistaComponent implements OnInit {
                             tooltipElm.style.top = `${cellPosition.top - tooltipElm.clientHeight + 70}px`;
                             // @ts-ignore
                             tooltipElm.style.left = `${cellPosition.left - tooltipElm.offsetWidth}px`;
-                            if(value.data.length>0){
+                            if (value.data.length > 0) {
                                 const divgrande = document.createElement('div');
 
                                 value.data.forEach((values: CorreosAnalistaModel) => {
@@ -505,7 +485,7 @@ export class ReporteAnalistaComponent implements OnInit {
 
                                     htmlinner.innerHTML = `<div class="popup-datos-correo__body flex flex-row  w-full" style="font-size:11px !important;">
 <div class="flex flex-row  w-1/2 first">
-                          <p  ><a  class="popup-datos-correo__body__correo"   data-toggle="modal">${values.para.replaceAll("[","").replaceAll("]","").replaceAll("\"","")}</a></p>
+                          <p  ><a  class="popup-datos-correo__body__correo"   data-toggle="modal">${values.para.replaceAll("[", "").replaceAll("]", "").replaceAll("\"", "")}</a></p>
                           </div>
                           <div class="flex flex-row gap-x-1 w-1/2 first">
                           <p style="width:100% !important;">${values.fecha_envio}</p>
@@ -514,7 +494,7 @@ export class ReporteAnalistaComponent implements OnInit {
                             </div>`;
 
                                     htmlinner.addEventListener('click', (e) => {
-                                        this.openModalDetalle(values.para, values.copia, values.body,values.asunto);
+                                        this.openModalDetalle(values.para, values.copia, values.body, values.asunto);
                                     });
 
                                     divgrande.appendChild(htmlinner);
@@ -554,7 +534,7 @@ export class ReporteAnalistaComponent implements OnInit {
                 },
             }
 
-            ];
+        ];
     }
 
     generarConfig() {
@@ -645,9 +625,9 @@ export class ReporteAnalistaComponent implements OnInit {
 
                 onBeforeRowDetailToggle: (e, args) => {
 
-                    if(args.item.__collapsed){
+                    if (args.item.__collapsed) {
                         this.loadingService.show();
-                    }else{
+                    } else {
                         this.loadingService.hide();
                     }
 
@@ -662,7 +642,7 @@ export class ReporteAnalistaComponent implements OnInit {
 
 
     simulateServerAsyncCall(item: any) {
-        return  from(this.analistaService.getDetalleAnalista(item.comprobante, item.ruc, item.codComprobante, item.id, item).toPromise())
+        return from(this.analistaService.getDetalleAnalista(item.comprobante, item.ruc, item.codComprobante, item.id, item).toPromise())
             .pipe(finalize(() => {
                 this.loadingService.hide();
             }));
@@ -678,14 +658,14 @@ export class ReporteAnalistaComponent implements OnInit {
 
 
     }
-    openModalDetalle(para:string,copia:string,body:string,asunto:string){
+    openModalDetalle(para: string, copia: string, body: string, asunto: string) {
         let dynamicDialogRef = this.dialog.open(DetalleCorreoComponent, {
 
-            data:{
-                para:para,
-                copia:copia,
-                body:body,
-                asunto:asunto
+            data: {
+                para: para,
+                copia: copia,
+                body: body,
+                asunto: asunto
             },
             style: {
                 maxHeight: '100%',

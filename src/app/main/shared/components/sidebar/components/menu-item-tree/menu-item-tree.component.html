@@ -1,37 +1,32 @@
+<div *ngFor="let item of tree" [ngClass]="newClass">
+
+  <div (click)="go(item)">
+    <div style="border-bottom: 1px solid #e5e5e5" (click)="item.expanded=!item.expanded"
+      class=" cursor-pointer flex items-center text-dazzle-strong menu-item     bg-white dark:bg-gray-600">
 
 
-
-<div *ngFor="let item of tree"   [ngClass]="newClass"    >
-
-  <div   (click)="go(item)" >
-    <div  style="border-bottom: 1px solid #e5e5e5"   (click)="item.expanded=!item.expanded"  class=" cursor-pointer flex items-center text-dazzle-strong menu-item     bg-white dark:bg-gray-600">
-
-
-      <svg  *ngIf="  item.expanded==false && item.children.length>0"
-            height="14" style="fill:#71b0ce" viewBox="0 0 24 24" width="14"
-            xmlns="http://www.w3.org/2000/svg">
+      <svg *ngIf="  item.expanded==false && item.children.length>0" height="14" style="fill:#71b0ce" viewBox="0 0 24 24"
+        width="14" xmlns="http://www.w3.org/2000/svg">
         <path
-          d="M12 0c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm6 13h-5v5h-2v-5h-5v-2h5v-5h2v5h5v2z"/>
+          d="M12 0c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm6 13h-5v5h-2v-5h-5v-2h5v-5h2v5h5v2z" />
       </svg>
-      <svg  *ngIf=" item.expanded==true && item.children.length>0"
-            height="14" style="fill:#71b0ce" viewBox="0 0 24 24" width="14"
-            xmlns="http://www.w3.org/2000/svg">
-        <path
-          d="M12 0c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm6 13h-12v-2h12v2z"/>
+      <svg *ngIf=" item.expanded==true && item.children.length>0" height="14" style="fill:#71b0ce" viewBox="0 0 24 24"
+        width="14" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 0c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm6 13h-12v-2h12v2z" />
       </svg>
 
 
 
       <span class="  w-full " style="margin-left: 0.8rem">
-                        {{item.title}}
-                    </span>
+        {{item.title}}
+      </span>
       <span class="flex-grow text-right">
-                    </span>
+      </span>
 
     </div>
-    <dazzle-menu-item-tree (click)="go(item)" *ngIf="item.expanded" [newClass]="'ml-6'"  [tree]="item.children"> </dazzle-menu-item-tree>
+    <dazzle-menu-item-tree (click)="go(item)" *ngIf="item.expanded" [newClass]="'ml-6'" [tree]="item.children">
+    </dazzle-menu-item-tree>
   </div>
 
 
 </div>
-

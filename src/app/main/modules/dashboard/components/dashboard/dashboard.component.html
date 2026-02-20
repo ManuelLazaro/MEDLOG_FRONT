@@ -8,82 +8,65 @@
 
     <div [id]="grupo?.group" class="registrocpe">
 
-
       <h2 class="mb-9 pt-12" style="color: rgb(0, 64, 128)">{{grupo.group}}</h2>
 
 
 
 
+      <div class="content   flex flex-row flex-wrap  pr-4">
 
-      <div class="content flex flex-col">
-        @if(grupo.group=="Registro de Comprobantes de Pago"){
-        <div class="w-full">
-          <div class="py-2 text-lg pl-3" style="color: rgb(0, 64, 128)">Recepción & Analista</div>
-          <div class="flex flex-row flex-wrap">
-            @for (item of grupo['child'];track item; let index = $index){
-            @if (!item.oculto && index<2) { <div class="item xl:w-1/4 px-3 sm:w-1/2 w-full mb-5">
-              <dazzle-dashboard-item [properties]="item"></dazzle-dashboard-item>
-          </div>
-          }
-          }
-        </div>
-      </div>
+        <!--        <div class="item xl:w-1/4 px-3 sm:w-1/2 w-full mb-5  " *ngFor="let item of grupo.child">
+                      <dazzle-dashboard-item   [properties]="item" >
 
-      <div class="w-full mt-4">
-        <div class="py-2 text-lg pl-3" style="color: rgb(0, 64, 128)">Registro CPE - Proceso Logístico</div>
-        <div class="flex flex-row flex-wrap">
-          @for (item of grupo['child'];track item; let index = $index){
-          @if (!item.oculto && index>=2 && index<6) { <div class="item xl:w-1/4 px-3 sm:w-1/2 w-full mb-5">
-            <dazzle-dashboard-item [properties]="item"></dazzle-dashboard-item>
+
+                      </dazzle-dashboard-item>
+                  </div>-->
+        @for (item of grupo['child'];track item){
+
+        @if (!item.oculto) {
+        <div class="item xl:w-1/4 px-3 sm:w-1/2 w-full mb-5  ">
+          <dazzle-dashboard-item [properties]="item">
+
+
+          </dazzle-dashboard-item>
         </div>
         }
+
+
+
         }
-      </div>
-    </div>
+        <!--    @if(grupo.group!='Configuración'){
+                      <div class="item xl:w-1/4 px-3 sm:w-1/2 w-1/2 mb-5 h-1/2  " >
+                          <dazzle-dashboard-estadistica    >
 
-    <div class="w-full mt-4">
-      <div class="py-2 text-lg pl-3" style="color: rgb(0, 64, 128)">Registro CPE - Proceso Financiero</div>
-      <div class="flex flex-row flex-wrap">
-        @for (item of grupo['child'];track item; let index = $index){
-        @if (!item.oculto && index>=6 && index<11) { <div class="item xl:w-1/4 px-3 sm:w-1/2 w-full mb-5">
-          <dazzle-dashboard-item [properties]="item"></dazzle-dashboard-item>
+
+                          </dazzle-dashboard-estadistica>
+                      </div>
+                  }-->
+
+
+
+
       </div>
-      }
-      }
-    </div>
-  </div>
-  }
-  @else {
-  <div class="flex flex-row flex-wrap">
-    @for (item of grupo['child'];track item; let index = $index){
-    @if (!item.oculto) {
-    <div class="item xl:w-1/4 px-3 sm:w-1/2 w-full mb-5">
-      <dazzle-dashboard-item [properties]="item"></dazzle-dashboard-item>
+
+
     </div>
     }
-    }
+
+
+    <br>
+
+
+
+    <br>
+
+    <br>
+
+
+
+
+
   </div>
-  }
-</div>
-
-
-</div>
-}
-
-
-<br>
-
-
-
-<br>
-
-<br>
-
-
-
-
-
-</div>
 
 
 

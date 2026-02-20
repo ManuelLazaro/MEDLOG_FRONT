@@ -33,19 +33,19 @@ import {
   templateUrl: './dashboard-estadistica.component.html',
   styleUrl: './dashboard-estadistica.component.scss'
 })
-export class DashboardEstadisticaComponent implements OnInit,AfterViewInit,OnDestroy  {
+export class DashboardEstadisticaComponent implements OnInit, AfterViewInit, OnDestroy {
 
   private unsubscribe$ = new Subject<void>();
 
-  datos: DatosDashboardModel | null=null;
-    today: Date = new Date();
+  datos: DatosDashboardModel | null = null;
+  today: Date = new Date();
   @Input() properties: DatosUsuarioModel;
 
   constructor(private router: Router, private sidebar: SideBarService, private moduleService: ModulesService) {
 
     this.properties = {
-     datos:[],
-      titulo:""
+      datos: [],
+      titulo: ""
     }
 
   }
@@ -57,8 +57,8 @@ export class DashboardEstadisticaComponent implements OnInit,AfterViewInit,OnDes
   }
   ngAfterViewInit() {
     this.moduleService.cargarUsuarioxContabilizacion().pipe(takeUntil(this.unsubscribe$)).subscribe(value => {
-        this.properties.datos = value.data;
-        this.properties.titulo = "Contabilizaciones por Usuario el dia de hoy";
+      this.properties.datos = value.data;
+      this.properties.titulo = "Contabilizaciones por Usuario el dia de hoy";
     });
   }
 

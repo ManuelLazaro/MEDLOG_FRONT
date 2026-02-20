@@ -1,6 +1,6 @@
-import {Component, Input, OnInit, ViewEncapsulation} from '@angular/core';
+import { Component, Input, OnInit, ViewEncapsulation } from '@angular/core';
 
-import {Router} from "@angular/router";
+import { Router } from "@angular/router";
 import {
   SideBarService
 } from "@root/main/shared/services/sidebar/side-bar.service";
@@ -19,16 +19,16 @@ import {
 export class DashboardListComponent implements OnInit {
 
   @Input()
-  gre:PropertiesDashboardItem[]=[];
+  gre: PropertiesDashboardItem[] = [];
 
-  constructor(private router:Router,private sidebar:SideBarService) {
+  constructor(private router: Router, private sidebar: SideBarService) {
 
   }
 
   ngOnInit(): void {
   }
 
-  go(item:any) {
+  go(item: any) {
     this.sidebar.setStatusToggle(false);
     console.log(item.path);
     this.router.navigate([item.path]);

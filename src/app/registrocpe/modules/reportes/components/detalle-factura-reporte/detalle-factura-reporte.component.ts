@@ -54,7 +54,7 @@ import {
 @Component({
     selector: 'app-detalle-factura-reporte',
     standalone: true,
-    imports: [DatePipe, DecimalPipe, FileItemComponent, PaginatorModule, PreventDoubleClickDirective, SafePdfPipe, NgClass, NgxTooltip],
+    imports: [DatePipe, DecimalPipe, FileItemComponent, PaginatorModule, SafePdfPipe, NgClass, NgxTooltip],
     templateUrl: './detalle-factura-reporte.component.html',
     styleUrl: './detalle-factura-reporte.component.scss'
 })
@@ -85,31 +85,37 @@ export class DetalleFacturaReporteComponent {
         fechaBase: any,
         cabecera: string
     } = {
-        fechaContabilizacion: () => {
-            return new Date().toLocaleString("en-CA", {
-                year: 'numeric',
-                month: '2-digit',
-                day: '2-digit',
-                timeZone: "America/lima"
-            });
-        },
-        fechaBase: () => {
-            return new Date().toLocaleString("en-CA", {
-                year: 'numeric',
-                month: '2-digit',
-                day: '2-digit',
-                timeZone: "America/lima"
-            });
-        },
-        status: false,
-        docSap: "",
-        cabecera: ""
+            fechaContabilizacion: () => {
+                return new Date().toLocaleString("en-CA", {
+                    year: 'numeric',
+                    month: '2-digit',
+                    day: '2-digit',
+                    timeZone: "America/lima"
+                });
+            },
+            fechaBase: () => {
+                return new Date().toLocaleString("en-CA", {
+                    year: 'numeric',
+                    month: '2-digit',
+                    day: '2-digit',
+                    timeZone: "America/lima"
+                });
+            },
+            status: false,
+            docSap: "",
+            cabecera: ""
 
-    }
+        }
 
     documentosOrdenados: any[] = [];
     retencion1: any = "";
     protected readonly Config = Config;
+
+    // Propiedades faltantes para el build
+    disableInputs: boolean = false;
+    total: number = 0;
+    dataAgrupada: any[] = [];
+    expanded: boolean = false;
 
     constructor(private service: ReportesQueryService, private loadingService: LoadingService) {
 
@@ -164,7 +170,7 @@ export class DetalleFacturaReporteComponent {
     }
 
     cambiarVistaTab(number: number) {
-
+        this.indexvista = number;
     }
 
     cargarAnticipos() {
@@ -182,7 +188,7 @@ export class DetalleFacturaReporteComponent {
     }
 
     cambiarVista(number: number) {
-
+        this.indexvista = number;
     }
 
     abrirModalModelos(iconmodelos: HTMLElement) {
@@ -207,6 +213,14 @@ export class DetalleFacturaReporteComponent {
 
     abrirModalCeCo(iconoceco: HTMLElement) {
 
+    }
+
+    updateIva(numDoc: string, target: any, posDoc: string) {
+        console.log('Update IVA:', numDoc, target.value, posDoc);
+    }
+
+    updateIvaCuentaMayor(numDoc: string, target: any, posDoc: string) {
+        console.log('Update IVA Cuenta Mayor:', numDoc, target.value, posDoc);
     }
 
     sumarData(posiciones: PosicioneAnul[]) {

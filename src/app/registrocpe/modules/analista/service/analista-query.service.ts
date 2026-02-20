@@ -61,12 +61,6 @@ export class AnalistaQueryService {
     return this.httpClient.post<ResponseModel<AnalistaModel[]>>(`${this.apiUrl}/analista`, payload).pipe(map(value => {
       value.data.forEach(value1 => {
 
-        if (value1.prefix == null) {
-          value1.prefix = 'INC';
-        }
-        if (value1.prefix == "") {
-          value1.prefix = 'INC';
-        }
 
         if (value1.prefix == "L13") {
           if (value1.codigoNota != null) {
@@ -76,13 +70,14 @@ export class AnalistaQueryService {
           }
         }
         if (value1.prefix == "L14") {
-
           if (value1.codigoNota != null) {
             value1.codigoNota = "ND" + value1.codigoNota;
           } else {
             value1.codigoNota = "";
           }
-
+        }
+        if (value1.prefix == null || value1.prefix == "") {
+          value1.prefix = 'INC';
         }
         value1.referencia = value1.referencia.trim()
       })
@@ -100,18 +95,14 @@ export class AnalistaQueryService {
     }).pipe(map(value => {
       value.data.forEach(value1 => {
 
-        if (value1.prefix == null) {
-          value1.prefix = 'INC';
-        }
-        if (value1.prefix == "") {
-          value1.prefix = 'INC';
-        }
-
         if (value1.prefix == "L13") {
           value1.codigoNota = "NC" + value1.codigoNota;
         }
         if (value1.prefix == "L14") {
           value1.codigoNota = "ND" + value1.codigoNota;
+        }
+        if (value1.prefix == null || value1.prefix == "") {
+          value1.prefix = 'INC';
         }
 
         value1.tiponuevo = value1.codComprobante;
@@ -168,7 +159,31 @@ export class AnalistaQueryService {
       comprobante,
       ruc,
       codcompra
-    })
+    }).pipe(map(value => {
+      value.data.forEach(value1 => {
+        if (value1.prefix == "L13") {
+          if (value1.codigoNota != null) {
+            value1.codigoNota = "NC" + value1.codigoNota;
+          } else {
+            value1.codigoNota = "";
+          }
+        }
+        if (value1.prefix == "L14") {
+          if (value1.codigoNota != null) {
+            value1.codigoNota = "ND" + value1.codigoNota;
+          } else {
+            value1.codigoNota = "";
+          }
+        }
+        if (value1.prefix == null || value1.prefix == "") {
+          value1.prefix = 'INC';
+        }
+        if (value1.referencia) {
+          value1.referencia = value1.referencia.trim()
+        }
+      })
+      return value;
+    }))
   }
 
   getCorreosLista(comprobante: string, ruc: string, codcompra: string, idemail: number): Observable<ResponseModel<CorreosAnalistaModel[]>> {

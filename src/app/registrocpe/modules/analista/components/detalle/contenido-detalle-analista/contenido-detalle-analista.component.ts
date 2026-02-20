@@ -66,8 +66,8 @@ import {
 @Component({
     selector: 'app-contenido-detalle-analista',
     standalone: true,
-    imports: [NgStyle, DetalleSapDocumentosComponent, NgClass, SumarFechasPipe, CalcularDiasPipe, DatePipe, DecimalPipe, FormsModule, SafeHtmlPipe, NzIconDirective, CargarDocumentoComponent, DialogModule, SharedModule],
-    providers: [AnalistaCommandService,AnalistaQueryService],
+    imports: [NgStyle, DetalleSapDocumentosComponent, SumarFechasPipe, CalcularDiasPipe, DatePipe, DecimalPipe, FormsModule, SafeHtmlPipe, NzIconDirective, DialogModule, SharedModule],
+    providers: [AnalistaCommandService, AnalistaQueryService],
     templateUrl: './contenido-detalle-analista.component.html',
     styleUrl: './contenido-detalle-analista.component.scss'
 })
@@ -81,19 +81,19 @@ export class ContenidoDetalleAnalistaComponent implements OnInit {
     mostrarTablaCalculado: boolean = true;
     porcentaje: number = 0;
     protected readonly Config = Config;
-    mensajes_table:boolean=false;
+    mensajes_table: boolean = false;
 
     @Input() addon!: SlickRowDetailView;
     @Input() grid!: SlickGrid;
     @Input() dataView!: SlickDataView;
-    visibleModal: boolean=false;
+    visibleModal: boolean = false;
     motivo: any;
-    importeFinal: any="";
+    importeFinal: any = "";
 
     constructor(private analistaCommandService: AnalistaCommandService,
-                private analistaQueryService:AnalistaQueryService,
-                private stateAnalistaService: StateAnalistaService,
-                private loadingService: LoadingService) {
+        private analistaQueryService: AnalistaQueryService,
+        private stateAnalistaService: StateAnalistaService,
+        private loadingService: LoadingService) {
     }
 
     ngOnInit(): void {
@@ -105,7 +105,7 @@ export class ContenidoDetalleAnalistaComponent implements OnInit {
         this.analistaCommandService.validarRecepcion(this.data.idEmail).subscribe(value => {
             console.log(value)
 
-            this.recargarData(this.data.datosXml.comprobante,this.data.datosXml.ruc,this.data.datosXml.purcharseCode)
+            this.recargarData(this.data.datosXml.comprobante, this.data.datosXml.ruc, this.data.datosXml.purcharseCode)
         }, error => {
             console.log(error)
             this.loadingService.hide()
@@ -113,19 +113,19 @@ export class ContenidoDetalleAnalistaComponent implements OnInit {
 
         })
     }
-    recargarData(comprobante:string,ruc:string,codcompra:string){
-      this.stateAnalistaService.$state.next({
-        comprobante,
-        ruc,
-        codcompra,
-      })
+    recargarData(comprobante: string, ruc: string, codcompra: string) {
+        this.stateAnalistaService.$state.next({
+            comprobante,
+            ruc,
+            codcompra,
+        })
     }
 
     validarSunat() {
         this.loadingService.show()
         this.analistaCommandService.validarSunat(this.data.idEmail).subscribe(value => {
             console.log(value)
-            this.recargarData(this.data.datosXml.comprobante,this.data.datosXml.ruc,this.data.datosXml.purcharseCode)
+            this.recargarData(this.data.datosXml.comprobante, this.data.datosXml.ruc, this.data.datosXml.purcharseCode)
         }, error => {
             console.log(error)
 
@@ -139,14 +139,14 @@ export class ContenidoDetalleAnalistaComponent implements OnInit {
         this.analistaCommandService.validarSap(this.data.idEmail).subscribe(value => {
             console.log(value)
 
-            this.recargarData(this.data.datosXml.comprobante,this.data.datosXml.ruc,this.data.datosXml.purcharseCode)
-        },error => {
+            this.recargarData(this.data.datosXml.comprobante, this.data.datosXml.ruc, this.data.datosXml.purcharseCode)
+        }, error => {
 
-        },() => {
+        }, () => {
 
         })
     }
-    mensajes(){
+    mensajes() {
 
     }
 
@@ -171,13 +171,13 @@ export class ContenidoDetalleAnalistaComponent implements OnInit {
 
     getNombre(etiqueta: string) {
 
-        let largo=etiqueta.length;
+        let largo = etiqueta.length;
 
         //add &bnsp; to the label to make it 30 characters long
-        if(largo<30){
-            let diff=30-largo;
-            for(let i=0;i<diff;i++){
-                etiqueta+="&nbsp;";
+        if (largo < 30) {
+            let diff = 30 - largo;
+            for (let i = 0; i < diff; i++) {
+                etiqueta += "&nbsp;";
             }
         }
         return etiqueta;
@@ -186,29 +186,29 @@ export class ContenidoDetalleAnalistaComponent implements OnInit {
     }
 
     eliminarRechazoManual() {
-            //alert(this.data.idEmail)
-        this.visibleModal=true;
+        //alert(this.data.idEmail)
+        this.visibleModal = true;
 
     }
 
     lenvatarRechazo() {
-        let id_email=this.data.idEmail;
+        let id_email = this.data.idEmail;
 
-        let payload:LevantarRechazoModel={
-            idEmail:id_email,
-            motivo:this.motivo,
-            comprobante:this.data.datosXml.comprobante,
-            ruc:this.data.datosXml.ruc,
-            codComprobante:this.data.datosXml.purcharseCode
+        let payload: LevantarRechazoModel = {
+            idEmail: id_email,
+            motivo: this.motivo,
+            comprobante: this.data.datosXml.comprobante,
+            ruc: this.data.datosXml.ruc,
+            codComprobante: this.data.datosXml.purcharseCode
         }
         this.loadingService.show();
         this.analistaCommandService.levantarRechazo(payload).subscribe(value => {
             this.analistaCommandService.validarSap(this.data.idEmail).subscribe(value => {
-                this.recargarData(this.data.datosXml.comprobante,this.data.datosXml.ruc,this.data.datosXml.purcharseCode)
+                this.recargarData(this.data.datosXml.comprobante, this.data.datosXml.ruc, this.data.datosXml.purcharseCode)
 
             })
 
-        },error => {
+        }, error => {
             this.loadingService.hide();
         })
     }

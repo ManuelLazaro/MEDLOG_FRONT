@@ -1,7 +1,7 @@
-import {Component, Input} from '@angular/core';
+import { Component, Input } from '@angular/core';
 
-import {NgIf, ViewportScroller} from "@angular/common";
-import {Router} from "@angular/router";
+import { NgIf, ViewportScroller } from "@angular/common";
+import { Router } from "@angular/router";
 import {
   MenuItemTreeComponent
 } from "@root/main/shared/components/sidebar/components/menu-item-tree/menu-item-tree.component";
@@ -27,19 +27,19 @@ export class MenuItemComponent {
 
 
   @Input()
-  properties:PropertiesMenuItem={
-    icon:"fas fa-exclamation-circle",
-    active:false,
-    title:"not found",
+  properties: PropertiesMenuItem = {
+    icon: "fas fa-exclamation-circle",
+    active: false,
+    title: "not found",
     scrollTo: '',
-    children:[],
-    expanded:false,
-    route:""
+    children: [],
+    expanded: false,
+    route: ""
   };
 
   constructor(
     private scroller: ViewportScroller,
-    private router: Router,private sidebar:SideBarService) { }
+    private router: Router, private sidebar: SideBarService) { }
 
   ngOnInit(): void {
   }
@@ -49,7 +49,7 @@ export class MenuItemComponent {
 
 
 
-    path.expanded=!path.expanded;
+    path.expanded = !path.expanded;
 
 
 
@@ -58,16 +58,16 @@ export class MenuItemComponent {
 
   go(path: PropertiesMenuItem) {
 
-    if(path.scrollTo=='configuracion'){
+    if (path.scrollTo == 'configuracion') {
       this.scroller.scrollToAnchor(path.scrollTo);
 
-    }else{
-      if(path.route.length>0){
+    } else {
+      if (path.route.length > 0) {
 
         this.sidebar.setStatusToggle(false);
         this.router.navigate([path.route]);
 
-      }else{
+      } else {
         this.sidebar.setStatusToggle(false);
         this.router.navigate(["/home"]);
         return this.scroller.scrollToAnchor(path.scrollTo);

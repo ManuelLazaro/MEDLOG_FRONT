@@ -1,5 +1,8 @@
 import { Injectable } from '@angular/core';
-import { PropertiesMenuItem } from "@root/main/shared/models/PropertiesMenuItem";
+import {
+  PropertiesMenuItem
+} from "@root/main/shared/models/PropertiesMenuItem";
+
 
 
 @Injectable({
@@ -20,43 +23,26 @@ export class SideBarService {
 
     return [{
 
-      title: "Registro CPE",
-      active: true,
-      icon: "fas fa-file-invoice",
-      route: "",
-      scrollTo: 'Registro CPE',
-      expanded: false,
-      children: []
-    },
-
-    {
-      title: "Factoring SUNAT",
-      active: true,
-      icon: "fas fa-file-invoice",
-      route: "",
-      scrollTo: 'Factoring SUNAT',
-      expanded: false,
-      children: []
-    },
-    {
-      title: "Métricas",
-      active: true,
-      icon: "fas fa-file-invoice",
-      route: "",
-      scrollTo: 'Métricas',
-      expanded: false,
-      children: []
-    },
+      title: "Registro CPE", active: true, icon: "fas fa-file-invoice",
+      route: "", scrollTo: 'Registro de Comprobantes de Pago', expanded: false, children: [
 
 
+
+      ]
+
+
+
+    }, {
+      title: "Factoring SUNAT", active: true, icon: "fas fa-cogs", scrollTo: 'Factoring SUNAT', route: "", expanded: true, children: []
+
+    }
+
+      , {
+      title: "Métricas", active: true, icon: "fas fa-cogs", scrollTo: 'Metricas', route: "", expanded: true, children: []
+
+    },
     {
-      title: "Configuración",
-      active: true,
-      icon: "fas fa-cogs",
-      scrollTo: 'Configuración',
-      route: "",
-      expanded: true,
-      children: []
+      title: "Configuración", active: true, icon: "fas fa-cogs", scrollTo: 'Configuración', route: "", expanded: true, children: []
 
     }
 

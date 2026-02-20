@@ -19,7 +19,7 @@ import {
 
 
 
-export interface ModulePayload{
+export interface ModulePayload {
 
   id: number
   name: string
@@ -32,7 +32,7 @@ export interface ModulePayload{
   groupName: string
 
 }
-export interface Module{
+export interface Module {
   id: number
   e: boolean
   icon: string
@@ -41,16 +41,16 @@ export interface Module{
   topTitle: string
   topSubTitle: string
   path: string
-  sub_sistema:boolean
-  oculto:boolean,
-  addon:string,
-  component:string
+  sub_sistema: boolean
+  oculto: boolean,
+  addon: string,
+  component: string
 }
 
-export interface ModuleDataPayload{
+export interface ModuleDataPayload {
 
-  modulos:ModulePayload[];
-  default:string
+  modulos: ModulePayload[];
+  default: string
 
 }
 
@@ -65,17 +65,17 @@ export class ModulesService {
   constructor(private http: HttpClient) {
   }
 
-  getModules(payload:any[]): Observable<ResponseModel<ModuleDataPayload>> {
+  getModules(payload: any[]): Observable<ResponseModel<ModuleDataPayload>> {
     const url = `${this.apiUrl}/modules`;
-    return this.http.post(url,payload).pipe(map((res: any) => res));
+    return this.http.post(url, payload).pipe(map((res: any) => res));
   }
 
-  cargarDatos(id:Number):Observable<ResponseModel<DatosDashboardModel[]>>{
+  cargarDatos(id: Number): Observable<ResponseModel<DatosDashboardModel[]>> {
 
     const url = `${this.apiUrl}/modules/${id}`;
     return this.http.get(url).pipe(map((res: any) => res));
   }
-  cargarUsuarioxContabilizacion(){
+  cargarUsuarioxContabilizacion() {
     const url = `${this.apiUrl}/modules/usuarios-contabilizaciones`;
     return this.http.get(url).pipe(map((res: any) => res));
   }

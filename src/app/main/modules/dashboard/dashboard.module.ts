@@ -18,12 +18,12 @@ import {
   HttpClientModule
 } from "@angular/common/http";
 import { DashboardEstadisticaComponent } from './components/dashboard-estadistica/dashboard-estadistica.component';
-import {AddonSharedService} from "@root/shared/addon-shared.service";
+import { AddonSharedService } from "@root/shared/addon-shared.service";
 
 
 
 @NgModule({
-  declarations: [DashboardItemComponent, DashboardListComponent,DashboardComponent, DashboardEstadisticaComponent],
+  declarations: [DashboardItemComponent, DashboardListComponent, DashboardComponent, DashboardEstadisticaComponent],
   exports: [
 
   ],
@@ -32,6 +32,6 @@ import {AddonSharedService} from "@root/shared/addon-shared.service";
     DashboardRoutingModule
 
 
-  ],providers:[AddonSharedService]
+  ], providers: [AddonSharedService]
 })
 export class DashboardModule { }

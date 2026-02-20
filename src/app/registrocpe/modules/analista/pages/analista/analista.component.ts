@@ -48,7 +48,7 @@ export class AnalistaComponent {
         ruc: string[];
 
     }>;
-//this.temp = [...datamap];
+    //this.temp = [...datamap];
     dataSignal: WritableSignal<AnalistaModel[]> = signal([]);
     tempSignal: WritableSignal<AnalistaModel[]> = signal([]);
     filterSignal: WritableSignal<boolean> = signal(true);
@@ -75,7 +75,7 @@ export class AnalistaComponent {
         })
         let date = new Date();
         //date.setFullYear(date.getFullYear() - 1);
-      //current date minus 3 months
+        //current date minus 3 months
         date.setMonth(date.getMonth() - 3);
 
 
@@ -89,14 +89,6 @@ export class AnalistaComponent {
         effect(() => {
             if (this.fecha().desde !== '' && this.fecha().hasta !== '') {
                 this.cargarInformacion()
-            }
-        });
-
-        // Escuchar cambios en el estado para actualizar la cabecera después de validaciones
-        this.stateAnalistaService.analistaStateObservable.subscribe(state => {
-            if (state.comprobante && state.ruc && state.codcompra) {
-                // Actualizar solo el item específico que cambió
-                this.actualizarItemEspecifico(state.comprobante, state.ruc, state.codcompra);
             }
         });
 
@@ -129,17 +121,7 @@ export class AnalistaComponent {
                 }
             })
 
-            this.escenarios = [...new Set(value.data.map(value1 => {
-
-                if (value1.prefix == "") {
-                    return null;
-                }
-                if (value1.prefix == null) {
-                    return null;
-                }
-
-                return value1.prefix
-            }))].filter(a => a != null).sort();
+            this.escenarios = [...new Set(value.data.map(value1 => value1.prefix))].filter(a => a != null && a !== '').sort();
 
             this.formas_pago = [...new Set(value.data.map(value1 => {
                 return value1.metodoPago
@@ -162,24 +144,6 @@ export class AnalistaComponent {
         }, () => {
             this.loadingService.hide();
         })
-    }
-
-    actualizarItemEspecifico(comprobante: string, ruc: string, codcompra: string) {
-        this.analistaService.loadByItem(comprobante, ruc, codcompra).subscribe(value => {
-            if (value.data && value.data.length > 0) {
-                // Encontrar y actualizar el item específico en dataSignal
-                const currentData = this.dataSignal();
-                const updatedData = currentData.map(item => {
-                    if (item.comprobante === comprobante && item.ruc === ruc && item.codComprobante === codcompra) {
-                        return value.data[0]; // Reemplazar con los datos actualizados
-                    }
-                    return item;
-                });
-                
-                this.dataSignal.set(updatedData);
-                this.tempSignal.set([...updatedData]);
-            }
-        });
     }
 
 }
