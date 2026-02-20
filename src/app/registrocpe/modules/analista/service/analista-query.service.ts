@@ -7,7 +7,9 @@ import {
 } from "@angular/common/http";
 import {
   map,
-  Observable
+  Observable,
+  retry,
+  timer
 } from "rxjs";
 import {
   ResponseModel
@@ -52,8 +54,8 @@ export class AnalistaQueryService {
   getAnalista(desde: string, hasta: string, ruc: string[]): Observable<ResponseModel<AnalistaModel[]>> {
 
     const payload = {
-      ini: this.convertToSQLFormat(desde),
-      fin: this.convertToSQLFormat(hasta),
+      ini: desde,
+      fin: hasta,
       ruc: ruc
     };
     console.log('=== Sending to /analista ===', payload);
@@ -76,10 +78,23 @@ export class AnalistaQueryService {
             value1.codigoNota = "";
           }
         }
+
+        // Promover prefijo desde detalles (Siempre preferimos el de los detalles internos)
+        const validPrefixes = value1.detalles?.map((d: DetalleAnalistaModel) => d.datosXml?.prefijo).filter((p: string | undefined) => p != null && p !== '') || [];
+        if (validPrefixes.length > 0) {
+          const oldPrefix = value1.prefix;
+          value1.prefix = validPrefixes[validPrefixes.length - 1]!;
+          if (oldPrefix !== value1.prefix) {
+            console.log(`[Promotion] Item ${value1.comprobante}: ${oldPrefix} -> ${value1.prefix}`);
+          }
+        }
+
         if (value1.prefix == null || value1.prefix == "") {
           value1.prefix = 'INC';
         }
-        value1.referencia = value1.referencia.trim()
+        if (value1.referencia) {
+          value1.referencia = value1.referencia.trim();
+        }
       })
       return value;
     }))
@@ -101,6 +116,13 @@ export class AnalistaQueryService {
         if (value1.prefix == "L14") {
           value1.codigoNota = "ND" + value1.codigoNota;
         }
+
+        // Promover prefijo en NCND también
+        const validPrefixes = value1.detalles?.map((d: DetalleAnalistaModel) => d.datosXml?.prefijo).filter((p: string | undefined) => p != null && p !== '') || [];
+        if (validPrefixes.length > 0) {
+          value1.prefix = validPrefixes[validPrefixes.length - 1]!;
+        }
+
         if (value1.prefix == null || value1.prefix == "") {
           value1.prefix = 'INC';
         }
@@ -159,31 +181,44 @@ export class AnalistaQueryService {
       comprobante,
       ruc,
       codcompra
-    }).pipe(map(value => {
-      value.data.forEach(value1 => {
-        if (value1.prefix == "L13") {
-          if (value1.codigoNota != null) {
-            value1.codigoNota = "NC" + value1.codigoNota;
-          } else {
-            value1.codigoNota = "";
+    }).pipe(
+      // Reintentar hasta 3 veces con un pequeño retraso si ocurre un error (como deadlock)
+      map(value => {
+        value.data.forEach(value1 => {
+          if (value1.prefix == "L13") {
+            if (value1.codigoNota != null) {
+              value1.codigoNota = "NC" + value1.codigoNota;
+            } else {
+              value1.codigoNota = "";
+            }
           }
-        }
-        if (value1.prefix == "L14") {
-          if (value1.codigoNota != null) {
-            value1.codigoNota = "ND" + value1.codigoNota;
-          } else {
-            value1.codigoNota = "";
+          if (value1.prefix == "L14") {
+            if (value1.codigoNota != null) {
+              value1.codigoNota = "ND" + value1.codigoNota;
+            } else {
+              value1.codigoNota = "";
+            }
           }
-        }
-        if (value1.prefix == null || value1.prefix == "") {
-          value1.prefix = 'INC';
-        }
-        if (value1.referencia) {
-          value1.referencia = value1.referencia.trim()
-        }
-      })
-      return value;
-    }))
+
+          // Promover prefijo en loadByItem (crítico tras validación)
+          const validPrefixes = value1.detalles?.map((d: DetalleAnalistaModel) => d.datosXml?.prefijo).filter((p: string | undefined) => p != null && p !== '') || [];
+          if (validPrefixes.length > 0) {
+            const oldPrefix = value1.prefix;
+            value1.prefix = validPrefixes[validPrefixes.length - 1]!;
+            console.log(`[Promotion-Load] Item ${value1.comprobante}: ${oldPrefix} -> ${value1.prefix}`);
+          }
+
+          if (value1.prefix == null || value1.prefix == "") {
+            value1.prefix = 'INC';
+          }
+          if (value1.referencia) {
+            value1.referencia = value1.referencia.trim()
+          }
+        })
+        return value;
+      }),
+      retry({ count: 3, delay: 2000 })
+    )
   }
 
   getCorreosLista(comprobante: string, ruc: string, codcompra: string, idemail: number): Observable<ResponseModel<CorreosAnalistaModel[]>> {

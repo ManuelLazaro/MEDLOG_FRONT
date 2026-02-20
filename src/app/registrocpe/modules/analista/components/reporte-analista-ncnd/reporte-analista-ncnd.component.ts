@@ -80,7 +80,7 @@ import {
     ],
     templateUrl: './reporte-analista-ncnd.component.html',
     styleUrl: './reporte-analista-ncnd.component.scss',
-    providers: [AnalistaQueryService, DialogService, EnviarCorreoCommandService, LoadingService],
+    providers: [DialogService],
     encapsulation: ViewEncapsulation.None
 })
 export class ReporteAnalistaNcndComponent {
@@ -114,14 +114,50 @@ export class ReporteAnalistaNcndComponent {
 
     ngOnInit(): void {
         this.stateAnalistaService.analistaStateObservable.subscribe(value1 => {
-            if (value1.comprobante != '') {
+            if (value1.comprobante != '' && this.angularGrid) {
                 this.analistaService.loadByItem(value1.comprobante, value1.ruc, value1.codcompra).subscribe(value22 => {
-                    value22.data.forEach(itemFounded => {
-                        // Usar el GridService para asegurar que la cabecera se actualice visualmente
-                        this.angularGrid.gridService.updateItemById(itemFounded.id, itemFounded, {
-                            highlightRow: false,
-                            triggerEvent: true
-                        });
+                    const rowDetailInstance = this.angularGrid.extensionService.getExtensionInstanceByName(ExtensionName.rowDetailView);
+                    value22.data.forEach((itemFounded: any) => {
+                        console.log('[Reporte NCND] Received updated item:', itemFounded.id, 'Prefix:', itemFounded.prefix, 'Comprobante:', itemFounded.comprobante);
+
+                        // 1. Intentar por ID primero
+                        let itemById = this.dataView.getItemById(itemFounded.id);
+
+                        // 2. FALLBACK: Si falla por mismatch de IDs, buscar por clave de negocio
+                        if (!itemById) {
+                            console.warn('[Reporte NCND] getItemById failed, searching by comprobante+ruc fallback...');
+                            const allItems: any[] = this.dataView.getItems();
+                            itemById = allItems.find((i: any) =>
+                                i.comprobante === itemFounded.comprobante && i.ruc === itemFounded.ruc
+                            );
+                            if (itemById) {
+                                console.log('[Reporte NCND] Found by comprobante+ruc. Grid ID:', itemById.id, 'Response ID:', itemFounded.id);
+                            }
+                        }
+
+                        if (itemById) {
+                            const gridItemId = itemById.id;
+                            // 3. Mutar las propiedades directamente en la referencia en memoria
+                            let keys = Object.keys(itemFounded);
+                            keys.forEach(key => {
+                                if (!key.startsWith('__') && key !== 'fechaEmision' && key !== 'id') {
+                                    // @ts-ignore
+                                    itemById[key] = itemFounded[key];
+                                }
+                            });
+
+                            // 4. Actualizar el DataView con el ID real del grid
+                            this.dataView.updateItem(gridItemId, itemById);
+
+                            // 5. Refrescar el row detail visual
+                            if (rowDetailInstance) {
+                                rowDetailInstance.collapseDetailView(itemById, false);
+                                rowDetailInstance.expandDetailView(itemById);
+                            }
+                            console.log('[Reporte NCND] ✅ DataView update OK. Grid ID:', gridItemId, 'Prefix now:', (itemById as any).prefix);
+                        } else {
+                            console.error('[Reporte NCND] ❌ Item not found by ID or comprobante+ruc. Comprobante:', itemFounded.comprobante, 'RUC:', itemFounded.ruc);
+                        }
                     });
                     this.loadingService.hide()
                 }, error => {
@@ -737,12 +773,10 @@ export class ReporteAnalistaNcndComponent {
 
 
     angularGridReady(angularGrid: any) {
-        this.angularGrid = angularGrid.detail;
-        this.dataView = angularGrid.detail.dataView;
-        this.grid = angularGrid.detail.slickGrid as SlickGrid;
-        this.gridService = angularGrid.detail.gridService;
-
-
+        this.angularGrid = angularGrid.detail || angularGrid;
+        this.dataView = this.angularGrid.dataView;
+        this.grid = this.angularGrid.slickGrid as SlickGrid;
+        this.gridService = this.angularGrid.gridService;
     }
     openModalDetalle(para: string, copia: string, body: string, asunto: string) {
         let dynamicDialogRef = this.dialog.open(DetalleCorreoComponent, {

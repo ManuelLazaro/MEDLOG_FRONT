@@ -146,4 +146,17 @@ export class AnalistaComponent {
         })
     }
 
+    onItemUpdated(updatedItem: AnalistaModel): void {
+        const currentData = this.dataSignal();
+        const index = currentData.findIndex(i => i.id === updatedItem.id || String(i.id) === String(updatedItem.id));
+        if (index !== -1) {
+            const newData = [...currentData];
+            newData[index] = updatedItem;
+            this.dataSignal.set(newData);
+            console.log(`[Analista] dataSignal updated for ID ${updatedItem.id} with prefix: ${updatedItem.prefix}`);
+        } else {
+            console.warn(`[Analista] Item ID ${updatedItem.id} not found in dataSignal`);
+        }
+    }
+
 }

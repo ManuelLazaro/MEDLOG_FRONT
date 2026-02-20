@@ -1,7 +1,9 @@
 import {
     Component,
+    EventEmitter,
     Input,
     OnInit,
+    Output,
     ViewEncapsulation
 } from '@angular/core';
 import {
@@ -73,7 +75,7 @@ import {
     imports: [AngularSlickgridModule],
     templateUrl: './reporte-analista.component.html',
     styleUrl: './reporte-analista.component.scss',
-    providers: [AnalistaQueryService, DialogService, EnviarCorreoCommandService, LoadingService],
+    providers: [DialogService],
     encapsulation: ViewEncapsulation.None
 })
 export class ReporteAnalistaComponent implements OnInit {
@@ -83,6 +85,7 @@ export class ReporteAnalistaComponent implements OnInit {
 
     @Input() mensajes: any[] = [];
     @Input() data: AnalistaModel[] = [];
+    @Output() itemUpdated = new EventEmitter<AnalistaModel>();
     columnas: Column[] = [];
     gridConfig!: GridOption;
     angularGrid!: AngularGridInstance;
@@ -109,15 +112,55 @@ export class ReporteAnalistaComponent implements OnInit {
 
     ngOnInit(): void {
         this.stateAnalistaService.analistaStateObservable.subscribe(value1 => {
-            if (value1.comprobante != '') {
+            if (value1.comprobante != '' && this.angularGrid) {
                 this.analistaService.loadByItem(value1.comprobante, value1.ruc, value1.codcompra).subscribe(value22 => {
-                    value22.data.forEach(itemFounded => {
-                        // Usar el GridService de angular-slickgrid para una actualización más fiable
-                        // Esto maneja automáticamente el DataView y la invalidación de la fila
-                        this.angularGrid.gridService.updateItemById(itemFounded.id, itemFounded, {
-                            highlightRow: false, // No queremos que cambie de color forzosamente
-                            triggerEvent: true
-                        });
+                    const rowDetailInstance = this.angularGrid.extensionService.getExtensionInstanceByName(ExtensionName.rowDetailView);
+                    value22.data.forEach((itemFounded: AnalistaModel) => {
+                        console.log('[Reporte] Received updated item:', itemFounded.id, 'Prefix:', itemFounded.prefix, 'Comprobante:', itemFounded.comprobante);
+
+                        // 1. Intentar por ID primero
+                        let itemById = this.dataView.getItemById(itemFounded.id);
+
+                        // 2. FALLBACK: Si falla por mismatch de IDs, buscar por clave de negocio
+                        if (!itemById) {
+                            console.warn('[Reporte] getItemById failed, searching by comprobante+ruc fallback...');
+                            const allItems: any[] = this.dataView.getItems();
+                            itemById = allItems.find((i: any) =>
+                                i.comprobante === itemFounded.comprobante && i.ruc === itemFounded.ruc
+                            );
+                            if (itemById) {
+                                console.log('[Reporte] Found by comprobante+ruc. Grid ID:', itemById.id, 'Response ID:', itemFounded.id);
+                            }
+                        }
+
+                        if (itemById) {
+                            const gridItemId = itemById.id; // Usar el ID real del grid, no el de la respuesta
+                            // 3. Mutar las propiedades directamente en la referencia en memoria
+                            let keys = Object.keys(itemFounded);
+                            keys.forEach(key => {
+                                if (!key.startsWith('__') && key !== 'fechaEmision' && key !== 'id') {
+                                    // @ts-ignore
+                                    itemById[key] = (itemFounded as any)[key];
+                                }
+                            });
+
+                            // 4. Actualizar el DataView con el ID real del grid
+                            this.dataView.updateItem(gridItemId, itemById);
+
+                            // 5. Refrescar el row detail visual
+                            if (rowDetailInstance) {
+                                rowDetailInstance.collapseDetailView(itemById, false);
+                                rowDetailInstance.expandDetailView(itemById);
+                            }
+
+                            console.log('[Reporte] ✅ DataView update OK. Grid ID:', gridItemId, 'Prefix now:', (itemById as any).prefix);
+
+                            // 6. Notificar al padre con el item corregido (usando el ID del grid)
+                            const correctedItem = { ...itemFounded, id: gridItemId };
+                            this.itemUpdated.emit(correctedItem as AnalistaModel);
+                        } else {
+                            console.error('[Reporte] ❌ Item not found by ID or comprobante+ruc. Comprobante:', itemFounded.comprobante, 'RUC:', itemFounded.ruc);
+                        }
                     });
                     this.loadingService.hide()
                 }, error => {
@@ -651,12 +694,10 @@ export class ReporteAnalistaComponent implements OnInit {
 
 
     angularGridReady(angularGrid: any) {
-        this.angularGrid = angularGrid.detail;
-        this.dataView = angularGrid.detail.dataView;
-        this.grid = angularGrid.detail.slickGrid as SlickGrid;
-        this.gridService = angularGrid.detail.gridService;
-
-
+        this.angularGrid = angularGrid.detail || angularGrid;
+        this.dataView = this.angularGrid.dataView;
+        this.grid = this.angularGrid.slickGrid as SlickGrid;
+        this.gridService = this.angularGrid.gridService;
     }
     openModalDetalle(para: string, copia: string, body: string, asunto: string) {
         let dynamicDialogRef = this.dialog.open(DetalleCorreoComponent, {

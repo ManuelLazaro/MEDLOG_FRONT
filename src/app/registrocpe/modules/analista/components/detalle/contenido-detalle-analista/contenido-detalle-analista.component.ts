@@ -104,13 +104,13 @@ export class ContenidoDetalleAnalistaComponent implements OnInit {
         this.loadingService.show()
         this.analistaCommandService.validarRecepcion(this.data.idEmail).subscribe(value => {
             console.log(value)
-
-            this.recargarData(this.data.datosXml.comprobante, this.data.datosXml.ruc, this.data.datosXml.purcharseCode)
+            // Agregamos un pequeño retraso para evitar interbloqueos en la base de datos
+            setTimeout(() => {
+                this.recargarData(this.data.datosXml.comprobante, this.data.datosXml.ruc, this.data.datosXml.purcharseCode)
+            }, 3000);
         }, error => {
             console.log(error)
             this.loadingService.hide()
-        }, () => {
-
         })
     }
     recargarData(comprobante: string, ruc: string, codcompra: string) {
@@ -125,12 +125,12 @@ export class ContenidoDetalleAnalistaComponent implements OnInit {
         this.loadingService.show()
         this.analistaCommandService.validarSunat(this.data.idEmail).subscribe(value => {
             console.log(value)
-            this.recargarData(this.data.datosXml.comprobante, this.data.datosXml.ruc, this.data.datosXml.purcharseCode)
+            setTimeout(() => {
+                this.recargarData(this.data.datosXml.comprobante, this.data.datosXml.ruc, this.data.datosXml.purcharseCode)
+            }, 3000);
         }, error => {
             console.log(error)
-
-        }, () => {
-
+            this.loadingService.hide();
         })
     }
 
@@ -138,12 +138,11 @@ export class ContenidoDetalleAnalistaComponent implements OnInit {
         this.loadingService.show()
         this.analistaCommandService.validarSap(this.data.idEmail).subscribe(value => {
             console.log(value)
-
-            this.recargarData(this.data.datosXml.comprobante, this.data.datosXml.ruc, this.data.datosXml.purcharseCode)
+            setTimeout(() => {
+                this.recargarData(this.data.datosXml.comprobante, this.data.datosXml.ruc, this.data.datosXml.purcharseCode)
+            }, 3000);
         }, error => {
-
-        }, () => {
-
+            this.loadingService.hide();
         })
     }
     mensajes() {

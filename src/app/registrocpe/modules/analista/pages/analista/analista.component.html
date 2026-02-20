@@ -19,7 +19,7 @@
 
     <div class="analista-content-table ">
 
-      <app-reporte-analista [data]="dataSignal()" [mensajes]="mensajes" />
+      <app-reporte-analista [data]="dataSignal()" [mensajes]="mensajes" (itemUpdated)="onItemUpdated($event)" />
 
     </div>
 

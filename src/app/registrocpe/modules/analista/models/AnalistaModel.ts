@@ -33,49 +33,50 @@ export interface AnalistaModel {
     ruc: string
     metodoPago: string;
     rsocial: string;
-    codigoNota:string;
-    descripcionNota:string;
-    tipoNota:string;
-    tiponuevo?:string;
-    umbral?:string;
-    importeSinIgv:string;
-    par?:boolean
-    parestado?:string
+    codigoNota: string;
+    descripcionNota: string;
+    tipoNota: string;
+    tiponuevo?: string;
+    umbral?: string;
+    importeSinIgv: string;
+    parestado?: string
+    detalles?: DetalleAnalistaModel[]
 }
 export interface AnalistaNCNDModel {
-  id: number
-  codComprobante: any
-  abbreviation: string
-  razonSocial: string
-  comprobante: string
-  fechaEmision: string
-  prefix: string
-  statusRecepcion: string
-  statusSunat: string
-  statusSap: string
-  statusFinal: string
-  mensaje: string
-  idEmail: number
-  enviado: string
-  quotas: Array<{
-    nombrecuota: string
-    monto: number
-    fecha: string
-  }>
-  referencia: string
-  ruc: string
-  metodoPago: string;
-  rsocial: string;
-  codigoNota:string;
-  descripcionNota:string;
-  tipoNota:string;
-  tiponuevo?:string;
-  umbral?:string;
-  importeSinIgv:string;
-  par?:boolean
-  parestado?:string
-  moneda:string
-  sunat:string
+    id: number
+    codComprobante: any
+    abbreviation: string
+    razonSocial: string
+    comprobante: string
+    fechaEmision: string
+    prefix: string
+    statusRecepcion: string
+    statusSunat: string
+    statusSap: string
+    statusFinal: string
+    mensaje: string
+    idEmail: number
+    enviado: string
+    quotas: Array<{
+        nombrecuota: string
+        monto: number
+        fecha: string
+    }>
+    referencia: string
+    ruc: string
+    metodoPago: string;
+    rsocial: string;
+    codigoNota: string;
+    descripcionNota: string;
+    tipoNota: string;
+    tiponuevo?: string;
+    umbral?: string;
+    importeSinIgv: string;
+    par?: boolean
+    parestado?: string
+    detalles?: DetalleAnalistaModel[]
+    moneda: string
+    sunat: string
 }
 
 
@@ -130,7 +131,7 @@ export interface Archivo {
 export interface Validacione {
     name: string
     color: string
-    mensaje:string;
+    mensaje: string;
 }
 
 export interface Valsun {
@@ -165,7 +166,7 @@ export interface Valsapcom {
     id: number
     name: string
     igv: number
-    mensajeSap:string
+    mensajeSap: string
 }
 
 export interface DatosXml {
@@ -196,7 +197,7 @@ export interface DatosXml {
     numeroLiquidacionPorte: string
     ordenPorte: string;
     abierto: number
-    prefijo:string;
+    prefijo: string;
 }
 
 export interface Quota {
