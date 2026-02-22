@@ -58,7 +58,6 @@ export class AnalistaQueryService {
       fin: hasta,
       ruc: ruc
     };
-    console.log('=== Sending to /analista ===', payload);
 
     return this.httpClient.post<ResponseModel<AnalistaModel[]>>(`${this.apiUrl}/analista`, payload).pipe(map(value => {
       value.data.forEach(value1 => {
@@ -79,19 +78,10 @@ export class AnalistaQueryService {
           }
         }
 
-        // Promover prefijo desde detalles (Siempre preferimos el de los detalles internos)
-        const validPrefixes = value1.detalles?.map((d: DetalleAnalistaModel) => d.datosXml?.prefijo).filter((p: string | undefined) => p != null && p !== '') || [];
-        if (validPrefixes.length > 0) {
-          const oldPrefix = value1.prefix;
-          value1.prefix = validPrefixes[validPrefixes.length - 1]!;
-          if (oldPrefix !== value1.prefix) {
-            console.log(`[Promotion] Item ${value1.comprobante}: ${oldPrefix} -> ${value1.prefix}`);
-          }
-        }
-
         if (value1.prefix == null || value1.prefix == "") {
           value1.prefix = 'INC';
         }
+
         if (value1.referencia) {
           value1.referencia = value1.referencia.trim();
         }
@@ -117,11 +107,7 @@ export class AnalistaQueryService {
           value1.codigoNota = "ND" + value1.codigoNota;
         }
 
-        // Promover prefijo en NCND también
-        const validPrefixes = value1.detalles?.map((d: DetalleAnalistaModel) => d.datosXml?.prefijo).filter((p: string | undefined) => p != null && p !== '') || [];
-        if (validPrefixes.length > 0) {
-          value1.prefix = validPrefixes[validPrefixes.length - 1]!;
-        }
+
 
         if (value1.prefix == null || value1.prefix == "") {
           value1.prefix = 'INC';
@@ -200,31 +186,15 @@ export class AnalistaQueryService {
             }
           }
 
-          // Promover prefijo en loadByItem (crítico tras validación)
-          const validPrefixes = value1.detalles?.map((d: DetalleAnalistaModel) => d.datosXml?.prefijo).filter((p: string | undefined) => p != null && p !== '') || [];
-          if (validPrefixes.length > 0) {
-            const oldPrefix = value1.prefix;
-            value1.prefix = validPrefixes[validPrefixes.length - 1]!;
-            console.log(`[Promotion-Load] Item ${value1.comprobante}: ${oldPrefix} -> ${value1.prefix}`);
-          }
 
-          if (value1.prefix == null || value1.prefix == "") {
-            value1.prefix = 'INC';
-          }
-
-          // Sincronizar datosXml.prefijo <- prefix raíz (el backend a veces no actualiza datosXml.prefijo)
-          if (value1.prefix && value1.prefix !== 'INC' && value1.detalles) {
-            value1.detalles.forEach((d: DetalleAnalistaModel) => {
-              if (d.datosXml && (!d.datosXml.prefijo || d.datosXml.prefijo === '')) {
-                d.datosXml.prefijo = value1.prefix;
-                console.log(`[Sync-Prefijo] ${value1.comprobante}: datosXml.prefijo set to ${value1.prefix}`);
-              }
-            });
-          }
+          // El prefijo es 'INC' solo si NINGÚN detalle tiene un prefijo válido
+          const validDetail = value1.detalles?.find(d => d.datosXml?.prefijo && d.datosXml.prefijo !== '');
+          value1.prefix = validDetail ? validDetail.datosXml.prefijo : 'INC';
 
           if (value1.referencia) {
             value1.referencia = value1.referencia.trim()
           }
+
         })
         return value;
       }),

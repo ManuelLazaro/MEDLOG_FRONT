@@ -121,7 +121,7 @@ export class AnalistaComponent {
                 }
             })
 
-            this.escenarios = [...new Set(value.data.map(value1 => value1.prefix))].filter(a => a != null && a !== '').sort();
+            this.escenarios = [...new Set(value.data.map(value1 => value1.prefix || 'INC'))].sort();
 
             this.formas_pago = [...new Set(value.data.map(value1 => {
                 return value1.metodoPago

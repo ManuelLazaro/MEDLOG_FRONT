@@ -20,10 +20,10 @@ import {
 } from "@root/registrocpe/modules/analista/models/AnalistaModel";
 
 
-export interface FilterModel{
+export interface FilterModel {
 
-  value:any;
-  field:string;
+  value: any;
+  field: string;
 
 }
 
@@ -67,7 +67,7 @@ export class FiltrosAnalistaComponent {
     hasta: '',
     ruc: []
   })
-   @Input() mensajetable: string="Mostrando registros del 0 al 0 de un total de  0 Registros";
+  @Input() mensajetable: string = "Mostrando registros del 0 al 0 de un total de  0 Registros";
 
   constructor() {
     let date = new Date();
@@ -82,27 +82,27 @@ export class FiltrosAnalistaComponent {
     this.fecha.set({
       desde: moment(b, 'YYYY-MM-DD').format('DD/MM/YYYY'),
       hasta: moment(c, 'YYYY-MM-DD').format('DD/MM/YYYY'),
-      ruc: s.trim().length==0?[]:s.split(',')
+      ruc: s.trim().length == 0 ? [] : s.split(',')
     })
     this.filterSignal.set(false);
     this.filterListSignal.set([]);
 
   }
-  filtrarNC($event: any, contains: string, typedata: string, field: string){
+  filtrarNC($event: any, contains: string, typedata: string, field: string) {
     this.filterGlobal({
       target: {
         value: "L13"
       }
-    }, 'contains','none','prefix')
-    this.filterGlobal($event, 'equals','none','codigoNota')
+    }, 'contains', 'none', 'prefix')
+    this.filterGlobal($event, 'equals', 'none', 'codigoNota')
   }
-  filtrarND($event: any, contains: string, typedata: string, field: string){
+  filtrarND($event: any, contains: string, typedata: string, field: string) {
     this.filterGlobal({
       target: {
         value: "L14"
       }
-    }, 'contains','none','prefix')
-    this.filterGlobal($event, 'equals','none','codigoNota')
+    }, 'contains', 'none', 'prefix')
+    this.filterGlobal($event, 'equals', 'none', 'codigoNota')
   }
 
   filterGlobal($event: any, contains: string, typedata: string, field: string) {
@@ -121,9 +121,9 @@ export class FiltrosAnalistaComponent {
       }
       if (data.length == 0) {
         this.filterListSignal.update(value => {
-            return value.filter(value => {
-                return value.field != field;
-            })
+          return value.filter(value => {
+            return value.field != field;
+          })
         })
         const llrepeat = this.filterListSignal().filter(value => {
 
@@ -144,15 +144,12 @@ export class FiltrosAnalistaComponent {
 
             /*this.data = this.temp;*/
           }
-          const temp = this.dataSignal().filter((value:any) => {
-            if (value[field] != null) {
-              // @ts-ignore
-              let b = String(value[valued.field]).toLowerCase().includes(String(valued.value).toLowerCase())
-
-              return b;
-            } else {
-              return false;
+          const temp = this.dataSignal().filter((value: any) => {
+            const valToCompare = (valued.field === 'prefix' && !value[valued.field]) ? 'INC' : value[valued.field];
+            if (valToCompare != null) {
+              return String(valToCompare).toLowerCase().includes(String(valued.value).toLowerCase());
             }
+            return false;
           })
           /*this.data = temp;*/
           this.dataSignal.set(temp);
@@ -179,14 +176,12 @@ export class FiltrosAnalistaComponent {
             /*this.data = this.temp;*/
             this.dataSignal.set(this.tempSignal());
           }
-          const temp = this.dataSignal().filter((value:any) => {
-            if (value[field] != null) {
-              // @ts-ignore
-              let b = String(value[valued.field]).toLowerCase().includes(String(valued.value).toLowerCase())
-              return b;
-            } else {
-              return false;
+          const temp = this.dataSignal().filter((value: any) => {
+            const valToCompare = (valued.field === 'prefix' && !value[valued.field]) ? 'INC' : value[valued.field];
+            if (valToCompare != null) {
+              return String(valToCompare).toLowerCase().includes(String(valued.value).toLowerCase());
             }
+            return false;
           })
           /*this.data = temp;*/
           this.dataSignal.set(temp);
@@ -195,9 +190,9 @@ export class FiltrosAnalistaComponent {
     } else {
       if (data.trim().length == 0) {
         this.filterListSignal.update(value => {
-            return value.filter(value => {
-                return value.field != field;
-            })
+          return value.filter(value => {
+            return value.field != field;
+          })
         })
         const llrepeat = this.filterListSignal().filter(value => {
           return value.field == field
@@ -226,18 +221,12 @@ export class FiltrosAnalistaComponent {
             this.dataSignal.set(this.tempSignal());
           }
 
-          const temp = this.dataSignal().filter((value:any) => {
-
-
-            if (value[field] != null) {
-              // @ts-ignore
-              let b = String(value[valued.field]).toLowerCase().includes(String(valued.value).toLowerCase())
-
-
-              return b;
-            } else {
-              return false;
+          const temp = this.dataSignal().filter((value: any) => {
+            const valToCompare = (valued.field === 'prefix' && !value[valued.field]) ? 'INC' : value[valued.field];
+            if (valToCompare != null) {
+              return String(valToCompare).toLowerCase().includes(String(valued.value).toLowerCase());
             }
+            return false;
           })
           /*this.data = temp;*/
           this.dataSignal.set(temp);
@@ -263,14 +252,12 @@ export class FiltrosAnalistaComponent {
             /*this.data = this.temp;*/
             this.dataSignal.set(this.tempSignal());
           }
-          const temp = this.dataSignal().filter((value:any) => {
-            if (value[field] != null) {
-              // @ts-ignore
-              let b = String(value[valued.field]).toLowerCase().includes(String(valued.value).toLowerCase())
-              return b;
-            } else {
-              return false;
+          const temp = this.dataSignal().filter((value: any) => {
+            const valToCompare = (valued.field === 'prefix' && !value[valued.field]) ? 'INC' : value[valued.field];
+            if (valToCompare != null) {
+              return String(valToCompare).toLowerCase().includes(String(valued.value).toLowerCase());
             }
+            return false;
           })
           /*this.data = temp;*/
           this.dataSignal.set(temp);
@@ -280,11 +267,11 @@ export class FiltrosAnalistaComponent {
     }
 
 
-        if (this.filterListSignal().length == 0) {
-          this.mensajetable = `Mostrando registros del 1 al ${this.dataSignal().length} de un total de  ${this.dataSignal().length} Registros`
-        } else {
-          this.mensajetable = `Mostrando registros del 1 al ${this.dataSignal().length} de un total de  ${this.dataSignal().length} registros (filtrado de un total de ${this.tempSignal().length})`
-        }
+    if (this.filterListSignal().length == 0) {
+      this.mensajetable = `Mostrando registros del 1 al ${this.dataSignal().length} de un total de  ${this.dataSignal().length} Registros`
+    } else {
+      this.mensajetable = `Mostrando registros del 1 al ${this.dataSignal().length} de un total de  ${this.dataSignal().length} registros (filtrado de un total de ${this.tempSignal().length})`
+    }
     /*$event.value = ''*/
   }
   totalRows = 0;

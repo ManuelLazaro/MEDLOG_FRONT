@@ -24,18 +24,18 @@ import {
 } from "@root/registrocpe/modules/analista/components/filtros-analista/filtros-analista.component";
 
 @Component({
-  selector: 'app-filtros-analista-ncnd',
-  standalone: true,
+    selector: 'app-filtros-analista-ncnd',
+    standalone: true,
     imports: [NgClass, FormsModule, JsonPipe, NgIf, DecimalPipe],
-  templateUrl: './filtros-analista-ncnd.component.html',
-  styleUrl: './filtros-analista-ncnd.component.scss'
+    templateUrl: './filtros-analista-ncnd.component.html',
+    styleUrl: './filtros-analista-ncnd.component.scss'
 })
 export class FiltrosAnalistaNcndComponent {
     rucActive: boolean = false;
     ini: any = '';
     today: any = '';
     ssc: string = "";
-    @Input() umbral:any[]=[];
+    @Input() umbral: any[] = [];
     @Input() sociedades: any[] = [];
     @Input() empresas: EmpresasAnalistaModel[] = [];
     @Input() escenarios: any[] = [];
@@ -62,7 +62,7 @@ export class FiltrosAnalistaNcndComponent {
         hasta: '',
         ruc: []
     })
-    @Input() mensajetable: string="Mostrando registros del 0 al 0 de un total de  0 Registros";
+    @Input() mensajetable: string = "Mostrando registros del 0 al 0 de un total de  0 Registros";
 
     constructor() {
         let date = new Date();
@@ -71,7 +71,7 @@ export class FiltrosAnalistaNcndComponent {
         this.ini = date.toISOString().split('T')[0]
 
     }
-    cargarEstado($event: any, contains: string, typedata: string, field: string){
+    cargarEstado($event: any, contains: string, typedata: string, field: string) {
 
     }
 
@@ -79,22 +79,22 @@ export class FiltrosAnalistaNcndComponent {
         this.fecha.set({
             desde: moment(b, 'YYYY-MM-DD').format('DD/MM/YYYY'),
             hasta: moment(c, 'YYYY-MM-DD').format('DD/MM/YYYY'),
-            ruc: s.trim().length==0?[]:s.split(',')
+            ruc: s.trim().length == 0 ? [] : s.split(',')
         })
         this.filterSignal.set(false);
         this.filterListSignal.set([]);
 
     }
 
-    filtroEscenario($event: any, contains: string, typedata: string, field: string,control:any,control2:any){
+    filtroEscenario($event: any, contains: string, typedata: string, field: string, control: any, control2: any) {
         let value = $event.target.value;
-        if(value==""){
+        if (value == "") {
             control.disabled = false;
             control2.disabled = false;
             this.filterGlobal($event, contains, typedata, field);
             return;
         }
-        if(value!="L13" &&  value!="L14"){
+        if (value != "L13" && value != "L14") {
             control.disabled = true;
             control2.disabled = true;
             this.filterGlobal($event, contains, typedata, field);
@@ -107,40 +107,40 @@ export class FiltrosAnalistaNcndComponent {
 
         this.filterGlobal($event, contains, typedata, field);
     }
-    filtroFiltros($event: any, contains: string, typedata: string, field: string){
+    filtroFiltros($event: any, contains: string, typedata: string, field: string) {
         console.log($event)
 
-        let value=$event.target.value;
+        let value = $event.target.value;
         console.log(value)
         console.log(this.filterListSignal());
 
 
-        if(value=="01"){
+        if (value == "01") {
             this.filterGlobal({
-                target:{
-                    value:""
+                target: {
+                    value: ""
                 }
             }, contains, typedata, "par");
             return;
         }
 
-        if(value=="false"){
+        if (value == "false") {
             this.filterGlobal($event, contains, typedata, field);
             return;
         }
-        if(value=="true"){
+        if (value == "true") {
             this.filterGlobal($event, contains, typedata, field);
             return;
         }
-        if(value==""){
+        if (value == "") {
             this.filterGlobal({
-                target:{
-                    value:""
+                target: {
+                    value: ""
                 }
             }, contains, typedata, "par");
             this.filterGlobal({
-                target:{
-                    value:""
+                target: {
+                    value: ""
                 }
             }, contains, typedata, "umbral");
 
@@ -151,39 +151,39 @@ export class FiltrosAnalistaNcndComponent {
 
 
     }
-    filterEstadoFiltros($event: any, contains: string, typedata: string, field: string){
+    filterEstadoFiltros($event: any, contains: string, typedata: string, field: string) {
 
 
-        let value=$event.target.value;
+        let value = $event.target.value;
 
-        if(value==""){
+        if (value == "") {
             this.filterGlobal({
-                target:{
-                    value:""
+                target: {
+                    value: ""
                 }
             }, contains, typedata, "par");
             this.filterGlobal({
-                target:{
-                    value:""
+                target: {
+                    value: ""
                 }
             }, contains, typedata, "umbral");
             this.filterGlobal({
-                target:{
-                    value:""
+                target: {
+                    value: ""
                 }
             }, contains, typedata, "tiponuevo");
 
             this.filterGlobal($event, contains, typedata, "parestado");
             return;
-        }else{
+        } else {
             this.filterGlobal({
-                target:{
-                    value:"07"
+                target: {
+                    value: "07"
                 }
             }, contains, typedata, "tiponuevo");
             this.filterGlobal({
-                target:{
-                    value:"true"
+                target: {
+                    value: "true"
                 }
             }, contains, typedata, "par");
             /*this.filterGlobal($event, contains, typedata, field);*/
@@ -234,14 +234,12 @@ export class FiltrosAnalistaNcndComponent {
 
                         /*this.data = this.temp;*/
                     }
-                    const temp = this.dataSignal().filter((value:any) => {
-                        if (value[field] != null) {
-
-                            // @ts-ignore
-                            return String(value[valued.field]).toLowerCase().includes(String(valued.value).toLowerCase());
-                        } else {
-                            return false;
+                    const temp = this.dataSignal().filter((value: any) => {
+                        const valToCompare = (valued.field === 'prefix' && !value[valued.field]) ? 'INC' : value[valued.field];
+                        if (valToCompare != null) {
+                            return String(valToCompare).toLowerCase().includes(String(valued.value).toLowerCase());
                         }
+                        return false;
                     })
                     /*this.data = temp;*/
                     this.dataSignal.set(temp);
@@ -268,14 +266,12 @@ export class FiltrosAnalistaNcndComponent {
                         /*this.data = this.temp;*/
                         this.dataSignal.set(this.tempSignal());
                     }
-                    const temp = this.dataSignal().filter((value:any) => {
-                        if (value[field] != null) {
-                            // @ts-ignore
-                            let b = String(value[valued.field]).toLowerCase().includes(String(valued.value).toLowerCase())
-                            return b;
-                        } else {
-                            return false;
+                    const temp = this.dataSignal().filter((value: any) => {
+                        const valToCompare = (valued.field === 'prefix' && !value[valued.field]) ? 'INC' : value[valued.field];
+                        if (valToCompare != null) {
+                            return String(valToCompare).toLowerCase().includes(String(valued.value).toLowerCase());
                         }
+                        return false;
                     })
                     /*this.data = temp;*/
                     this.dataSignal.set(temp);
@@ -311,21 +307,16 @@ export class FiltrosAnalistaNcndComponent {
                         this.dataSignal.set(this.tempSignal());
                     }
 
-                    const temp = this.dataSignal().filter((value:any) => {
-
-
-                        if (value[field] != null) {
-
-                            if(valued.field=="umbral"){
-
+                    const temp = this.dataSignal().filter((value: any) => {
+                        const valToCompare = (valued.field === 'prefix' && !value[valued.field]) ? 'INC' : value[valued.field];
+                        if (valToCompare != null) {
+                            if (valued.field == "umbral") {
                                 // @ts-ignore
-                                return (Number(value[valued.field]) <= (Number(valued.value))) && Number(value[valued.field])>0
-                            }else{
+                                return (Number(value[valued.field]) <= (Number(valued.value))) && Number(value[valued.field]) > 0
+                            } else {
                                 // @ts-ignore
-                                return String(value[valued.field]).toLowerCase().includes(String(valued.value).toLowerCase());
+                                return String(valToCompare).toLowerCase().includes(String(valued.value).toLowerCase());
                             }
-
-
                         } else {
                             return false;
                         }
@@ -353,22 +344,17 @@ export class FiltrosAnalistaNcndComponent {
                         /*this.data = this.temp;*/
                         this.dataSignal.set(this.tempSignal());
                     }
-                    const temp = this.dataSignal().filter((value:any) => {
-                        if (value[field] != null) {
-
-                            if(valued.field=="umbral"){
-
+                    const temp = this.dataSignal().filter((value: any) => {
+                        const valToCompare = (valued.field === 'prefix' && !value[valued.field]) ? 'INC' : value[valued.field];
+                        if (valToCompare != null) {
+                            if (valued.field == "umbral") {
                                 console.log(value[valued.field])
                                 // @ts-ignore
-                                return (Number(value[valued.field]) <= (Number(valued.value))) && Number(value[valued.field])>0
-
-                            }else{
+                                return (Number(value[valued.field]) <= (Number(valued.value))) && Number(value[valued.field]) > 0
+                            } else {
                                 // @ts-ignore
-                                return String(value[valued.field]).toLowerCase().includes(String(valued.value).toLowerCase());
+                                return String(valToCompare).toLowerCase().includes(String(valued.value).toLowerCase());
                             }
-
-
-
                         } else {
                             return false;
                         }
@@ -382,9 +368,9 @@ export class FiltrosAnalistaNcndComponent {
 
 
         if (this.filterListSignal().length == 0) {
-            this.mensajetable = `Mostrando registros del 1 al ${this.dataSignal().filter(b=>b.codComprobante!='01').length} de un total de  ${this.dataSignal().filter(b=>b.codComprobante!='01').length} Registros`
+            this.mensajetable = `Mostrando registros del 1 al ${this.dataSignal().filter(b => b.codComprobante != '01').length} de un total de  ${this.dataSignal().filter(b => b.codComprobante != '01').length} Registros`
         } else {
-            this.mensajetable = `Mostrando registros del 1 al ${this.dataSignal().filter(b=>b.codComprobante!='01').length} de un total de  ${this.dataSignal().filter(b=>b.codComprobante!='01').length} registros (filtrado de un total de ${this.tempSignal().filter(b=>b.codComprobante!='01').length})`
+            this.mensajetable = `Mostrando registros del 1 al ${this.dataSignal().filter(b => b.codComprobante != '01').length} de un total de  ${this.dataSignal().filter(b => b.codComprobante != '01').length} registros (filtrado de un total de ${this.tempSignal().filter(b => b.codComprobante != '01').length})`
         }
         /*$event.value = ''*/
     }

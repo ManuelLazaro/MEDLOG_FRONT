@@ -12,8 +12,7 @@ export function SAP_BADGE(hesmigo: any, datosFacturaElement: any, fondoContabili
 
     case "008":
       if (fondoContabilizar == 0) {
-        console.log(hesmigo)
-        console.log(fondoContabilizar)
+
         return {
           mensaje: "CONTABILIZADO",
           color: "#7ace4c",
@@ -31,8 +30,7 @@ export function SAP_BADGE(hesmigo: any, datosFacturaElement: any, fondoContabili
       }
     case "029":
       if (fondoContabilizar == 0) {
-        console.log(hesmigo)
-        console.log(fondoContabilizar)
+
         return {
           mensaje: "CONTABILIZADO",
           color: "#7ace4c",
