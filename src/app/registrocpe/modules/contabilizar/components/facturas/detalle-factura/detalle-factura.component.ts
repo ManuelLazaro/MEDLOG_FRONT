@@ -84,17 +84,17 @@ import {
     selector: 'app-detalle-factura',
     standalone: true,
     imports: [JsonPipe, NgClass, FormsModule, DecimalPipe, DatePipe, PreventDoubleClickDirective, FileItemComponent, SafePdfPipe, NgxTooltip, FechaHoraFormatPipe, AngularSplitModule, NgStyle, NgIf, CargarDocumentoComponent, DialogModule, SharedModule],
-    providers: [LoadingService, ContabilizacionService,DialogService],
+    providers: [LoadingService, ContabilizacionService, DialogService],
     templateUrl: './detalle-factura.component.html',
     styleUrl: './detalle-factura.component.scss'
 })
-export class DetalleFacturaComponent implements AfterViewInit,OnInit,OnDestroy {
+export class DetalleFacturaComponent implements AfterViewInit, OnInit, OnDestroy {
 
     @Input() item!: ReporteContaFacturasModel;
     data!: DetalleComprobanteContaModel;
 
 
-    rechazoManual:boolean=false;
+    rechazoManual: boolean = false;
 
     @ViewChild("rechazo")
     rechazo!: ElementRef;
@@ -109,7 +109,9 @@ export class DetalleFacturaComponent implements AfterViewInit,OnInit,OnDestroy {
 
 
     retencioneslist = DATOS_RET;
-    retencionesselected: any[] = []
+    retencionesselected: any[] = [];
+    // Tipos únicos extraídos de DATOS_RET para el primer dropdown
+    tiposRetencion: { indicador_tipo_retencion: string, label: string }[] = [];
 
     dataanticipos: any[] = [];
 
@@ -120,29 +122,29 @@ export class DetalleFacturaComponent implements AfterViewInit,OnInit,OnDestroy {
         status: boolean,
         docSap: string,
         fechaBase: any,
-        cabecera:string,
-        pdfurl:string,
-        clasedoc:string
+        cabecera: string,
+        pdfurl: string,
+        clasedoc: string
     } = {
-        fechaContabilizacion:moment(new Date().toLocaleString("en-CA", {
-            year: 'numeric',
-            month: '2-digit',
-            day: '2-digit',
-            timeZone: "America/lima"
-        })).format("YYYY-MM-DD"),
-        fechaBase: moment(new Date().toLocaleString("en-CA", {
-            year: 'numeric',
-            month: '2-digit',
-            day: '2-digit',
-            timeZone: "America/lima"
-        })).format("YYYY-MM-DD"),
-        status: false,
-        docSap: "",
-        cabecera:"",
-        pdfurl:"",
-        clasedoc:""
+            fechaContabilizacion: moment(new Date().toLocaleString("en-CA", {
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit',
+                timeZone: "America/lima"
+            })).format("YYYY-MM-DD"),
+            fechaBase: moment(new Date().toLocaleString("en-CA", {
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit',
+                timeZone: "America/lima"
+            })).format("YYYY-MM-DD"),
+            status: false,
+            docSap: "",
+            cabecera: "",
+            pdfurl: "",
+            clasedoc: ""
 
-    }
+        }
     retencion: any;
     indicadorRetencion: any;
     documentosOrdenados: any[] = [];
@@ -152,19 +154,38 @@ export class DetalleFacturaComponent implements AfterViewInit,OnInit,OnDestroy {
 
 
 
-    constructor(private service: ContabilizacionService, private loadingService: LoadingService,private sanitizer: DomSanitizer, private dialog: DialogService) {
-
-
+    constructor(private service: ContabilizacionService, private loadingService: LoadingService, private sanitizer: DomSanitizer, private dialog: DialogService) {
+        // Mapa de etiquetas legibles para cada tipo de retención
+        const labelMap: Record<string, string> = {
+            'D0': 'D0 - Detracción (Ventas Exoneradas)',
+            'D1': 'D1 - Detracción (Ventas Gravadas)',
+            'DV': 'DV - Detracción (Ventas)',
+            'Q1': 'Q1 - Retención Renta 4ta Categoría',
+            'R0': 'R0 - Retención IGV',
+            'RP': 'RP - Retención IGV (Proveedor)',
+        };
+        // Extraemos los tipos únicos de DATOS_RET para el primer dropdown
+        const tiposVistos = new Set<string>();
+        this.tiposRetencion = this.retencioneslist
+            .filter(item => {
+                if (tiposVistos.has(item.indicador_tipo_retencion)) return false;
+                tiposVistos.add(item.indicador_tipo_retencion);
+                return true;
+            })
+            .map(item => ({
+                indicador_tipo_retencion: item.indicador_tipo_retencion,
+                label: labelMap[item.indicador_tipo_retencion] ?? item.indicador_tipo_retencion
+            }));
     }
-    rechazar():void{
+    rechazar(): void {
 
-        let data=this.rechazo.nativeElement.value
+        let data = this.rechazo.nativeElement.value
 
         let dynamicDialogRef = this.dialog.open(ResponderCorreoComponent, {
 
             data: {
                 para: this.data.email,
-                asunto:this.data.asunto,
+                asunto: this.data.asunto,
                 idEmail: this.item.idEmail,
                 ruc: this.item.ruc,
                 codComprobante: this.item.codComprobante,
@@ -174,7 +195,7 @@ export class DetalleFacturaComponent implements AfterViewInit,OnInit,OnDestroy {
 
             style: {
                 maxHeight: '100%', background: 'white',
-                width: '800px',padding:0
+                width: '800px', padding: 0
             },
             showHeader: true,
             closeOnEscape: true,
@@ -192,20 +213,20 @@ export class DetalleFacturaComponent implements AfterViewInit,OnInit,OnDestroy {
         dynamicDialogRef.onClose.subscribe(value => {
 
 
-            if(value){
+            if (value) {
                 let newVar = this.dialog.dialogComponentRefMap.get(dynamicDialogRef);
                 // @ts-ignore
                 newVar.changeDetectorRef.detectChanges();
                 this.datosUsuario.docSap = "";
                 this.item.contabilizado = false;
-                this.item.rechazada=true;
+                this.item.rechazada = true;
                 this.datosUsuario.status = true;
-                this.datosUsuario.pdfurl=this.datapdf
+                this.datosUsuario.pdfurl = this.datapdf
                 this.item.tempdata = {
                     datosUsuario: this.datosUsuario,
                     temp: JSON.parse(JSON.stringify(this.data)),
-                    ret:this.retencion1,
-                    ret2:this.retencion2
+                    ret: this.retencion1,
+                    ret2: this.retencion2
                 }
             }
 
@@ -219,23 +240,23 @@ export class DetalleFacturaComponent implements AfterViewInit,OnInit,OnDestroy {
     ngOnInit(): void {
 
 
-        if(this.item!=undefined){
+        if (this.item != undefined) {
 
-            if(this.item.tempdata!=null){
+            if (this.item.tempdata != null) {
 
-                this.data=this.item.tempdata.temp;
-                this.datosUsuario=this.item.tempdata.datosUsuario;
+                this.data = this.item.tempdata.temp;
+                this.datosUsuario = this.item.tempdata.datosUsuario;
 
-                this.retencion1=this.item.tempdata.ret;
+                this.retencion1 = this.item.tempdata.ret;
                 this.listaRetenciones(this.retencion1);
-                this.retencion2=this.item.tempdata.ret2;
+                this.retencion2 = this.item.tempdata.ret2;
 
 
                 for (let i = 0; i < this.data.detalleArchivos.length; i += 3) {
                     this.documentosOrdenados.push(this.data.detalleArchivos.slice(i, i + 3))
                 }
 
-                this.datapdf=this.datosUsuario.pdfurl;
+                this.datapdf = this.datosUsuario.pdfurl;
 
                 this.loading = true;
             }
@@ -247,7 +268,7 @@ export class DetalleFacturaComponent implements AfterViewInit,OnInit,OnDestroy {
             URL.revokeObjectURL(this.datapdf as string);
         }
     }
-    datapdf:any;
+    datapdf: any;
     sizes = {
         percentWithoutWildcards: {
             area1: 30,
@@ -264,11 +285,11 @@ export class DetalleFacturaComponent implements AfterViewInit,OnInit,OnDestroy {
             area3: 160,
         },
     }
-    visible_rechazo: boolean=false;
+    visible_rechazo: boolean = false;
 
 
 
-    dragEndPercentWithWildcards({ sizes }:any) {
+    dragEndPercentWithWildcards({ sizes }: any) {
         console.log(sizes)
         this.sizes.percentWithWildcards.area1 = sizes[0]
         this.sizes.percentWithWildcards.area2 = sizes[1]
@@ -277,8 +298,8 @@ export class DetalleFacturaComponent implements AfterViewInit,OnInit,OnDestroy {
 
     ngAfterViewInit(): void {
 
-        if(this.item.tempdata!=null){
-        }else{
+        if (this.item.tempdata != null) {
+        } else {
             this.loadingService.show()
             this.service.getDetalleComprobante(this.item.comprobante, this.item.idEmail, this.item.ruc, this.item.codComprobante).subscribe(value => {
                 console.log(value)
@@ -290,30 +311,30 @@ export class DetalleFacturaComponent implements AfterViewInit,OnInit,OnDestroy {
                 this.data.detalleSap.forEach(value1 => {
                     this.datosUsuario.fechaBase = moment(value1.fecha_doc, "YYYYMMDD").format("YYYY-MM-DD")
                 })
-                if(this.data.detalleSap.length>0){
-                    this.datosUsuario.cabecera=this.data.detalleSap[0]?.description
+                if (this.data.detalleSap.length > 0) {
+                    this.datosUsuario.cabecera = this.data.detalleSap[0]?.description
                 }
-                let claseDefecto=this.data.claseDocumentos.filter(aa=>aa.defecto=='X')
-                this.datosUsuario.clasedoc=claseDefecto.length>0 ? claseDefecto[0].blart : ''
+                let claseDefecto = this.data.claseDocumentos.filter(aa => aa.defecto == 'X')
+                this.datosUsuario.clasedoc = claseDefecto.length > 0 ? claseDefecto[0].blart : ''
 
-                if(this.data.detalleComprobante.length>0){
-                    if(this.data.detalleComprobante[0].id_pdf!=0){
+                if (this.data.detalleComprobante.length > 0) {
+                    if (this.data.detalleComprobante[0].id_pdf != 0) {
                         this.service.getDetalleArchivo(this.data.detalleComprobante[0].id_pdf).subscribe(value => {
-                            const objectUrl = URL.createObjectURL(value)+'#view=FitH,top';
+                            const objectUrl = URL.createObjectURL(value) + '#view=FitH,top';
                             this.datapdf = this.sanitizer.bypassSecurityTrustResourceUrl(objectUrl);
                         })
                     }
                 }
 
-                if(this.data.detalleComprobante.length>0){
+                if (this.data.detalleComprobante.length > 0) {
                     let indi_ret = this.data.detalleComprobante[0].indicador_retencion;
                     let indi_tipo_ret = this.data.detalleComprobante[0].indicador_tipo_retencion;
 
-                    if(indi_tipo_ret.length>0){
+                    if (indi_tipo_ret.length > 0) {
                         this.retencion1 = indi_tipo_ret;
                         this.listaRetenciones(indi_tipo_ret);
                     }
-                    if(indi_ret.length>0){
+                    if (indi_ret.length > 0) {
                         this.retencion2 = indi_ret;
                     }
 
@@ -324,9 +345,9 @@ export class DetalleFacturaComponent implements AfterViewInit,OnInit,OnDestroy {
 
                 this.loadingService.hide();
 
-            },error => {
+            }, error => {
                 this.loadingService.hide();
-            },() => {
+            }, () => {
                 this.loadingService.hide();
             })
         }
@@ -351,7 +372,7 @@ export class DetalleFacturaComponent implements AfterViewInit,OnInit,OnDestroy {
         console.log(this.data.detalleSap.flatMap(a => a.posiciones))
 
 
-        let dataconta = this.data.detalleSap.flatMap(a => a.posiciones).map((value:any) => {
+        let dataconta = this.data.detalleSap.flatMap(a => a.posiciones).map((value: any) => {
             console.log(value)
 
 
@@ -367,8 +388,8 @@ export class DetalleFacturaComponent implements AfterViewInit,OnInit,OnDestroy {
             newvalue.NRODOCHES = value.nro_DOCHES
             newvalue.POSDOCHES = value.pos_DOCHES
             newvalue.NROACTACONFTRANSP = value.liquidacion_transportista
-            newvalue.TOR_ID=value.tor_ID
-            newvalue.TOR_ITEM=value.tor_ITEM
+            newvalue.TOR_ID = value.tor_ID
+            newvalue.TOR_ITEM = value.tor_ITEM
             newvalue.NROLIQCONTRATISTA = value.liquidacion_contratista
             newvalue.EBELN = value.ebeln
             newvalue.BLDAT = value.bldat
@@ -379,7 +400,7 @@ export class DetalleFacturaComponent implements AfterViewInit,OnInit,OnDestroy {
             newvalue.WMWST1 = this.data.detalleComprobante[0].igv
 
             //campo nuevo 2-12-2024
-            newvalue.WRBTR=this.data.detalleComprobante[0].monto
+            newvalue.WRBTR = this.data.detalleComprobante[0].monto
 
             newvalue.MWSKZ = String(value.mwskz).toUpperCase()
             newvalue.LIFNR = value.lifnr
@@ -387,20 +408,20 @@ export class DetalleFacturaComponent implements AfterViewInit,OnInit,OnDestroy {
             newvalue.WTWITHCD = this.selectInputret.nativeElement.value
             newvalue.ZFBDT = moment(this.datosUsuario.fechaBase, 'YYYY-MM-DD').format("YYYYMMDD")
             newvalue.ZTERM = this.data.detalleSap[0].zterm
-            newvalue.BKTXT = this.datosUsuario.cabecera.length>250 ? this.datosUsuario.cabecera.substring(0,250):this.datosUsuario.cabecera
+            newvalue.BKTXT = this.datosUsuario.cabecera.length > 250 ? this.datosUsuario.cabecera.substring(0, 250) : this.datosUsuario.cabecera
             newvalue.SHKZG = ''
             newvalue.HKONT = ''
             newvalue.KOSTL = ''
-            newvalue.factura=this.item.comprobante
-            newvalue.ruc=this.item.ruc
-            newvalue.codigocompra=value.blart
-            newvalue.CLASE_DOC=this.datosUsuario.clasedoc
+            newvalue.factura = this.item.comprobante
+            newvalue.ruc = this.item.ruc
+            newvalue.codigocompra = value.blart
+            newvalue.CLASE_DOC = this.datosUsuario.clasedoc
             return newvalue;
         })
 
         console.log(dataconta)
 
-        const archivosdata=this.data.detalleArchivos.filter(value => {
+        const archivosdata = this.data.detalleArchivos.filter(value => {
 
             return this.fileExtensions.includes(value.extension.toLowerCase())
 
@@ -411,9 +432,9 @@ export class DetalleFacturaComponent implements AfterViewInit,OnInit,OnDestroy {
             }
         })
 
-        const datacontabilizacion={
-            payload:dataconta,
-            anexos:archivosdata
+        const datacontabilizacion = {
+            payload: dataconta,
+            anexos: archivosdata
         }
         console.log(datacontabilizacion)
 
@@ -425,12 +446,12 @@ export class DetalleFacturaComponent implements AfterViewInit,OnInit,OnDestroy {
                 this.datosUsuario.docSap = value.data[0].belnr_FA
                 this.item.contabilizado = true;
                 this.datosUsuario.status = true;
-                this.datosUsuario.pdfurl=this.datapdf
+                this.datosUsuario.pdfurl = this.datapdf
                 this.item.tempdata = {
                     datosUsuario: this.datosUsuario,
                     temp: JSON.parse(JSON.stringify(this.data)),
-                    ret:this.retencion1,
-                    ret2:this.retencion2
+                    ret: this.retencion1,
+                    ret2: this.retencion2
                 }
             } else {
                 alert(value.message)
