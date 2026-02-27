@@ -1,7 +1,7 @@
 export const environment = {
 
   production: false,
-  apiUrlDazzle: 'http://10.0.101.238:8080/dazzle',
+  apiUrlDazzle: 'http://localhost:8081',
   apiUrlSSO: 'http://10.0.101.238:8080/dazzle',
   apiUrlAddon: "http://10.0.101.238:8080/addon_service",
 

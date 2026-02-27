@@ -37,15 +37,15 @@ import {
 })
 export class SistemaComponent {
     keyselected: string = '';
-    config:TableDefaultModel[]=[];
-    data:any[]=[];
+    config: TableDefaultModel[] = [];
+    data: any[] = [];
 
     currentNode: any | null = null;
 
-    nodes: any[] =MENU_ITEMS;
-    selected: boolean=false;
+    nodes: any[] = MENU_ITEMS;
+    selected: boolean = false;
 
-    constructor(private router: Router,private service:ConfigurationService) {
+    constructor(private router: Router, private service: ConfigurationService) {
     }
 
     findNode(items: any[], key: string): any | null {
@@ -66,22 +66,22 @@ export class SistemaComponent {
 
     activeNode(data: any): void {
         console.log(data)
-        if(data.node.children.length>0){
-            this.data=[];
-            this.config=[];
-            this.selected=false;
-            this.keyselected='';
+        if (data.node.children.length > 0) {
+            this.data = [];
+            this.config = [];
+            this.selected = false;
+            this.keyselected = '';
             this.currentNode = null;
             return;
         }
 
-        this.data=[];
-        this.config=[];
-        this.selected=false;
-        this.keyselected='';
-        const key=data.node?.key;
+        this.data = [];
+        this.config = [];
+        this.selected = false;
+        this.keyselected = '';
+        const key = data.node?.key;
         this.currentNode = null;
-        switch(key) {
+        switch (key) {
             case "email-configuracion":
                 this.config = EMAIL_CONFIGURACION_TABLE;
                 break;
@@ -103,30 +103,32 @@ export class SistemaComponent {
 
             default:
                 this.config = [];
-                this.keyselected=data.node?.key;
-                this.selected=true;
+                this.keyselected = data.node?.key;
+                this.selected = true;
                 break;
         }
         this.currentNode = this.findNode(MENU_ITEMS, key);
-        if(this.config.length==0){
+        if (this.config.length == 0) {
             return;
         }
-        this.service.getTableConfiguration(key).subscribe((value1:ResponseModel<any[]>) => {
+        this.service.getTableConfiguration(key).subscribe((value1: ResponseModel<any[]>) => {
 
-            if(key=="message-configuracion"){
-                this.data=value1.data.map(value => {
+            if (key == "message-configuracion") {
+                this.data = value1.data.map(value => {
                     value.edicion = false;
                     return value;
                 })
-            }else{
-                this.data=value1.data
+            } else if (key === "padrones_retencion") {
+                this.data = value1.data.filter(value => value.estado === 1 || value.estado === true || value.estado === '1');
+            } else {
+                this.data = value1.data
             }
 
 
 
             /*this.data=value1.data;*/
-            this.selected=true;
-            this.keyselected=data.node?.key;
+            this.selected = true;
+            this.keyselected = data.node?.key;
         })
     }
 
