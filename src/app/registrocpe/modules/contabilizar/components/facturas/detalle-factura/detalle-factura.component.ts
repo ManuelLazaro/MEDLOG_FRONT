@@ -404,8 +404,10 @@ export class DetalleFacturaComponent implements AfterViewInit, OnInit, OnDestroy
 
             newvalue.MWSKZ = String(value.mwskz).toUpperCase()
             newvalue.LIFNR = value.lifnr
-            newvalue.WITHT = this.selectInput.nativeElement.value
-            newvalue.WTWITHCD = this.selectInputret.nativeElement.value
+
+            newvalue.WITHT = (this.selectInput?.nativeElement?.value && this.selectInput.nativeElement.value !== 'undefined') ? this.selectInput.nativeElement.value : ''
+            newvalue.WTWITHCD = (this.selectInputret?.nativeElement?.value && this.selectInputret.nativeElement.value !== 'undefined') ? this.selectInputret.nativeElement.value : ''
+
             newvalue.ZFBDT = moment(this.datosUsuario.fechaBase, 'YYYY-MM-DD').format("YYYYMMDD")
             newvalue.ZTERM = this.data.detalleSap[0].zterm
             newvalue.BKTXT = this.datosUsuario.cabecera.length > 250 ? this.datosUsuario.cabecera.substring(0, 250) : this.datosUsuario.cabecera
