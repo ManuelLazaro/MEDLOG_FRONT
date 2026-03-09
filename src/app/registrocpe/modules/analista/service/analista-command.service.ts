@@ -35,9 +35,8 @@ export class AnalistaCommandService {
         return this.httpClient.post<ResponseModel<boolean>>(`${this.apiUrl}/analista/validarSunat/${idEmail}`, null);
     }
 
-    validarSap(idEmail: number): Observable<any> {
-
-        return this.httpClient.post<ResponseModel<boolean>>(`${this.apiUrl}/analista/validarSap/${idEmail}`, null);
+    validarSap(idEmail: number, comprobante: string): Observable<any> {
+        return this.httpClient.post<ResponseModel<boolean>>(`${this.apiUrl}/analista/validarSap/${idEmail}/${comprobante}`, null);
     }
 
 
@@ -45,7 +44,7 @@ export class AnalistaCommandService {
         const url = `${this.apiUrl}/analista/rechazo`;
         return this.httpClient.post<ResponseModel<any>>(url, payload);
     }
-    updateEstado(payload:any):Observable<ResponseModel<any>>{
+    updateEstado(payload: any): Observable<ResponseModel<any>> {
         const url = `${this.apiUrl}/analista/ncndcambioestado`;
         return this.httpClient.post<ResponseModel<any>>(url, payload);
     }

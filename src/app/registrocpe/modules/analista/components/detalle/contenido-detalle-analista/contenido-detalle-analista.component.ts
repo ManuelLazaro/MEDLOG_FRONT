@@ -136,7 +136,7 @@ export class ContenidoDetalleAnalistaComponent implements OnInit {
 
     validacionSap() {
         this.loadingService.show()
-        this.analistaCommandService.validarSap(this.data.idEmail).subscribe(value => {
+        this.analistaCommandService.validarSap(this.data.idEmail, this.data.datosXml.comprobante).subscribe(value => {
             console.log(value)
             setTimeout(() => {
                 this.recargarData(this.data.datosXml.comprobante, this.data.datosXml.ruc, this.data.datosXml.purcharseCode)
@@ -202,7 +202,7 @@ export class ContenidoDetalleAnalistaComponent implements OnInit {
         }
         this.loadingService.show();
         this.analistaCommandService.levantarRechazo(payload).subscribe(value => {
-            this.analistaCommandService.validarSap(this.data.idEmail).subscribe(value => {
+            this.analistaCommandService.validarSap(this.data.idEmail, this.data.datosXml.comprobante).subscribe(value => {
                 this.recargarData(this.data.datosXml.comprobante, this.data.datosXml.ruc, this.data.datosXml.purcharseCode)
 
             })
